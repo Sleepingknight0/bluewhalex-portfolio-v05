@@ -40,7 +40,7 @@
   --nav-compact-h:4.85rem;
   --registry-h:5.4rem;
   --registry-docked-h:3.55rem;
-  --tele-h:0;
+  --tele-h:0px;
   --touch:44px;
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
@@ -328,6 +328,16 @@ nav#nav.scrolled{
   .burger{display:flex;width:48px;height:48px}
   .nav-shell{padding:.75rem 1.2rem}
   .nav-right{gap:.65rem}
+}
+
+@media(max-height:520px){
+  .drawer{
+    justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;
+    padding-block:calc(var(--nav-h) + var(--safe-t) + .5rem) calc(var(--safe-b) + 1rem);
+    scroll-padding-top:calc(var(--nav-h) + var(--safe-t) + .5rem);
+  }
+  .drawer-brand,.drawer-meta{position:static;flex-shrink:0}
+  .drawer-meta{margin-top:auto;padding-top:1rem}
 }
 
 /* Hero brand plate */
@@ -1956,9 +1966,13 @@ body.modal-open{overflow:hidden}
 .dossier-video-copy span{font-family:var(--fm);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:#c8c9cb;white-space:nowrap}
 .dossier-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
 @media(max-width:700px){
-  .project-dialog{width:100vw;max-width:none;max-height:100dvh;height:100dvh;border:0;margin:0}
-  .dossier-shell{max-height:100dvh;height:100dvh}
-  .dossier-head{padding:1rem 1.1rem;gap:.75rem}
+  .project-dialog{
+    inset:var(--dossier-viewport-top,0px) auto auto var(--dossier-viewport-left,0px);
+    width:var(--dossier-viewport-width,100vw);height:var(--dossier-viewport-height,100dvh);
+    max-width:none;max-height:none;border:0;margin:0;
+  }
+  .dossier-shell{max-height:100%;height:100%}
+  .dossier-head{padding:calc(1rem + var(--safe-t)) calc(1.1rem + var(--safe-r)) 1rem calc(1.1rem + var(--safe-l));gap:.75rem}
   .dossier-titlegroup{gap:.75rem}
   .dossier-project-mark{flex-basis:54px;width:54px;height:54px;font-size:.8rem}
   .dossier-kicker{font-size:.55rem;letter-spacing:.12em;margin-bottom:.35rem}
@@ -1988,6 +2002,7 @@ body.modal-open{overflow:hidden}
   box-shadow:0 0 30px rgba(255,255,255,.08);
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.dossier-toast{position:absolute;width:max-content;max-width:min(calc(100% - 2rem),340px)}
 
 .anim .rv{
   opacity:0;transform:translateY(20px);
@@ -2535,6 +2550,7 @@ body.lang-flash main{animation:lang .3s ease}
       </section>
     </div>
   </div>
+  <div class="toast dossier-toast" id="projectDialogToast" role="status" aria-live="polite" aria-atomic="true"></div>
 </dialog>
 
 <script>
@@ -3120,6 +3136,11 @@ if(ctx){
 
 /* scroll */
 const nav=$('#nav'), progress=$('#progress'), bgs=$$('.bg[data-speed]');
+const desktopNavMedia=matchMedia('(min-width:769px)');
+function syncCompactNav(){
+  nav?.classList.toggle('desktop-compact',desktopNavMedia.matches&&document.documentElement.scrollTop>120);
+  closeDrawerIfOpenerHidden();
+}
 const projectRegistry=$('.project-registry'),registryJump=$('.registry-jump');
 let syncProjectLevel=()=>{};
 let scrollQueued=false;
@@ -3132,7 +3153,7 @@ function onScroll(){
     const p=max>0?(h.scrollTop/max):0;
     if(progress) progress.style.transform=`scaleX(${p})`;
     nav?.classList.toggle('scrolled', h.scrollTop>32);
-    nav?.classList.toggle('desktop-compact', innerWidth>768&&h.scrollTop>120);
+    syncCompactNav();
     if(registryJump&&projectRegistry){
       const navBottom=nav?.getBoundingClientRect().bottom||0;
       const registryRect=registryJump.getBoundingClientRect();
@@ -3156,6 +3177,7 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 addEventListener('resize',onScroll,{passive:true});
+desktopNavMedia.addEventListener('change',syncCompactNav);
 addEventListener('pageshow',()=>requestAnimationFrame(()=>{scrollQueued=false;onScroll();}));
 
 /* boot clock */
@@ -3219,6 +3241,7 @@ const drawer=$('#drawer'), burger=$('#burger');
 let lastFocus=null;
 function setDrawer(open,{focusFirst=true,returnFocus=true}={}){
   if(!drawer||!burger) return;
+  drawer.inert=!open;
   burger.classList.toggle('open',open);
   burger.setAttribute('aria-expanded',open?'true':'false');
   burger.setAttribute('aria-label',open?'Close menu':'Open menu');
@@ -3239,18 +3262,25 @@ function setDrawer(open,{focusFirst=true,returnFocus=true}={}){
 function closeDrawer({returnFocus=true}={}){
   setDrawer(false,{returnFocus});
 }
+function closeDrawerIfOpenerHidden(){
+  if(!drawer?.classList.contains('open')||burger?.getClientRects().length) return;
+  closeDrawer({returnFocus:false});
+  nav?.querySelector('.wordmark')?.focus({preventScroll:true});
+}
 burger?.addEventListener('click',()=>{
   setDrawer(!drawer?.classList.contains('open'));
 });
 drawer?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeDrawer({returnFocus:false})));
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&drawer?.classList.contains('open')){ closeDrawer(); return; }
-  if(e.key==='Tab'&&drawer?.classList.contains('open')){
-    const f=[...drawer.querySelectorAll('a,button')];
-    if(!f.length) return;
-    const first=f[0], last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
-    else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+  if(drawer?.classList.contains('open')){
+    if(e.key==='Escape'){ closeDrawer(); return; }
+    if(e.key==='Tab'){
+      const focusable=[...drawer.querySelectorAll('a,button')];
+      const first=focusable[0], last=focusable.at(-1);
+      if(first&&e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(last&&!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+    return;
   }
   if(projectDialog?.open) return;
   const keys={'1':'hero','2':'m1','3':'specs','4':'log','5':'uplink','6':'reserved'};
@@ -3263,10 +3293,11 @@ document.addEventListener('keydown',e=>{
 });
 
 /* toast */
-function toast(msg){
-  const t=$('#toast'); if(!t) return;
-  t.textContent=msg; t.classList.add('show');
-  clearTimeout(toast._tm); toast._tm=setTimeout(()=>t.classList.remove('show'),3500);
+function toast(msg,element=$('#toast')){
+  if(!element) return;
+  element.textContent=msg; element.classList.add('show');
+  clearTimeout(element._toastTimer);
+  element._toastTimer=setTimeout(()=>element.classList.remove('show'),3500);
 }
 async function copyText(value){
   try{
@@ -3886,7 +3917,7 @@ const PROJECTS={
 const projectDialog=$('#projectDialog'),projectDialogClose=$('#projectDialogClose');
 const projectGallery=$('#projectDialogGallery'),projectGalleryTrack=$('#projectGalleryTrack');
 const projectGalleryPrev=$('#projectGalleryPrev'),projectGalleryNext=$('#projectGalleryNext'),projectGalleryCount=$('#projectGalleryCount');
-const projectDialogVideo=$('#projectDialogVideo'),projectDialogVideoPoster=$('#projectDialogVideoPoster');
+const projectDialogVideo=$('#projectDialogVideo'),projectDialogVideoPoster=$('#projectDialogVideoPoster'),projectDialogToast=$('#projectDialogToast');
 let activeProject='',projectTrigger=null,galleryScrollTick=0;
 const projectStatusIsActive=statusId=>statusId==='service'||statusId==='live-demo';
 function projectGalleryIndex(){
@@ -4002,6 +4033,16 @@ function renderProjectDialog(){
   if(project.live){live.href=project.live;live.hidden=false;}else{live.hidden=true;live.removeAttribute('href');}
   $('#projectDialogLinks').hidden=source.hidden&&live.hidden;
 }
+function syncProjectDialogViewport(){
+  const viewport=window.visualViewport;
+  if(!viewport||!projectDialog?.open) return;
+  projectDialog.style.setProperty('--dossier-viewport-top',`${viewport.offsetTop}px`);
+  projectDialog.style.setProperty('--dossier-viewport-left',`${viewport.offsetLeft}px`);
+  projectDialog.style.setProperty('--dossier-viewport-width',`${viewport.width}px`);
+  projectDialog.style.setProperty('--dossier-viewport-height',`${viewport.height}px`);
+}
+window.visualViewport?.addEventListener('resize',syncProjectDialogViewport);
+window.visualViewport?.addEventListener('scroll',syncProjectDialogViewport);
 function openProjectDialog(id,trigger){
   if(!projectDialog||!PROJECTS[id]) return;
   if(drawer?.classList.contains('open')) setDrawer(false);
@@ -4009,6 +4050,7 @@ function openProjectDialog(id,trigger){
   const dossierScroll=$('.dossier-scroll',projectDialog);
   document.body.classList.add('modal-open');
   projectDialog.showModal();projectDialogClose?.focus({preventScroll:true});
+  syncProjectDialogViewport();
   if(dossierScroll) dossierScroll.scrollTop=0;
 }
 function closeProjectDialog(){if(projectDialog?.open) projectDialog.close();}
@@ -4022,10 +4064,15 @@ projectDialogClose?.addEventListener('click',closeProjectDialog);
 projectDialogVideo?.addEventListener('click',()=>{
   const url=projectDialogVideo.dataset.videoUrl;
   if(url){window.open(url,'_blank','noopener,noreferrer');return;}
-  toast(lang==='th'?'รอใส่วิดีโอ · เพิ่มลิงก์ YouTube ภายหลัง':'VIDEO LINK PENDING · ADD YOUTUBE URL LATER');
+  toast(lang==='th'?'จะเพิ่มวิดีโอสาธิตภายหลัง':'VIDEO WALKTHROUGH COMING SOON',projectDialogToast);
 });
 projectDialog?.addEventListener('cancel',()=>document.body.classList.remove('modal-open'));
 projectDialog?.addEventListener('close',()=>{
+  if(projectDialogToast){
+    clearTimeout(projectDialogToast._toastTimer);
+    projectDialogToast.classList.remove('show');
+    projectDialogToast.textContent='';
+  }
   document.body.classList.remove('modal-open');projectTrigger?.focus?.({preventScroll:true});projectTrigger=null;
 });
 projectDialog?.addEventListener('click',e=>{if(e.target===projectDialog) closeProjectDialog();});
