@@ -1224,108 +1224,182 @@ section.in .bar i{width:var(--w)}
   .orbits{display:none}
 }
 
-/* log / trajectory — waypoint rail + mission cards */
-.log-sheet{
-  margin-top:2rem;width:100%;max-width:1040px;
+/* Flight log */
+#log{display:block}
+#log .content{
+  --log-gutter:5.5vw;
+  padding:0 var(--log-gutter);
 }
-.log-band{--rail-x:5.2rem;position:relative;margin-top:2.6rem}
-.log-band:first-child{margin-top:0}
-.log-band::before{
-  content:"";position:absolute;top:2.3rem;bottom:1rem;left:var(--rail-x);width:1px;
-  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.14) 80%,transparent);
+@media(min-width:901px){
+  #log .content{padding-right:max(var(--log-gutter),6.25rem)}
 }
-.log-band.is-past::before{
-  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 82%,transparent);
+.log-scene{position:relative;isolation:isolate;overflow:hidden;background:var(--ink)}
+.log-horizon{position:absolute;inset:0 0 auto;height:clamp(34rem,53vw,51rem);z-index:-1;isolation:isolate;pointer-events:none}
+.log-landscape{
+  position:absolute;z-index:-2;top:0;right:0;width:74%;height:100%;
+  object-fit:cover;object-position:50% 0;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 24%);
 }
-.log-band-label{
-  display:flex;align-items:center;gap:.7rem;
-  font-family:var(--fm);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
-  padding:.5rem 0;color:var(--bone);
+.log-horizon::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#000 6%,rgba(0,0,0,.92) 24%,transparent 68%),
+    linear-gradient(0deg,#000 0%,rgba(0,0,0,.80) 16%,transparent 56%);
 }
-.log-band-label::after{content:"";flex:1;height:1px;background:var(--line2);opacity:.5}
-.log-band-label .pip{
-  width:8px;height:8px;border-radius:50%;background:var(--signal);flex-shrink:0;
-  box-shadow:0 0 12px var(--signal-glow);animation:pulse 1.7s ease-in-out infinite;
+.log-header{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  min-height:clamp(17rem,25vw,25rem);padding:3rem 0 2rem;
 }
-.log-band.is-past .log-band-label{color:var(--mute)}
-.log-band.is-past .log-band-label::after{opacity:.22}
-.log-band.is-past .log-band-label .pip{
-  background:rgba(255,255,255,.3);box-shadow:none;animation:none;
+.log-header .eyebrow{color:var(--bone);gap:.8rem;margin-bottom:1.2rem}
+.log-header .eyebrow::before{
+  content:"";width:2rem;height:2px;background:var(--bone);
+}
+.log-title{
+  font-size:clamp(3rem,7.7vw,7.2rem);line-height:.96;letter-spacing:-.055em;
+  color:var(--signal);
+}
+html[lang="th"] #log .log-title{letter-spacing:normal;line-height:1.16}
+.log-lede{
+  max-width:36ch;margin-top:1.05rem;color:var(--bone);text-wrap:pretty;
+  font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.55;
+}
+.log-credit{
+  position:absolute;top:1.25rem;right:max(var(--log-gutter),6.25rem);
+  display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;
+  font:500 .65rem/1.3 var(--fm);letter-spacing:.08em;color:var(--bone);
+  text-shadow:0 1px 5px #000;
+}
+.log-credit:hover{text-decoration:underline;text-underline-offset:.2em}
+.log-route,.log-chapters{
+  --log-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.8fr);
+  display:grid;grid-template-columns:var(--log-columns);
+}
+.log-route{
+  --riser:1.2rem;--node:.55rem;position:relative;
+  padding-top:.5rem;
+}
+.log-stop{
+  --drop:0rem;position:relative;display:block;min-height:var(--touch);
+  margin-top:var(--drop);padding:1.2rem 1rem 1.4rem clamp(1.75rem,3.1vw,3rem);
+  background:linear-gradient(var(--line2),var(--line2)) var(--node) 0/1px 100% no-repeat;
+}
+.log-stop:nth-child(2){--drop:var(--riser)}
+.log-stop:nth-child(3){--drop:calc(2 * var(--riser))}
+.log-stop::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:calc(var(--riser) + 1px);
+  background:var(--mist);clip-path:polygon(0 0,var(--node) 0,100% calc(100% - 1px),100% 100%,var(--node) 1px,0 1px);
+  pointer-events:none;transform-origin:left top;
+}
+.log-stop:last-child::before{
+  width:calc(100% - var(--node));height:1px;clip-path:none;
+  background:linear-gradient(90deg,var(--mist),transparent);
+}
+.log-stop::after{
+  content:"";position:absolute;left:var(--node);top:0;width:.62rem;height:.62rem;
+  transform:translate(-50%,-50%);border:1px solid var(--bone);border-radius:50%;background:var(--ink);
+}
+.log-stop:first-child::after{
+  background:var(--bone);box-shadow:0 0 0 4px var(--ink),0 0 0 5px var(--mist),0 0 16px var(--signal-glow);
+}
+.log-stop:is(:hover,:focus-visible) .log-year{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.log-year{font:600 clamp(2rem,4.1vw,4.2rem)/1 var(--fd);letter-spacing:-.055em;color:var(--bone)}
+.log-present{font:500 .3em/1.2 var(--fm);letter-spacing:.04em;white-space:nowrap}
+.log-phase{display:block;margin-top:.4rem;font-size:clamp(.88rem,1.3vw,1.2rem);line-height:1.4;color:var(--bone)}
+@media(prefers-reduced-motion:no-preference){
+  .anim #log.in .log-stop::before{animation:log-ascent .85s var(--e-out) both}
+  .anim #log.in .log-stop:nth-child(2)::before{animation-delay:.13s}
+  .anim #log.in .log-stop:last-child::before{animation-delay:.26s}
+}
+@keyframes log-ascent{from{transform:scale(0)}to{transform:scale(1)}}
+.log-chapters{padding-bottom:clamp(2.6rem,6vw,6rem)}
+.log-chapter{
+  --node:.55rem;--inset:clamp(1.75rem,3.1vw,3rem);min-width:0;
+  scroll-margin-block-start:calc(var(--nav-h) + var(--safe-t) + 7.5rem);
+}
+.log-chapter-title{
+  position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);
 }
 .log-entry{
-  position:relative;
-  display:grid;grid-template-columns:3.9rem minmax(0,1fr);
-  column-gap:2.6rem;align-items:start;
-  margin-top:1.1rem;
+  position:relative;min-width:0;padding:1.2rem clamp(1.5rem,3vw,3.2rem) .6rem var(--inset);
 }
+.log-entry + .log-entry{padding-top:1.75rem}
 .log-entry::before{
-  content:"";position:absolute;left:calc(var(--rail-x) - 5.5px);top:1.45rem;
-  width:11px;height:11px;border-radius:50%;
-  background:var(--void);border:1px solid rgba(255,255,255,.55);
-  transition:box-shadow .25s,background .25s,border-color .25s;
+  content:"";position:absolute;left:var(--node);width:1px;top:0;bottom:0;background:var(--log-wire,var(--line2));
 }
-.log-band.is-now .log-entry::before{
-  background:#fff;border-color:#fff;
-  box-shadow:0 0 0 4px rgba(255,255,255,.14),0 0 18px var(--signal-glow);
-  animation:pulse 2.6s ease-in-out infinite;
-}
-.log-entry:hover::before{background:#fff;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.16),0 0 18px rgba(255,255,255,.5)}
-.log-yr{
-  font-family:var(--fm);font-size:1.25rem;font-weight:600;letter-spacing:.02em;
-  color:var(--mute);font-variant-numeric:tabular-nums;line-height:1;
-  text-align:right;padding-top:1.2rem;
-}
-.log-band.is-now .log-yr{color:#fff;text-shadow:0 0 18px rgba(255,255,255,.35)}
-.log-card{
-  min-width:0;
-  border:1px solid rgba(255,255,255,.16);border-radius:4px;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
-  padding:1.05rem 1.25rem 1.15rem;
-  transition:border-color .25s,background .25s;
-}
-.log-band.is-now .log-card{
-  border-color:rgba(255,255,255,.34);
-  box-shadow:inset 3px 0 0 rgba(255,255,255,.9);
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-}
-.log-entry:hover .log-card{border-color:rgba(255,255,255,.45);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03))}
-.log-card-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem 1.2rem;flex-wrap:wrap;
-}
-.log-role{
-  font-size:1.18rem;font-weight:600;letter-spacing:.005em;line-height:1.3;color:#fff;
-}
-.log-band.is-past .log-role{color:rgba(255,255,255,.88);font-weight:500}
-.log-place{
-  margin-top:.35rem;font-size:.95rem;line-height:1.4;color:var(--mist);
-}
-.log-place .log-seal{
-  display:inline-block;vertical-align:-.25em;width:18px;height:18px;margin-right:.4rem;
-  border:1px solid rgba(255,255,255,.2);border-radius:3px;background:rgba(0,0,0,.4);overflow:hidden;
-}
-.log-place .log-seal img{width:100%;height:100%;object-fit:contain;display:block}
-.log-note{
-  margin-top:.55rem;font-size:.92rem;line-height:1.55;color:rgba(255,255,255,.62);max-width:60ch;
-  padding-top:.55rem;border-top:1px solid rgba(255,255,255,.08);
-}
+.log-entry:last-child::before{height:1.72rem}
+.log-entry + .log-entry:last-child::before{height:2.27rem}
 .log-date{
-  font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--bone);white-space:nowrap;flex-shrink:0;
-  padding:.38rem .6rem;border:1px solid rgba(255,255,255,.28);border-radius:2px;
-  background:rgba(255,255,255,.05);margin-top:.1rem;
+  position:relative;font:400 .7rem/1.5 var(--fm);letter-spacing:.05em;color:var(--mist);
+  font-variant-numeric:tabular-nums;text-transform:uppercase;
 }
-.log-band.is-past .log-date{color:var(--mute);border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.02)}
-@media(max-width:640px){
-  .log-band{--rail-x:.24rem}
-  .log-band::before{top:2rem;bottom:.6rem}
-  .log-entry{grid-template-columns:minmax(0,1fr);padding-left:1.55rem;margin-top:1rem}
-  .log-entry::before{top:.05rem}
-  .log-yr{text-align:left;padding-top:0;margin-bottom:.5rem;font-size:1.05rem}
-  .log-card{padding:.95rem 1rem 1.05rem}
-  .log-role{font-size:1.06rem}
+.log-date::before{
+  content:"";position:absolute;right:calc(100% + .45rem);top:.52rem;
+  width:calc(var(--inset) - var(--node) - .45rem);height:1px;background:var(--log-wire,var(--line2));
 }
-@media(prefers-reduced-motion:reduce){
-  .log-band-label .pip,.log-band.is-now .log-entry::before{animation:none!important}
+.log-date::after{
+  content:"";position:absolute;left:calc(var(--node) - var(--inset));top:.52rem;
+  width:5px;height:5px;background:var(--mist);transform:translate(-50%,-50%) rotate(45deg);
+}
+.log-role{margin:.4rem 0 .35rem;font-size:clamp(1.22rem,1.75vw,1.7rem);line-height:1.17;font-weight:600;text-wrap:pretty;overflow-wrap:anywhere}
+#log-current .log-role{font-size:clamp(1.5rem,2.45vw,2.6rem)}
+.log-place{display:flex;align-items:center;gap:.4rem;color:var(--bone);font-size:.88rem;line-height:1.45}
+.log-seal,.log-seal img{width:1rem;height:1rem;object-fit:contain;flex:none}
+.log-note{margin-top:.55rem;max-width:45ch;font-size:.94rem;line-height:1.55;color:var(--mist)}
+.log-work{
+  display:flex;align-items:center;gap:.8rem;width:fit-content;max-width:100%;
+  margin-top:.8rem;min-height:var(--touch);text-align:start;
+  color:var(--bone);font:500 .8rem/1.35 var(--fd);
+}
+.log-work img{display:block;width:4.35rem;height:2.65rem;object-fit:cover}
+.log-work::after{content:"↗" / "";font-size:1.05rem;margin-inline-start:.1rem}
+.log-work:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.24em}
+.log-scene:has(a[href="#log-current"]:is(:hover,:focus-visible)) #log-current,
+.log-scene:has(a[href="#log-2023"]:is(:hover,:focus-visible)) #log-2023,
+.log-scene:has(a[href="#log-2021"]:is(:hover,:focus-visible)) #log-2021,
+.log-chapter:is(:focus-within,:target){--log-wire:var(--mist)}
+.log-chapter:target .log-date::after{background:var(--signal);box-shadow:0 0 6px var(--signal-glow)}
+.log-chapter:focus{outline:none}
+.log-chapter:focus-visible .log-entry:first-of-type .log-role{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media(max-width:900px){
+  .log-credit{right:var(--log-gutter)}
+}
+@media(max-width:760px){
+  .log-horizon{height:21rem}
+  .log-landscape{width:100%;height:100%;object-position:center top;mask-image:none}
+  .log-horizon::before{
+    background:linear-gradient(0deg,#000 0%,#000 calc(100% - 22rem),rgba(0,0,0,.74) calc(100% - 15rem),transparent calc(100% - 5rem));
+  }
+  .log-header{min-height:0;padding:clamp(8.25rem,32vw,13rem) 0 2rem}
+  .log-header .eyebrow{margin-bottom:.6rem;font-size:.62rem}
+  .log-title{font-size:clamp(2.4rem,10vw,4.8rem)}
+  .log-lede{margin-top:.65rem;max-width:34ch;font-size:.96rem}
+  .log-credit{top:.35rem;font-size:.58rem}
+  .log-route{--riser:.45rem;grid-template-columns:minmax(0,1.08fr) repeat(2,minmax(0,1fr))}
+  .log-stop{padding:.8rem .4rem 1rem .8rem;background:none}
+  .log-stop:first-child{padding-inline-start:1.35rem;background:linear-gradient(var(--line2),var(--line2)) var(--node) 0/1px 100% no-repeat}
+  .log-year{font-size:clamp(1.38rem,5.7vw,2.5rem)}
+  .log-present{display:block;font-size:.63rem;margin-top:.25rem}
+  .log-phase{font-size:.78rem}
+  .log-chapters{display:block}
+  .log-chapter{--inset:2rem;position:relative;scroll-margin-block-start:calc(var(--nav-h) + var(--safe-t) + 1rem);padding-top:1.25rem}
+  .log-chapter::before{
+    content:"";position:absolute;top:0;bottom:0;width:1px;left:var(--node);background:var(--line2);
+  }
+  .log-chapter:last-child::before{bottom:auto;height:1.9rem}
+  .log-chapter-title{
+    position:relative;inline-size:auto;block-size:auto;clip-path:none;overflow:visible;
+    margin-left:var(--inset);color:var(--bone);font:500 .8rem/1.5 var(--fm);letter-spacing:.06em;
+  }
+  .log-chapter-title::before{
+    content:"";position:absolute;left:calc(var(--node) - var(--inset));top:.65rem;
+    transform:translate(-50%,-50%);width:.62rem;height:.62rem;border:1px solid var(--mist);border-radius:50%;background:var(--ink);
+  }
+  #log-current .log-chapter-title::before{background:var(--bone);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--line2)}
+  .log-entry{padding:.85rem 0 .8rem var(--inset)}
+  .log-entry + .log-entry{padding-top:1rem}
+  .log-entry:last-child::before{height:1.37rem}
+  .log-entry + .log-entry:last-child::before{height:1.52rem}
+  .log-role,#log-current .log-role{font-size:clamp(1.3rem,5vw,1.9rem)}
+  .log-work img{width:3.85rem;height:2.4rem}
 }
 
 /* uplink */
@@ -2318,88 +2392,86 @@ body.lang-flash main{animation:lang .3s ease}
   </div>
 </section>
 
-<section id="log" class="panel" aria-label="Flight log">
-  <div class="content">
-    <div class="panel-head">
-      <div>
-        <div class="eyebrow rv" data-i18n="lg_eb">FLIGHT LOG</div>
-        <h2 class="rv split" style="--d:.08s" data-i18n="lg_t">TRAJECTORY</h2>
-      </div>
-      <div class="panel-index rv" style="--d:.12s">SEC // 03</div>
+<section id="log" class="panel" aria-label="Flight log" data-aria-th="บันทึกการบิน">
+  <div class="log-scene">
+    <div class="log-horizon">
+      <img class="log-landscape" src="assets/images/flight-log-earthset.webp" alt="" width="1280" height="853" loading="lazy" decoding="async">
     </div>
-
-    <div class="log-sheet rv" style="--d:.12s">
-      <div class="log-band is-now">
-        <div class="log-band-label"><span class="pip" aria-hidden="true"></span><span data-i18n="lg_band_now">NOW · WORKING</span></div>
-
-        <article class="log-entry">
-          <div class="log-yr">2025</div>
-          <div class="log-card">
-            <div class="log-card-head">
-              <h3 class="log-role" data-i18n="lg2_r">Technical Operations Associate</h3>
-              <div class="log-date" data-i18n="lg2_date">2025 — now</div>
-            </div>
-            <div class="log-place" data-i18n="lg_free_n">Freelance Tech · Self-Employed</div>
+    <div class="content">
+      <header class="log-header">
+        <div class="eyebrow rv" data-i18n="lg_eb">FLIGHT LOG</div>
+        <h2 class="log-title rv" style="--d:.07s" data-i18n="lg_t">TRAJECTORY</h2>
+        <p class="log-lede rv" style="--d:.12s" data-i18n="lg_intro">I started in graphic design. Today I build tools my colleagues use at work.</p>
+      </header>
+      <a class="log-credit" href="https://images.nasa.gov/details/art002e021219"
+         aria-label="Earthset on the Far Side, photo by NASA on Artemis II" data-aria-th="ภาพโลกลับขอบดวงจันทร์โดย NASA จากภารกิจ Artemis II">NASA / ARTEMIS II <span aria-hidden="true">↗</span></a>
+      <nav class="log-route" aria-label="Career timeline" data-aria-th="ไทม์ไลน์อาชีพ">
+        <a class="log-stop" href="#log-current">
+          <span class="log-year">2025 <span class="log-present" data-i18n="lg_present">– Now</span></span>
+          <span class="log-phase" data-i18n="lg_ops">Tech &amp; public service</span>
+        </a>
+        <a class="log-stop" href="#log-2023">
+          <span class="log-year">2023</span>
+          <span class="log-phase" data-i18n="lg_comms">Design &amp; comms</span>
+        </a>
+        <a class="log-stop" href="#log-2021">
+          <span class="log-year">2021</span>
+          <span class="log-phase" data-i18n="lg_design">Graphic design</span>
+        </a>
+      </nav>
+      <div class="log-chapters">
+        <div class="log-chapter" id="log-current" tabindex="-1" role="group" aria-labelledby="log-current-title">
+          <h3 class="log-chapter-title" id="log-current-title" data-i18n="lg_band_now">Current roles</h3>
+          <article class="log-entry">
+            <p class="log-date" data-i18n="lg2_date">2025 — now</p>
+            <h4 class="log-role" data-i18n="lg2_r">Technical Operations Associate</h4>
+            <p class="log-place" data-i18n="lg_free_n">Freelance Tech · Self-Employed</p>
             <p class="log-note" data-i18n="lg2_d">Self-taught. Ships tools with AI-assisted workflow.</p>
-          </div>
-        </article>
-
-        <article class="log-entry">
-          <div class="log-yr">2025</div>
-          <div class="log-card">
-            <div class="log-card-head">
-              <h3 class="log-role" data-i18n="lg1_r">Investigator — Comm. &amp; Special Affairs</h3>
-              <div class="log-date" data-i18n="lg1_date">Jul 2025 — now</div>
-            </div>
-            <div class="log-place">
+            <button type="button" class="log-work" data-project="aiCliLauncher" aria-haspopup="dialog">
+              <img src="assets/images/projects/log-ai-cli-launcher.webp" alt="" width="210" height="128" loading="lazy" decoding="async">
+              <span data-i18n="lg_work_cli">Universal AI CLI Launcher</span>
+            </button>
+          </article>
+          <article class="log-entry">
+            <p class="log-date" data-i18n="lg1_date">Jul 2025 — now</p>
+            <h4 class="log-role" data-i18n="lg1_r">Investigator — Comm. &amp; Special Affairs</h4>
+            <p class="log-place">
               <span class="log-seal" aria-hidden="true"><img src="assets/images/nacc.png" alt="" width="32" height="32" decoding="async" loading="lazy"></span>
               <span data-i18n="lg_nacc_n">NACC</span>
-            </div>
+            </p>
             <p class="log-note" data-i18n="lg1_d">Day job: investigation communications. Independently built the office’s official-letter parking request and allocation system.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="log-band is-past">
-        <div class="log-band-label"><span class="pip" aria-hidden="true"></span><span data-i18n="lg_band_past">PAST</span></div>
-
-        <article class="log-entry">
-          <div class="log-yr">2023</div>
-          <div class="log-card">
-            <div class="log-card-head">
-              <h3 class="log-role" data-i18n="lg3_r">Intern — Comms · Graphics</h3>
-              <div class="log-date" data-i18n="lg3_date">Feb–Jun 2023 · 3 mo</div>
-            </div>
-            <div class="log-place">
+            <button type="button" class="log-work" data-project="parking" aria-haspopup="dialog">
+              <img src="assets/images/projects/log-parking-request.webp" alt="" width="210" height="128" loading="lazy" decoding="async">
+              <span data-i18n="lg_work_parking">Parking request system</span>
+            </button>
+          </article>
+        </div>
+        <div class="log-chapter" id="log-2023" tabindex="-1" role="group" aria-labelledby="log-2023-title">
+          <h3 class="log-chapter-title" id="log-2023-title">2023</h3>
+          <article class="log-entry">
+            <p class="log-date" data-i18n="lg3_date">Feb–Jun 2023 · 3 mo</p>
+            <h4 class="log-role" data-i18n="lg3_r">Intern — Comms · Graphics</h4>
+            <p class="log-place">
               <span class="log-seal" aria-hidden="true"><img src="assets/images/nacc.png" alt="" width="32" height="32" decoding="async" loading="lazy"></span>
               <span data-i18n="lg_nacc_n">NACC</span>
-            </div>
+            </p>
             <p class="log-note" data-i18n="lg3_d">3 months in government comms. Design met real process.</p>
-          </div>
-        </article>
-
-        <article class="log-entry">
-          <div class="log-yr">2023</div>
-          <div class="log-card">
-            <div class="log-card-head">
-              <h3 class="log-role" data-i18n="lg4a_r">Graphics Design · Mid-level</h3>
-              <div class="log-date" data-i18n="lg4a_date">2023–2025 · 2 yr</div>
-            </div>
-            <div class="log-place" data-i18n="lg_gfx_n">Freelance Graphic Designer</div>
-          </div>
-        </article>
-
-        <article class="log-entry">
-          <div class="log-yr">2021</div>
-          <div class="log-card">
-            <div class="log-card-head">
-              <h3 class="log-role" data-i18n="lg4b_r">Graphics Design · Junior</h3>
-              <div class="log-date" data-i18n="lg4b_date">2021–2023 · 2 yr</div>
-            </div>
-            <div class="log-place" data-i18n="lg_gfx_n">Freelance Graphic Designer</div>
+          </article>
+          <article class="log-entry">
+            <p class="log-date" data-i18n="lg4a_date">2023–2025 · 2 yr</p>
+            <h4 class="log-role" data-i18n="lg4a_r">Graphics Design · Mid-level</h4>
+            <p class="log-place" data-i18n="lg_gfx_n">Freelance Graphic Designer</p>
+          </article>
+        </div>
+        <div class="log-chapter" id="log-2021" tabindex="-1" role="group" aria-labelledby="log-2021-title">
+          <h3 class="log-chapter-title" id="log-2021-title">2021</h3>
+          <article class="log-entry">
+            <p class="log-date" data-i18n="lg4b_date">2021–2023 · 2 yr</p>
+            <h4 class="log-role" data-i18n="lg4b_r">Graphics Design · Junior</h4>
+            <p class="log-place" data-i18n="lg_gfx_n">Freelance Graphic Designer</p>
             <p class="log-note" data-i18n="lg4_d">4 years client work. Design eye behind the code.</p>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </div>
   </div>
@@ -4054,11 +4126,9 @@ function openProjectDialog(id,trigger){
   if(dossierScroll) dossierScroll.scrollTop=0;
 }
 function closeProjectDialog(){if(projectDialog?.open) projectDialog.close();}
-$('#projectGrid')?.addEventListener('click',e=>{
-  const button=e.target.closest?.('.project-open');
-  const grid=e.currentTarget;
-  if(!button||!grid.contains(button)) return;
-  openProjectDialog(button.dataset.project,button);
+document.addEventListener('click',e=>{
+  const button=e.target.closest?.('#projectGrid .project-open, #log .log-work');
+  if(button) openProjectDialog(button.dataset.project,button);
 });
 projectDialogClose?.addEventListener('click',closeProjectDialog);
 projectDialogVideo?.addEventListener('click',()=>{
@@ -4647,8 +4717,11 @@ const TH={
   d_why:"01 // เหตุผลของภารกิจ", d_workflow:"02 // ขั้นตอนการทำงาน", d_arch:"03 // สถาปัตยกรรมระบบ", d_stack:"04 // เทคโนโลยีและหน้าที่", d_video:"05 // วิดีโอสาธิต", d_hl:"06 // การตัดสินใจเชิงวิศวกรรม",
   sp_eb:"สเปกยาน", sp_t:"ระบบและขีดความสามารถ",
   h_sys:"ระบบ", h_cls:"ประเภท", h_hrs:"ชั่วโมงบิน (ประมาณ)", h_cap:"ความสามารถ",
-  lg_eb:"บันทึกการบิน", lg_t:"เส้นทาง",
-  lg_band_now:"ปัจจุบัน · กำลังทำ", lg_band_past:"อดีต",
+  lg_eb:"บันทึกการบิน", lg_t:"เส้นทางอาชีพ",
+  lg_intro:"ผมเริ่มจากงานกราฟิก วันนี้ผมสร้างเครื่องมือให้เพื่อนร่วมงานใช้จริง",
+  lg_design:"กราฟิกดีไซน์", lg_comms:"กราฟิกและงานสื่อสาร",
+  lg_present:"– ปัจจุบัน", lg_ops:"เทคนิคและงานภาครัฐ",
+  lg_band_now:"บทบาทปัจจุบัน", lg_work_cli:"Universal AI CLI Launcher", lg_work_parking:"ระบบขอและจัดที่จอดรถ",
   lg_free_n:"Freelance Tech · Self-Employed",
   lg_nacc_n:"ป.ป.ช.",
   lg_gfx_n:"Freelance Graphic Designer",
