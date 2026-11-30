@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KITTIPHUM PRASOMSAP — BlueWhaleX</title>
-<meta name="description" content="Kittiphum Prasomsap (BlueWhaleX) — Technical Operations · Emerging Technologies.">
+<meta name="description" content="Kittiphum Prasomsap (BlueWhaleX). I build software for day-to-day operations, from recordkeeping and approvals to automation tools and AI prototypes.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="KITTIPHUM PRASOMSAP — BlueWhaleX">
-<meta property="og:description" content="Tech Enthusiast · Innovation Driven · Constant Learner.">
+<meta property="og:description" content="Kittiphum Prasomsap (BlueWhaleX). I build software for day-to-day operations, from recordkeeping and approvals to automation tools and AI prototypes.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/images/portrait-suit.jpg">
+<meta property="og:url" content="https://bluewhalex-pf.vercel.app/">
+<meta property="og:image" content="https://bluewhalex-pf.vercel.app/assets/images/portrait-suit.jpg">
 <link rel="icon" type="image/png" href="assets/images/logo.png">
 <link rel="apple-touch-icon" href="assets/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2117,7 +2118,7 @@ body.lang-flash main{animation:lang .3s ease}
           <span class="line"><span style="--d:.35s">KITTIPHUM</span></span>
           <span class="line"><span style="--d:.5s">PRASOMSAP</span></span>
         </h1>
-        <p class="sub hero-sub rv" style="--d:.18s" data-i18n="hero_sub">Technical operations and emerging tech — real tools for real ops.</p>
+        <p class="sub hero-sub rv" style="--d:.18s" data-i18n="hero_sub">I build software for day-to-day operations, from recordkeeping and approvals to automation tools and AI prototypes.</p>
         <div class="hero-role rv" style="--d:.24s" aria-label="Personal vision" data-aria-th="วิสัยทัศน์ส่วนตัว">
           <span data-i18n="hero_t1">SYSTEMS THINKING</span>
           <span data-i18n="hero_t2">REAL-WORLD IMPACT</span>
@@ -3601,99 +3602,97 @@ const PROJECTS={
       statusId:'desktop-build',
       statusLabel:{en:'WINDOWS DESKTOP BUILD',th:'แอปเดสก์ท็อป Windows'},
       blurb:{
-        en:'A human-in-the-loop Windows analysis tool that aligns a visible board with legal game state, Stockfish reasoning, and transparent visual guidance—without autoplay.',
-        th:'เครื่องมือวิเคราะห์หมากรุกบน Windows แบบ human-in-the-loop ที่เชื่อมกระดานบนหน้าจอเข้ากับสถานะเกมที่ถูกกติกา การวิเคราะห์ Stockfish และคำแนะนำแบบโปร่งใส โดยไม่เดินหมากอัตโนมัติ'
+        en:'A Windows chess practice tool. Record moves by hand, analyze the position with Stockfish, and see suggested moves on a transparent overlay.',
+        th:'เครื่องมือฝึกหมากรุกบน Windows ผู้เล่นบันทึกการเดินหมากเอง แล้วดูคำแนะนำจาก Stockfish ผ่านโอเวอร์เลย์โปร่งใสบนกระดาน'
       },
-      tags:['Python','PySide6','OpenCV','Stockfish'],
-      stackTokens:['python','pyside6','opencv','stockfish'],
-      thumb:{src:'assets/images/projects/chess-vision-concept.webp',width:1440,height:900,alt:{en:'Monochrome concept visualization of a chessboard under computer-vision analysis',th:'ภาพกราฟิกขาวดำแสดงกระดานหมากรุกภายใต้การวิเคราะห์ด้วยคอมพิวเตอร์วิทัศน์'}}
+      tags:['Python','PySide6','Stockfish'],
+      stackTokens:['python','pyside6','stockfish'],
+      thumb:{src:'assets/images/projects/chess-vision-concept.webp',width:1440,height:900,alt:{en:'Monochrome concept illustration of a chessboard with analysis overlays',th:'ภาพแนวคิดขาวดำของกระดานหมากรุกพร้อมโอเวอร์เลย์วิเคราะห์'}}
     },
     identity:{mark:'CV'},
     video:{title:{en:'Chess Vision Assistant · calibration and analysis demo',th:'Chess Vision Assistant · วิดีโอสาธิตการปรับเทียบและวิเคราะห์'}},
     technology:[
-      {name:'Python',mark:'PY',role:{en:'Connects the desktop interface, capture pipeline, chess rules, engine process, overlays, storage, and diagnostics.',th:'เชื่อมหน้าจอเดสก์ท็อป การจับภาพ กติกาหมากรุก เอนจิน โอเวอร์เลย์ การจัดเก็บ และ diagnostics'}},
-      {name:'PySide6 + QThread',mark:'QT',role:{en:'Builds the Windows interface and moves capture or analysis work off the UI thread to keep controls responsive.',th:'สร้างหน้าจอ Windows และย้ายงานจับภาพหรือวิเคราะห์ออกจาก UI thread เพื่อให้การควบคุมตอบสนองต่อเนื่อง'}},
-      {name:'OpenCV + NumPy',mark:'CV',role:{en:'Warps perspective, measures board-cell differences, tracks occupancy, and stabilizes calibrated visual input.',th:'ปรับ perspective วัดความต่างรายช่อง ติดตาม occupancy และทำให้ข้อมูลภาพจากกระดานที่ปรับเทียบมีความนิ่ง'}},
+      {name:'Python',mark:'PY',role:{en:'Connects the desktop interface, move entry, chess rules, engine process, overlays, and local storage.',th:'เชื่อมหน้าจอเดสก์ท็อป การบันทึกหมาก กติกาหมากรุก เอนจิน โอเวอร์เลย์ และการจัดเก็บในเครื่อง'}},
+      {name:'PySide6 + QThread',mark:'QT',role:{en:'Provides the Windows side panel and runs engine analysis in a background worker.',th:'สร้างแผงควบคุมบน Windows และประมวลผลการวิเคราะห์ในเธรดเบื้องหลัง'}},
       {name:'python-chess',mark:'PC',role:{en:'Owns legal move validation, FEN state, special moves, history, and PGN export.',th:'ดูแลกติกาการเดิน สถานะ FEN special move ประวัติ และการส่งออก PGN'}},
       {name:'Stockfish UCI',mark:'SF',role:{en:'Analyzes legal positions and returns best moves and principal variations through a separate engine process.',th:'วิเคราะห์ตำแหน่งที่ถูกกติกาและส่ง best move กับ principal variation ผ่าน process เอนจินแยก'}},
-      {name:'MSS + DXCam',mark:'SC',role:{en:'Captures the calibrated screen region, with an optional accelerated Windows backend for suitable machines.',th:'จับภาพเฉพาะพื้นที่กระดานที่ปรับเทียบ พร้อม backend เร่งความเร็วบน Windows เป็นตัวเลือก'}},
-      {name:'pytest + PyInstaller',mark:'QA',role:{en:'Validates move, vision, storage, and security behavior, then packages the application for Windows.',th:'ทดสอบการเดิน vision การจัดเก็บ และความปลอดภัย ก่อนแพ็กแอปสำหรับ Windows'}}
+      {name:'pytest + PyInstaller',mark:'QA',role:{en:'Covers move tracking and storage in tests and supports Windows packaging.',th:'ทดสอบการบันทึกหมากและการจัดเก็บข้อมูล พร้อมรองรับการแพ็กแอปสำหรับ Windows'}}
     ],
     en:{
       title:'Chess Vision Assistant',status:'WINDOWS DESKTOP BUILD',
-      summary:'A Windows practice and analysis application that combines calibrated board capture, legal chess-state tracking, Stockfish guidance, and a transparent overlay while keeping every real move under the player’s control.',
-      relation:'For practice and analysis only. The app does not control the mouse, autoplay moves, or bypass anti-cheat. Stockfish is installed separately, and no public executable is currently published.',
+      summary:'In this Windows practice tool, the player enters each move on the side panel, on the aligned overlay, or in UCI notation. Stockfish analyzes the recorded position and the overlay shows its suggested move.',
+      relation:'Use for personal study and in settings that explicitly allow outside assistance. Install Stockfish separately.',
       problem:'Chess engines understand positions, but a player practising on a visual board still has to translate between screen coordinates, legal game state, engine notation, and the move they must physically make. That context switching interrupts study.',
-      purpose:'Create a human-in-the-loop bridge that calibrates the visible board, maintains a legal internal position, requests time-bounded Stockfish analysis, and explains the result through an aligned overlay.',
-      outcome:'The player receives visual guidance and a reviewable game record while retaining full control of every move. Clear boundaries—no mouse automation, no autoplay, and no anti-cheat bypass—keep the tool focused on permitted training and analysis.',
+      purpose:'Keep the position entered by the player in sync with chess rules, then show time-bounded Stockfish analysis directly over the board.',
+      outcome:'The player makes and confirms each move, follows visual guidance when needed, and can review or export the recorded game.',
       facts:[
         ['Platform','Windows 10/11 · Python 3.12–3.13'],
         ['Engine','Separately installed Stockfish process over UCI'],
-        ['Capture','MSS with optional DXCam acceleration'],
+        ['Move input','Board squares, overlay clicks, or UCI notation'],
         ['Analysis options','MultiPV · ponder · Polyglot opening book · Syzygy tablebases'],
         ['Local data','Profiles, configuration, logs, and PGN exports under %APPDATA%\\ChessVisionAssistant'],
         ['Release state','Public source and build script; no published binary release or CI-backed result']
       ],
       workflow:[
         'Select the game board, position its four corners, choose orientation, and save a calibration profile.',
-        'Record moves through board-square or UCI input, with calibrated vision modules available to observe board changes.',
+        'Record the opponent’s move using the side panel, an overlay click, or UCI notation.',
         'Stockfish analyses the current FEN and returns a best move with principal variations.',
         'The transparent overlay renders arrows or ghost pieces while the player makes and confirms the move manually.',
         'Review move history or export the recorded game as PGN.'
       ],
       architecture:[
-        ['Desktop interface','A multi-page PySide6 application uses background QThread workers to keep screen capture away from the UI thread.'],
-        ['Vision pipeline','Perspective warping, cell occupancy and difference scoring, stability checks, and legal-move candidate matching interpret calibrated board changes.'],
+        ['Desktop interface','The PySide6 side panel provides manual move entry, setup, and engine controls.'],
+        ['Board alignment','Four-corner calibration maps the overlay and interactive squares to the visible board.'],
         ['Chess core','python-chess owns move legality, FEN, castling, en passant, promotion, history, and PGN export.'],
         ['Engine & overlay','Stockfish UCI analysis is isolated from a Win32/PySide overlay that switches between click-through guidance and interactive square recording.'],
         ['Storage & security','Profiles persist locally; optional API secrets use Windows DPAPI and diagnostic logs redact recognised credential patterns.']
       ],
-      stack:['Python 3.12–3.13','PySide6','OpenCV','NumPy','python-chess','Stockfish UCI','MSS','DXCam','Pillow','pytest','PyInstaller','Windows DPAPI'],
+      stack:['Python 3.12–3.13','PySide6','python-chess','Stockfish UCI','pytest','PyInstaller','Windows DPAPI'],
       highlights:[
-        'Maintains a clear safety boundary: no mouse control, autoplay, or anti-cheat bypass.',
+        'Keeps move entry and execution under the player’s control.',
         'Uses time-bounded engine analysis to avoid continuous CPU load while keeping ponder optional.',
         'Supports opening books and Syzygy endgame tablebases without bundling Stockfish.',
         'Provides best-move arrows, ghost-board guidance, calibration, and click-to-record overlay modes.',
-        'Includes tests for move tracking, special moves, perspective, orientation, FEN, PGN, and secret storage.',
+        'Includes tests for move tracking, special moves, board alignment, orientation, FEN, and PGN.',
         'Keeps Stockfish as a separately installed executable with its upstream GPL terms intact.'
       ]
     },
     th:{
       title:'ผู้ช่วยวิเคราะห์หมากรุกจากภาพหน้าจอ',status:'แอปเดสก์ท็อป Windows',
-      summary:'แอปฝึกและวิเคราะห์หมากรุกบน Windows ที่รวมการจับภาพกระดานแบบปรับเทียบ การติดตามสถานะเกมที่ถูกกติกา คำแนะนำจาก Stockfish และโอเวอร์เลย์โปร่งใส โดยผู้เล่นยังควบคุมการเดินจริงทุกครั้ง',
-      relation:'ใช้เพื่อฝึกและวิเคราะห์เท่านั้น แอปไม่ควบคุมเมาส์ ไม่เดินหมากอัตโนมัติ และไม่หลบระบบ anti-cheat ผู้ใช้ต้องติดตั้ง Stockfish แยกต่างหาก และขณะนี้ยังไม่มีไฟล์โปรแกรมเผยแพร่สาธารณะ',
+      summary:'แอปฝึกหมากรุกบน Windows ให้ผู้เล่นบันทึกการเดินผ่านกระดานในแผงควบคุม โอเวอร์เลย์ที่จัดตำแหน่งแล้ว หรือรูปแบบ UCI จากนั้น Stockfish วิเคราะห์ตำแหน่งและแสดงคำแนะนำบนโอเวอร์เลย์',
+      relation:'ใช้เพื่อฝึกส่วนตัวและในบริบทที่อนุญาตให้ใช้เครื่องมือช่วยวิเคราะห์อย่างชัดเจน ผู้ใช้ติดตั้ง Stockfish แยกต่างหาก',
       problem:'เอนจินหมากรุกเข้าใจตำแหน่งบนกระดาน แต่ผู้เล่นที่ฝึกจากกระดานบนหน้าจอยังต้องแปลงพิกัด สถานะเกม notation ของเอนจิน และหมากที่ต้องเดินจริงไปมา ทำให้จังหวะการเรียนรู้ขาดตอน',
-      purpose:'สร้างสะพานแบบ human-in-the-loop ที่ปรับเทียบกระดานภาพ รักษาสถานะภายในให้ถูกกติกา ขอการวิเคราะห์ Stockfish แบบจำกัดเวลา และอธิบายผลผ่านโอเวอร์เลย์ที่ตรงกับกระดาน',
-      outcome:'ผู้เล่นได้คำแนะนำเชิงภาพและประวัติเกมที่ตรวจย้อนหลังได้ โดยยังควบคุมทุกการเดินเอง ขอบเขตที่ชัดเจน—ไม่ควบคุมเมาส์ ไม่ autoplay และไม่หลบ anti-cheat—ทำให้เครื่องมืออยู่ในบริบทการฝึกและวิเคราะห์ที่ได้รับอนุญาต',
+      purpose:'ตรวจสอบว่าตำแหน่งที่ผู้เล่นบันทึกสอดคล้องกับกติกา แล้วแสดงผลการวิเคราะห์แบบจำกัดเวลาจาก Stockfish บนกระดาน',
+      outcome:'ผู้เล่นเป็นคนเดินและยืนยันหมากทุกครั้ง ดูคำแนะนำบนกระดานได้ และย้อนดูหรือส่งออกเกมที่บันทึกไว้ได้',
       facts:[
         ['แพลตฟอร์ม','Windows 10/11 · Python 3.12–3.13'],
         ['เอนจิน','ติดตั้ง Stockfish แยกและสื่อสารผ่าน UCI'],
-        ['การจับภาพ','MSS พร้อมตัวเลือกเร่งความเร็วด้วย DXCam'],
+        ['การบันทึกหมาก','เลือกช่องบนกระดาน คลิกผ่านโอเวอร์เลย์ หรือกรอกรูปแบบ UCI'],
         ['ตัวเลือกการวิเคราะห์','MultiPV · ponder · Polyglot opening book · Syzygy tablebases'],
         ['ข้อมูลในเครื่อง','โปรไฟล์ การตั้งค่า log และไฟล์ PGN ใต้ %APPDATA%\\ChessVisionAssistant'],
         ['สถานะการเผยแพร่','เปิดเผยซอร์สและสคริปต์ build แต่ยังไม่มี binary release หรือผลทดสอบที่ยืนยันด้วย CI']
       ],
       workflow:[
         'เลือกกระดานเกม วางมุมทั้งสี่ เลือกทิศทาง และบันทึกเป็น calibration profile',
-        'บันทึกการเดินผ่านช่องบนกระดานหรือรูปแบบ UCI โดยมีโมดูล vision ที่ปรับเทียบแล้วสำหรับติดตามการเปลี่ยนแปลง',
+        'บันทึกการเดินของคู่แข่งผ่านแผงควบคุม คลิกช่องบนโอเวอร์เลย์ หรือกรอกรูปแบบ UCI',
         'Stockfish วิเคราะห์ FEN ปัจจุบันและส่งคืน best move พร้อม principal variation',
         'โอเวอร์เลย์โปร่งใสแสดงลูกศรหรือ ghost piece ขณะที่ผู้เล่นเป็นผู้เดินและยืนยันหมากด้วยตนเอง',
         'ตรวจประวัติการเดินหรือส่งออกเกมที่บันทึกเป็นไฟล์ PGN'
       ],
       architecture:[
-        ['ส่วนติดต่อเดสก์ท็อป','แอปหลายหน้าด้วย PySide6 ใช้ QThread เบื้องหลังเพื่อแยกงานจับภาพออกจากเธรด UI'],
-        ['กระบวนการ vision','ปรับ perspective คำนวณ occupancy และความต่างของแต่ละช่อง ตรวจความนิ่ง และจับคู่ candidate move ที่ถูกกติกา'],
+        ['ส่วนติดต่อเดสก์ท็อป','แผงควบคุม PySide6 ใช้บันทึกการเดิน ตั้งค่ากระดาน และควบคุมเอนจิน'],
+        ['การจัดตำแหน่งกระดาน','ปรับมุมทั้งสี่เพื่อจัดโอเวอร์เลย์และช่องที่คลิกได้ให้ตรงกับกระดานจริง'],
         ['แกนหมากรุก','python-chess ดูแลกติกาการเดิน FEN castling en passant promotion ประวัติ และการส่งออก PGN'],
         ['เอนจินและโอเวอร์เลย์','แยก Stockfish UCI ออกจากโอเวอร์เลย์ Win32/PySide ที่สลับได้ระหว่างโหมด click-through และบันทึกช่องแบบโต้ตอบ'],
         ['การจัดเก็บและความปลอดภัย','เก็บโปรไฟล์ไว้ในเครื่อง ใช้ Windows DPAPI สำหรับ secret ทางเลือก และปกปิดรูปแบบ credential ที่รู้จักใน diagnostic log']
       ],
-      stack:['Python 3.12–3.13','PySide6','OpenCV','NumPy','python-chess','Stockfish UCI','MSS','DXCam','Pillow','pytest','PyInstaller','Windows DPAPI'],
+      stack:['Python 3.12–3.13','PySide6','python-chess','Stockfish UCI','pytest','PyInstaller','Windows DPAPI'],
       highlights:[
-        'กำหนดขอบเขตความปลอดภัยชัดเจน — ไม่ควบคุมเมาส์ ไม่เดินอัตโนมัติ และไม่หลบระบบ anti-cheat',
+        'ให้ผู้เล่นเป็นผู้บันทึกและเดินหมากเองทุกครั้ง',
         'จำกัดเวลาวิเคราะห์ของเอนจินเพื่อลดการใช้ CPU ต่อเนื่อง และเปิด ponder เป็นตัวเลือก',
         'รองรับ opening book และ Syzygy endgame tablebase โดยไม่รวม Stockfish มากับโปรเจกต์',
         'มีลูกศร best move, ghost board, calibration และโหมด click-to-record บนโอเวอร์เลย์',
-        'มีชุดทดสอบครอบคลุมการติดตามการเดิน special move perspective ทิศทาง FEN PGN และการเก็บ secret',
+        'มีชุดทดสอบการบันทึกหมาก การเดินพิเศษ การจัดตำแหน่งกระดาน ทิศทาง FEN และ PGN',
         'แยก Stockfish เป็น executable ที่ผู้ใช้ติดตั้งเองและคงเงื่อนไข GPL ของต้นฉบับ'
       ]
     }
@@ -3807,6 +3806,80 @@ const PROJECTS={
         'แสดง telemetry แยกต่อบัญชี และบอกตรง ๆ เมื่อ Grok Build หรือ Provider ที่ใช้ system keyring ไม่มี interface ที่ปลอดภัย',
         'รับข้อมูล Claude แบบ passive ผ่าน Status Line เมื่อรองรับ จึงไม่สร้าง model request และไม่ทำให้ launcher เปิดช้าลง'
       ]
+    }
+  },
+  aiRcMissionControl:{
+    source:'https://github.com/Sleepingknight0/AI-RC-mission-control',
+    catalog:{
+      code:'AI-OPS // 02',
+      classId:'ai-session-orchestration',
+      classLabel:{en:'AI SESSION ORCHESTRATION',th:'เครื่องมือจัดการเซสชัน AI'},
+      statusId:'prototype',
+      statusLabel:{en:'PROTOTYPE 0',th:'ต้นแบบ 0'},
+      blurb:{
+        en:'A Windows-first browser console for starting and resuming Codex sessions, following streamed activity, and reviewing approval requests.',
+        th:'คอนโซลบนเบราว์เซอร์สำหรับ Windows ใช้เปิดหรือกลับไปทำงานในเซสชัน Codex ติดตามกิจกรรมแบบสตรีม และตรวจคำขออนุมัติ'
+      },
+      tags:['TypeScript','React','WebSocket','Codex'],
+      stackTokens:['typescript','react','websocket','codex'],
+      thumb:{src:'assets/images/projects/ai-rc-architecture.webp',width:1200,height:750,alt:{en:'Diagram showing the browser connecting to Core over WebSocket, then to the Connector and Codex over stdio',th:'แผนผังแสดงเบราว์เซอร์เชื่อมกับ Core ผ่าน WebSocket จากนั้นผ่าน Connector ไปยัง Codex ด้วย stdio'}}
+    },
+    identity:{mark:'RC'},
+    technology:[
+      {name:'TypeScript + pnpm',mark:'TS',role:{en:'Organizes the applications and their shared domain and protocol packages in one workspace.',th:'จัดแอปและแพ็กเกจโดเมนกับโปรโตคอลที่ใช้ร่วมกันไว้ในเวิร์กสเปซเดียว'}},
+      {name:'React',mark:'UI',role:{en:'Renders the session catalog, timeline, and approval controls in the browser.',th:'แสดงรายการเซสชัน ไทม์ไลน์ และปุ่มจัดการคำขออนุมัติบนเบราว์เซอร์'}},
+      {name:'WebSocket',mark:'WS',role:{en:'Carries commands to the local Core and streams normalized activity back to the browser.',th:'ส่งคำสั่งถึง Core ในเครื่องและสตรีมกิจกรรมที่ปรับเป็นรูปแบบกลางกลับไปยังเบราว์เซอร์'}},
+      {name:'Codex app-server',mark:'CX',role:{en:'Provides the native session and event interface used by the Connector over stdio.',th:'ให้ Connector เข้าถึงเซสชันและเหตุการณ์ของ Codex ผ่าน stdio'}}
+    ],
+    en:{
+      title:'AI-RC Mission Control',status:'PROTOTYPE 0',
+      summary:'A Windows-first prototype that brings Codex sessions, streaming activity, and approval requests into a browser interface backed by a local service.',
+      relation:'Public source code for Prototype 0. The documented session workflow runs on Windows.',
+      problem:'Working across AI CLI sessions makes it easy to lose track of which session is active and which actions need review.',
+      purpose:'Give the operator a single browser interface for opening sessions, following activity, and making approval decisions.',
+      outcome:'The prototype can create or resume Codex sessions and stream their activity and approval requests to a browser timeline.',
+      facts:[
+        ['Stage','Prototype 0'],
+        ['Platform','Windows-first with a browser interface'],
+        ['Demonstrated provider','Codex']
+      ],
+      workflow:[
+        'Choose a Codex session or create one from the browser.',
+        'Send input through the local Core and its Connector.',
+        'Follow streamed activity and review approval requests in the browser.'
+      ],
+      architecture:[
+        ['Browser','The React interface renders sessions and activity.'],
+        ['Core','A local WebSocket service connects the browser to the session runtime.'],
+        ['Connector','The Connector talks to the Codex app-server over stdio and normalizes its events.']
+      ],
+      stack:['TypeScript','pnpm','React','WebSocket','Codex app-server'],
+      highlights:['Creates and resumes native Codex sessions.','Streams activity and approval requests into the same interface.']
+    },
+    th:{
+      title:'AI-RC Mission Control',status:'ต้นแบบ 0',
+      summary:'ต้นแบบสำหรับ Windows ที่รวมเซสชัน Codex กิจกรรมแบบสตรีม และคำขออนุมัติไว้ในหน้าเว็บที่เชื่อมกับบริการบนเครื่อง',
+      relation:'เผยแพร่ซอร์สโค้ดของต้นแบบ 0 โดยเวิร์กโฟลว์เซสชันที่ระบุในเอกสารทำงานบน Windows',
+      problem:'เมื่อทำงานหลายเซสชันผ่าน AI CLI การติดตามว่าเซสชันใดกำลังทำงานหรือรายการใดรออนุมัติทำได้ยาก',
+      purpose:'ให้ผู้ใช้งานเปิดเซสชัน ติดตามกิจกรรม และพิจารณาคำขออนุมัติได้จากหน้าเว็บเดียว',
+      outcome:'ต้นแบบสร้างหรือเปิดเซสชัน Codex เดิมได้ พร้อมสตรีมกิจกรรมและคำขออนุมัติในไทม์ไลน์บนเบราว์เซอร์',
+      facts:[
+        ['สถานะ','ต้นแบบ 0'],
+        ['แพลตฟอร์ม','Windows เป็นหลัก ใช้งานผ่านเบราว์เซอร์'],
+        ['ผู้ให้บริการที่สาธิต','Codex']
+      ],
+      workflow:[
+        'เลือกเซสชัน Codex เดิมหรือสร้างเซสชันใหม่ผ่านเบราว์เซอร์',
+        'ส่งข้อความผ่าน Core และ Connector ที่ทำงานบนเครื่อง',
+        'ติดตามกิจกรรมและตรวจคำขออนุมัติบนเบราว์เซอร์'
+      ],
+      architecture:[
+        ['เบราว์เซอร์','หน้า React แสดงเซสชันและกิจกรรม'],
+        ['Core','บริการ WebSocket ในเครื่องเชื่อมเบราว์เซอร์กับส่วนที่จัดการเซสชัน'],
+        ['Connector','สื่อสารกับ Codex app-server ผ่าน stdio และแปลงเหตุการณ์เป็นรูปแบบกลาง']
+      ],
+      stack:['TypeScript','pnpm','React','WebSocket','Codex app-server'],
+      highlights:['สร้างและกลับไปทำงานต่อในเซสชัน Codex ได้โดยตรง','ติดตามกิจกรรมและพิจารณาคำขออนุมัติในหน้าเดียว']
     }
   }
 };
@@ -4108,7 +4181,7 @@ const STACK_LABELS={
   sheets:'Google Sheets',reportlab:'ReportLab',pandas:'pandas',turborepo:'Turborepo',react:'React',
   zod:'Zod',tailwind:'Tailwind',recharts:'Recharts',javascript:'JavaScript',threejs:'Three.js',
   webgl:'WebGL',vercel:'Vercel',pyside6:'PySide6',opencv:'OpenCV',stockfish:'Stockfish',
-  powershell:'PowerShell',windows:'Windows',json:'JSON',cli:'CLI'
+  powershell:'PowerShell',windows:'Windows',json:'JSON',cli:'CLI',websocket:'WebSocket',codex:'Codex'
 };
 let projectLimit=12,stackExpanded=false,searchTimer=0,catalogBuilt=false,filtersOpen=false;
 const projectFilters={status:'',stack:'',class:''};
@@ -4483,7 +4556,7 @@ const TH={
   nav_m:"ภารกิจ", nav_s:"สเปก", nav_l:"บันทึกการบิน", nav_u:"ติดต่อ", nav_ai:"AI",
   hero_eb_kind:"พอร์ตโฟลิโอสายเทค",
   hero_eb_sub:"ดาดฟ้าภารกิจ",
-  hero_sub:"ปฏิบัติการเทคนิคและเทคโนโลยีเกิดใหม่ — เครื่องมือจริงสำหรับงานจริง",
+  hero_sub:"ผมพัฒนาซอฟต์แวร์สำหรับงานปฏิบัติการ ตั้งแต่ระบบบันทึกข้อมูลและอนุมัติงาน ไปจนถึงเครื่องมืออัตโนมัติและต้นแบบ AI",
   hero_t1:"คิดเชิงระบบ", hero_t2:"สร้างผลลัพธ์จริง", hero_t3:"สร้างด้วยพลัง AI",
   hero_cta:"ดูภารกิจ", hero_cta2:"ติดต่อ", scroll:"เลื่อน",
   pr_eb:"ทะเบียนภารกิจ — ผลงานคัดสรร", pr_title:"ระบบและโปรเจกต์",

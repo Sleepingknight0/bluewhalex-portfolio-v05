@@ -26,6 +26,7 @@ This repository is intentionally lean. It stores the production-ready portfolio 
 | **Starlink Mission Control** | Explains satellite-network concepts through a guided bilingual 3D experience. | [Live](https://starlink-plum.vercel.app) · [Code](https://github.com/Sleepingknight0/BWX-STARLINK) |
 | **Chess Vision Assistant** | Records moves by hand, tracks legal game state, analyzes with Stockfish, and draws overlay guidance. | [Code](https://github.com/Sleepingknight0/chess-vision-assistant) |
 | **Universal AI CLI Launcher** | Unifies account selection and supported AI command-line tools on Windows. | [Case study](projects/universal-ai-cli-launcher/README.md) |
+| **AI-RC Mission Control** | Windows-first prototype for Codex sessions, streamed activity, and approval requests. | [Code](https://github.com/Sleepingknight0/AI-RC-mission-control) |
 
 ## Portfolio Build
 
