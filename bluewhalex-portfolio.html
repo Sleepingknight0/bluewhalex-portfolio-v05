@@ -2578,7 +2578,7 @@ body.lang-flash main{animation:lang .3s ease}
           <span data-i18n="hero_t3">AI-AMPLIFIED BUILD</span>
         </div>
         <div class="btns rv" style="--d:.3s">
-          <a class="btn signal mag" href="#m1" data-i18n="hero_cta">VIEW MISSIONS</a>
+          <a class="btn signal mag" href="#mini-projects" data-i18n="hero_cta">EXPLORE PROJECTS</a>
           <a class="btn ghost mag" href="#uplink" data-i18n="hero_cta2">CONTACT</a>
         </div>
       </div>
@@ -2768,30 +2768,30 @@ body.lang-flash main{animation:lang .3s ease}
       <p data-i18n="patch_choose">Select a patch to explore the project.</p>
     </div>
     <ul class="patch-collection" aria-labelledby="projectPatchTitle">
-      <li><button type="button" class="project-patch" data-project="overnight" aria-haspopup="dialog">
+      <li><a class="project-patch" href="#project/overnight" data-project="overnight" aria-haspopup="dialog">
         <span class="patch-mark" data-patch="overnight" aria-hidden="true"></span>
         <strong data-i18n="patch_overnight">Overnight Parking Log</strong><small>IN SERVICE</small>
-      </button></li>
-      <li><button type="button" class="project-patch" data-project="parking" aria-haspopup="dialog">
+      </a></li>
+      <li><a class="project-patch" href="#project/parking" data-project="parking" aria-haspopup="dialog">
         <span class="patch-mark" data-patch="parking" aria-hidden="true"></span>
         <strong data-i18n="patch_parking">Parking Requests</strong><small>IN SERVICE</small>
-      </button></li>
-      <li><button type="button" class="project-patch" data-project="starlink" aria-haspopup="dialog">
+      </a></li>
+      <li><a class="project-patch" href="#project/starlink" data-project="starlink" aria-haspopup="dialog">
         <span class="patch-mark" data-patch="starlink" aria-hidden="true"></span>
         <strong data-i18n="patch_starlink">Starlink Mission Control</strong><small>LIVE DEMO</small>
-      </button></li>
-      <li><button type="button" class="project-patch" data-project="chessVision" aria-haspopup="dialog">
+      </a></li>
+      <li><a class="project-patch" href="#project/chessVision" data-project="chessVision" aria-haspopup="dialog">
         <span class="patch-mark" data-patch="chessVision" aria-hidden="true"></span>
         <strong data-i18n="patch_chessVision">Chess Vision Assistant</strong><small>WINDOWS DESKTOP BUILD</small>
-      </button></li>
-      <li><button type="button" class="project-patch" data-project="aiCliLauncher" aria-haspopup="dialog">
+      </a></li>
+      <li><a class="project-patch" href="#project/aiCliLauncher" data-project="aiCliLauncher" aria-haspopup="dialog">
         <span class="patch-mark" data-patch="aiCliLauncher" aria-hidden="true"></span>
         <strong data-i18n="patch_aiCliLauncher">Universal AI CLI Launcher</strong><small>LOCAL WINDOWS TOOL</small>
-      </button></li>
-      <li><button type="button" class="project-patch" data-project="aiRcMissionControl" aria-haspopup="dialog">
+      </a></li>
+      <li><a class="project-patch" href="#project/aiRcMissionControl" data-project="aiRcMissionControl" aria-haspopup="dialog">
         <span class="patch-mark" data-patch="aiRcMissionControl" aria-hidden="true"></span>
         <strong data-i18n="patch_aiRcMissionControl">AI-RC Mission Control</strong><small>PROTOTYPE 0</small>
-      </button></li>
+      </a></li>
     </ul>
   </div>
 </section>
@@ -2831,10 +2831,10 @@ body.lang-flash main{animation:lang .3s ease}
             <h4 class="log-role" data-i18n="lg2_r">Technical Operations Associate</h4>
             <p class="log-place" data-i18n="lg_free_n">Freelance Tech · Self-Employed</p>
             <p class="log-note" data-i18n="lg2_d">Self-taught. Ships tools with AI-assisted workflow.</p>
-            <button type="button" class="log-work" data-project="aiCliLauncher" aria-haspopup="dialog">
+            <a class="log-work" href="#project/aiCliLauncher" data-project="aiCliLauncher" aria-haspopup="dialog">
               <img src="assets/images/projects/log-ai-cli-launcher.webp" alt="" width="210" height="128" loading="lazy" decoding="async">
               <span data-i18n="lg_work_cli">Universal AI CLI Launcher</span>
-            </button>
+            </a>
           </article>
           <article class="log-entry">
             <p class="log-date" data-i18n="lg1_date">Jul 2025 — now</p>
@@ -2846,10 +2846,10 @@ body.lang-flash main{animation:lang .3s ease}
               </button>
             </p>
             <p class="log-note" data-i18n="lg1_d">Day job: investigation communications. Independently built the office’s official-letter parking request and allocation system.</p>
-            <button type="button" class="log-work" data-project="parking" aria-haspopup="dialog">
+            <a class="log-work" href="#project/parking" data-project="parking" aria-haspopup="dialog">
               <img src="assets/images/projects/log-parking-request.webp" alt="" width="210" height="128" loading="lazy" decoding="async">
               <span data-i18n="lg_work_parking">Parking request system</span>
-            </button>
+            </a>
           </article>
         </div>
         <div class="log-chapter" id="log-2023" tabindex="-1" role="group" aria-labelledby="log-2023-title">
@@ -3037,20 +3037,21 @@ body.lang-flash main{animation:lang .3s ease}
         <div class="dossier-stack" id="projectDialogStack"></div>
       </section>
       <section class="dossier-section">
-        <h3 data-i18n="d_video">05 // VIDEO WALKTHROUGH</h3>
-        <button class="dossier-video-card" id="projectDialogVideo" type="button">
-          <img class="dossier-video-poster" id="projectDialogVideoPoster" src="assets/images/projects/overnight-parking-log-concept.webp" alt="" width="1440" height="900" loading="lazy">
-          <span class="dossier-video-overlay" aria-hidden="true"><span class="dossier-video-play"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span></span>
-          <span class="dossier-video-copy"><strong id="projectDialogVideoTitle">PROJECT WALKTHROUGH</strong><span id="projectDialogVideoState">VIDEO LINK PENDING</span></span>
-        </button>
-      </section>
-      <section class="dossier-section">
-        <h3 data-i18n="d_hl">06 // ENGINEERING DECISIONS</h3>
+        <h3 data-i18n="d_hl">05 // ENGINEERING DECISIONS</h3>
         <ul class="dossier-highlights" id="projectDialogHighlights"></ul>
-        <div class="dossier-links" id="projectDialogLinks">
+        <div class="dossier-links">
           <a class="btn signal" id="projectDialogSource" href="#" target="_blank" rel="noopener noreferrer" data-i18n="source">SOURCE CODE ↗</a>
           <a class="btn ghost" id="projectDialogLive" href="#" target="_blank" rel="noopener noreferrer" data-i18n="live" hidden>LIVE APP ↗</a>
+          <button class="btn ghost" id="projectDialogCopy" type="button" data-i18n="d_copy">COPY PROJECT LINK</button>
         </div>
+      </section>
+      <section class="dossier-section" id="projectVideoSection" hidden>
+        <h3 data-i18n="d_video">06 // VIDEO WALKTHROUGH</h3>
+        <a class="dossier-video-card" id="projectDialogVideo" target="_blank" rel="noopener noreferrer">
+          <img class="dossier-video-poster" id="projectDialogVideoPoster" alt="" width="1440" height="900" loading="lazy">
+          <span class="dossier-video-overlay" aria-hidden="true"><span class="dossier-video-play"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="dossier-video-copy"><strong id="projectDialogVideoTitle">PROJECT WALKTHROUGH</strong><span id="projectDialogVideoState">PLAY VIDEO</span></span>
+        </a>
       </section>
     </div>
   </div>
@@ -3805,7 +3806,7 @@ async function copyText(value){
   }catch(_error){}
   const field=document.createElement('textarea');
   field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';
-  document.body.appendChild(field);field.select();field.setSelectionRange(0,field.value.length);
+  (document.querySelector("dialog[open]")||document.body).appendChild(field);field.select();field.setSelectionRange(0,field.value.length);
   let copied=false;
   try{copied=document.execCommand('copy');}catch(_error){}
   field.remove();return copied;
@@ -4440,8 +4441,8 @@ function renderProjectGallery(project){
   if(!projectGalleryTrack||!projectGallery) return;
   const thai=lang==='th',concept=project.catalog?.thumb;
   const shots=[
-    ...(concept?[{...concept,caption:{en:'Mission concept · system context',th:'ภาพคอนเซปต์ · บริบทของระบบ'}}]:[]),
-    ...(project.gallery||[])
+    ...(project.gallery||[]),
+    ...(concept?[{...concept,caption:{en:'Mission concept · system context',th:'ภาพคอนเซปต์ · บริบทของระบบ'}}]:[])
   ];
   projectGallery.hidden=!shots.length;
   projectGalleryTrack.textContent='';
@@ -4518,15 +4519,19 @@ function renderProjectDialog(){
     highlights.textContent='';
     (copy.highlights||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;highlights.appendChild(li);});
   }
-  const video=project.video||{},videoTitle=video.title?.[thai?'th':'en']||(thai?'วิดีโอแนะนำโปรเจกต์':'PROJECT WALKTHROUGH');
-  const videoState=video.url?(thai?'เปิดวิดีโอ':'PLAY VIDEO'):(thai?'รอใส่วิดีโอ':'VIDEO LINK PENDING');
-  if(projectDialogVideo&&projectDialogVideoPoster){
+  const video=project.video;
+  $('#projectVideoSection').hidden=!video?.url;
+  if(video?.url){
+    projectDialogVideo.href=video.url;
     const poster=video.poster||project.catalog?.thumb;
-    projectDialogVideoPoster.src=poster?.src||'';projectDialogVideoPoster.width=poster?.width||1440;projectDialogVideoPoster.height=poster?.height||900;
-    $('#projectDialogVideoTitle').textContent=videoTitle;$('#projectDialogVideoState').textContent=videoState;
-    projectDialogVideo.dataset.videoUrl=video.url||'';
-    projectDialogVideo.setAttribute('aria-label',`${videoTitle} · ${videoState}`);
-  }
+    projectDialogVideoPoster.hidden=!poster?.src;
+    if(poster?.src){
+      projectDialogVideoPoster.src=poster.src;
+      projectDialogVideoPoster.width=poster.width||1440;projectDialogVideoPoster.height=poster.height||900;
+    }
+    $('#projectDialogVideoTitle').textContent=video.title?.[lang]||(thai?'วิดีโอแนะนำโปรเจกต์':'PROJECT WALKTHROUGH');
+    $('#projectDialogVideoState').textContent=thai?'เปิดวิดีโอ':'PLAY VIDEO';
+  }else{projectDialogVideo.removeAttribute('href');}
   const source=$('#projectDialogSource'),live=$('#projectDialogLive');
   const referenceUrl=project.source||project.caseStudy||'';
   if(referenceUrl){
@@ -4536,7 +4541,6 @@ function renderProjectDialog(){
       :(lang==='th'?(TH.caseStudy||'อ่านกรณีศึกษา ↗'):'CASE STUDY ↗');
   }else{source.hidden=true;source.removeAttribute('href');}
   if(project.live){live.href=project.live;live.hidden=false;}else{live.hidden=true;live.removeAttribute('href');}
-  $('#projectDialogLinks').hidden=source.hidden&&live.hidden;
 }
 function syncProjectDialogViewport(){
   const viewport=window.visualViewport;
@@ -4549,28 +4553,58 @@ function syncProjectDialogViewport(){
 window.visualViewport?.addEventListener('resize',syncProjectDialogViewport);
 window.visualViewport?.addEventListener('scroll',syncProjectDialogViewport);
 function openProjectDialog(id,trigger){
-  if(!projectDialog||!PROJECTS[id]) return;
+  if(!projectDialog||!Object.hasOwn(PROJECTS,id)) return;
   if(drawer?.classList.contains('open')) setDrawer(false);
   activeProject=id;projectTrigger=trigger;renderProjectDialog();
   const dossierScroll=$('.dossier-scroll',projectDialog);
   document.body.classList.add('modal-open');
-  projectDialog.showModal();projectDialogClose?.focus({preventScroll:true});
+  if(!projectDialog.open) projectDialog.showModal();
+  projectDialogClose?.focus({preventScroll:true});
   syncProjectDialogViewport();
+  projectGalleryTrack.scrollLeft=0;updateProjectGalleryCount();
   if(dossierScroll) dossierScroll.scrollTop=0;
 }
-function closeProjectDialog(){if(projectDialog?.open) projectDialog.close();}
+const projectHashPrefix='#project/';
+function syncProjectRoute(){
+  const id=location.hash.startsWith(projectHashPrefix)?location.hash.slice(projectHashPrefix.length):'';
+  if(!Object.hasOwn(PROJECTS,id)){
+    if(projectDialog.open) projectDialog.close();
+    return;
+  }
+  if(projectDialog.open&&activeProject===id) return;
+  const origin=document.getElementById(history.state?.projectSection)||projectGrid;
+  const trigger=origin.querySelector('[data-project="'+id+'"]');
+  if(!history.state?.projectDossier) trigger?.scrollIntoView({block:'center',behavior:'instant'});
+  openProjectDialog(id,trigger);
+}
+function closeProjectDialog(){
+  if(!projectDialog.open) return;
+  projectDialog.close();
+  if(history.state?.projectDossier===activeProject) history.back();
+  else{
+    history.replaceState(history.state,'','#mini-projects');
+    projectTrigger?.scrollIntoView({block:'center',behavior:'instant'});
+  }
+}
 document.addEventListener('click',e=>{
-  const button=e.target.closest?.('#projectGrid .project-open, #log .log-work, #specs .project-patch');
-  if(button) openProjectDialog(button.dataset.project,button);
+  const link=e.target.closest?.('a[data-project]');
+  if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  e.preventDefault();
+  const section=link.closest('section[id]');
+  history.pushState({projectDossier:link.dataset.project,projectSection:section?.id},'',link.href);
+  openProjectDialog(link.dataset.project,link);
 });
+window.addEventListener('popstate',syncProjectRoute);
+window.addEventListener('hashchange',syncProjectRoute);
 projectDialogClose?.addEventListener('click',closeProjectDialog);
-projectDialogVideo?.addEventListener('click',()=>{
-  const url=projectDialogVideo.dataset.videoUrl;
-  if(url){window.open(url,'_blank','noopener,noreferrer');return;}
-  toast(lang==='th'?'จะเพิ่มวิดีโอสาธิตภายหลัง':'VIDEO WALKTHROUGH COMING SOON',projectDialogToast);
+$('#projectDialogCopy').addEventListener('click',async()=>{
+  const copied=await copyText(location.href);
+  toast(copied?(lang==='th'?'คัดลอกลิงก์ผลงานแล้ว':'PROJECT LINK COPIED')
+    :(lang==='th'?'คัดลอกลิงก์ได้จากแถบที่อยู่':'COPY THE LINK FROM THE ADDRESS BAR'),projectDialogToast);
 });
-projectDialog?.addEventListener('cancel',()=>document.body.classList.remove('modal-open'));
+projectDialog?.addEventListener('cancel',e=>{e.preventDefault();closeProjectDialog();});
 projectDialog?.addEventListener('close',()=>{
+  if(projectDialog.open) return;
   if(projectDialogToast){
     clearTimeout(projectDialogToast._toastTimer);
     projectDialogToast.classList.remove('show');
@@ -4989,7 +5023,7 @@ function renderProjectCard(id,index){
       <p>${thai?c.blurb.th:c.blurb.en}</p>
       <div class="tags">${tags}</div>
       <div class="project-actions">
-        <button class="btn signal mag project-open" type="button" data-project="${id}">${thai?(TH.explore||'ดูรายละเอียดระบบ'):'EXPLORE SYSTEM'}</button>
+        <a class="btn signal mag project-open" href="#project/${id}" data-project="${id}" aria-haspopup="dialog">${thai?(TH.explore||'ดูรายละเอียดระบบ'):'EXPLORE SYSTEM'}</a>
         ${referenceLink}
         ${liveLink}
       </div>
@@ -5114,7 +5148,7 @@ const TH={
   hero_eb_sub:"ดาดฟ้าภารกิจ",
   hero_sub:"ผมพัฒนาซอฟต์แวร์สำหรับงานปฏิบัติการ ตั้งแต่ระบบบันทึกข้อมูลและอนุมัติงาน ไปจนถึงเครื่องมืออัตโนมัติและต้นแบบ AI",
   hero_t1:"คิดเชิงระบบ", hero_t2:"สร้างผลลัพธ์จริง", hero_t3:"สร้างด้วยพลัง AI",
-  hero_cta:"ดูภารกิจ", hero_cta2:"ติดต่อ", scroll:"เลื่อน",
+  hero_cta:"ดูผลงาน", hero_cta2:"ติดต่อ", scroll:"เลื่อน",
   pr_eb:"ทะเบียนภารกิจ — ผลงานคัดสรร", pr_title:"ระบบและโปรเจกต์",
   pr_sub:"จัดลำดับโปรเจกต์ตามขนาดงาน เมกะนำเสนอวิสัยทัศน์ โปรเจกต์ขั้นสูงรองรับระบบซับซ้อน และมินิโปรเจกต์เป็นแค็ตตาล็อกที่ค้นหาได้แม้มีมากกว่าหนึ่งร้อยรายการ",
   jump_mega:"เมกะโปรเจกต์", jump_mega_state:"โปรแกรมวิสัยทัศน์", jump_adv:"โปรเจกต์ขั้นสูง", jump_adv_state:"สงวนขีดความสามารถ", jump_mini:"มินิโปรเจกต์", jump_mini_state:"04 โปรเจกต์",
@@ -5153,7 +5187,7 @@ const TH={
   catalog_more:"แสดงเพิ่ม",
   catalog_empty:"ไม่พบโปรเจกต์ที่ตรงกับตัวกรอง",
   no_deployment:"ยังไม่มีภารกิจที่กำหนด", awaiting:"สงวนช่องขีดความสามารถไว้",
-  d_why:"01 // เหตุผลของภารกิจ", d_workflow:"02 // ขั้นตอนการทำงาน", d_arch:"03 // สถาปัตยกรรมระบบ", d_stack:"04 // เทคโนโลยีและหน้าที่", d_video:"05 // วิดีโอสาธิต", d_hl:"06 // การตัดสินใจเชิงวิศวกรรม",
+  d_why:"01 // เหตุผลของภารกิจ", d_workflow:"02 // ขั้นตอนการทำงาน", d_arch:"03 // สถาปัตยกรรมระบบ", d_stack:"04 // เทคโนโลยีและหน้าที่", d_video:"06 // วิดีโอสาธิต", d_hl:"05 // การตัดสินใจเชิงวิศวกรรม", d_copy:"คัดลอกลิงก์ผลงาน",
   patch_eyebrow:"ประสบการณ์และผลงาน", patch_title:"ตราประจำภารกิจ",
   patch_design:"กราฟิกดีไซน์", patch_design_years:"4 ปี", patch_tech:"พัฒนาซอฟต์แวร์", patch_present:"– ปัจจุบัน",
   patch_projects:"ตราผลงาน", patch_choose:"เลือกตราเพื่อดูรายละเอียดของแต่ละโปรเจกต์",
@@ -5343,6 +5377,7 @@ function applyLang(){
   rebuildProjectCatalog();
 }
 applyLang();
+syncProjectRoute();
 $$('.lang-btn').forEach(b=>b.addEventListener('click',()=>{
   lang=lang==='en'?'th':'en';
   document.body.classList.remove('lang-flash'); void document.body.offsetWidth;
