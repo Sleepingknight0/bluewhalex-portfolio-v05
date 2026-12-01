@@ -1549,7 +1549,24 @@ html[lang="th"] #log .log-title{letter-spacing:normal;line-height:1.16}
 .log-role{margin:.4rem 0 .35rem;font-size:clamp(1.22rem,1.75vw,1.7rem);line-height:1.17;font-weight:600;text-wrap:pretty;overflow-wrap:anywhere}
 #log-current .log-role{font-size:clamp(1.5rem,2.45vw,2.6rem)}
 .log-place{display:flex;align-items:center;gap:.4rem;color:var(--bone);font-size:.88rem;line-height:1.45}
-.log-seal,.log-seal img{width:1rem;height:1rem;object-fit:contain;flex:none}
+.office-patch{appearance:none;border:0;background:transparent;text-align:start;font:inherit;color:var(--bone);cursor:pointer}
+.office-patch img{width:var(--patch-size);height:auto;flex:none;filter:drop-shadow(0 3px 3px #000b)}
+.office-patch-copy{min-width:0}
+.office-name{display:block;margin:.25rem 0;font:600 clamp(1.3rem,2.4vw,2.45rem)/1.2 var(--fd);letter-spacing:-.035em}
+.office-cta,.log-office{color:#e3c989}
+.office-cta{display:inline-flex;align-items:baseline;gap:.4em;font-size:.95rem}
+.office-patch:is(:hover,:focus-visible) .office-cta,.log-office:is(:hover,:focus-visible) span:first-of-type{text-decoration:underline;text-underline-offset:.22em}
+.log-office{display:inline-flex;align-items:center;gap:.36rem;min-height:44px;border:0;background:transparent;font:inherit;cursor:pointer}
+.log-office img{width:2rem;height:2rem;object-fit:contain}
+.log-office span:last-child{font-size:.75em}
+@media(min-width:1050px){
+  .patch-careers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .career-patch{--patch-size:clamp(5rem,8.2vw,9rem);gap:clamp(.65rem,1.2vw,1.4rem);padding-inline:clamp(.75rem,1.5vw,2rem)}
+  .career-patch h3,.office-name{font-size:clamp(1.3rem,1.95vw,2.1rem)}
+}
+@media(min-width:641px) and (max-width:1049px){
+  .career-patch.office-patch{grid-column:1/-1;border-left:0;border-top:1px solid #63686a55;--patch-size:6rem}
+}
 .log-note{margin-top:.55rem;max-width:45ch;font-size:.94rem;line-height:1.55;color:var(--mist)}
 .log-work{
   display:flex;align-items:center;gap:.8rem;width:fit-content;max-width:100%;
@@ -2141,6 +2158,42 @@ body.modal-open{overflow:hidden}
 .dossier-project-mark::after{width:110%;height:1px;background:rgba(255,255,255,.2);transform:rotate(-34deg)}
 .dossier-project-mark img{position:relative;z-index:1;width:76%;height:76%;object-fit:contain;filter:grayscale(1)}
 .dossier-project-mark span{position:relative;z-index:1}
+.dossier-project-mark:has(.dossier-office){background:#1a1918;border-color:#695e44}
+.dossier-project-mark:has(.dossier-office)::before,.dossier-project-mark:has(.dossier-office)::after{display:none}
+.dossier-office{display:grid;place-items:center;width:100%;height:100%;background:none;border:0;cursor:pointer}
+.dossier-office img{width:90%;height:90%;filter:none}
+.dossier-office span{display:none}
+.dossier-office:focus-visible{outline-offset:-3px}
+html:has(.office-dialog[open]){overflow:hidden}
+.office-dialog{
+  width:min(36rem,calc(100% - 2rem));max-width:none;max-height:calc(100dvh - 2rem);margin:auto;overflow:auto;
+  border:1px solid #685e48;background:#151617;color:var(--bone);text-align:start;overscroll-behavior:contain;
+}
+.office-dialog::backdrop{background:rgba(4,6,9,.82)}
+.office-sheet{position:relative}
+.office-head{
+  display:flex;align-items:center;gap:clamp(.8rem,3vw,1.45rem);padding:1.5rem clamp(1rem,4vw,2.4rem);padding-right:3.25rem;
+  border-bottom:1px dashed #675d46;background:repeating-linear-gradient(124deg,#fff0 0 3px,#ffffff06 3px 4px),linear-gradient(110deg,#262321,#17181b);
+}
+.office-head img{width:clamp(5rem,14vw,7.5rem);height:auto;flex:none}
+.office-head h2{margin:.32rem 0 0;font:600 clamp(1.45rem,5vw,2.5rem)/1.18 var(--fd);letter-spacing:-.035em;text-wrap:balance}
+.office-label{font:500 .73rem/1.5 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:#d9c18c}
+.office-dismiss{position:absolute;inset:4px 4px auto auto;z-index:1}
+.office-dismiss button{width:44px;height:44px;background:transparent;color:var(--bone);border:0;font:300 1.75rem/1 var(--fd);cursor:pointer}
+.office-dismiss button:hover{color:#efd193}
+.office-dismiss button:focus-visible{outline-offset:-4px}
+.office-timeline{list-style:none;padding:clamp(1.3rem,4vw,2rem) clamp(1.1rem,5vw,2.65rem)}
+.office-timeline li{position:relative;padding-left:1.45rem}
+.office-timeline li+li{margin-top:1.5rem}
+.office-timeline li:first-child::after{content:"";position:absolute;left:3px;top:.8rem;bottom:-2rem;width:1px;background:#655e50}
+.office-timeline li::before{content:"";position:absolute;left:0;top:.37rem;width:7px;height:7px;border:1px solid #b9aa88;border-radius:50%;background:#151617;z-index:1}
+.office-timeline .office-current::before{background:#e3c989;box-shadow:0 0 0 3px #e3c9891c}
+.office-timeline .office-period{margin:.25rem 0;color:#f1eadb;font-size:.95rem}
+.office-timeline h3{margin:.25rem 0;font:600 clamp(1.05rem,3vw,1.3rem)/1.4 var(--fd)}
+.office-timeline li>p:not([class]){color:#b9babc;font-size:.96rem;line-height:1.55}
+.office-tenure{margin-top:.4rem;color:#e3c989;font-size:.94rem}
+html[lang="th"] :is(.office-name,.office-head h2){line-height:1.4}
+html[lang="th"] .office-label{letter-spacing:normal}
 .dossier-kicker{font-family:var(--fm);font-size:.68rem;letter-spacing:.17em;color:#c2c3c5;text-transform:uppercase;margin-bottom:.55rem}
 .dossier-head h2{font-size:clamp(1.45rem,3vw,2.75rem);line-height:1.05;text-transform:uppercase}
 .dossier-close{
@@ -2743,6 +2796,14 @@ body.lang-flash main{animation:lang .3s ease}
           <p class="patch-duration" id="techTenure">About 1 year</p>
         </div>
       </a>
+      <button class="career-patch office-patch" type="button" data-office-history aria-haspopup="dialog" aria-controls="officeHistory">
+        <img src="assets/images/nacc-office-patch.webp" alt="" width="400" height="400" loading="lazy">
+        <span class="office-patch-copy">
+          <span class="patch-dates" data-i18n="office_affiliation">CURRENT OFFICE</span>
+          <strong class="office-name" data-i18n="office_title">Office of the NACC</strong>
+          <span class="office-cta"><span data-i18n="office_view">View work history</span> <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>
     </div>
     <div class="patch-projects-head">
       <h3 id="projectPatchTitle" data-i18n="patch_projects">Project collection</h3>
@@ -2821,8 +2882,10 @@ body.lang-flash main{animation:lang .3s ease}
             <p class="log-date" data-i18n="lg1_date">Jul 2025 — now</p>
             <h4 class="log-role" data-i18n="lg1_r">Investigator — Comm. &amp; Special Affairs</h4>
             <p class="log-place">
-              <span class="log-seal" aria-hidden="true"><img src="assets/images/nacc.png" alt="" width="32" height="32" decoding="async" loading="lazy"></span>
-              <span data-i18n="lg_nacc_n">NACC</span>
+              <button type="button" class="log-office" data-office-history aria-haspopup="dialog" aria-controls="officeHistory" aria-label="View NACC work history" data-aria-th="ดูประวัติการทำงานที่สำนักงาน ป.ป.ช.">
+                <img src="assets/images/nacc-office-patch.webp" alt="" width="36" height="36" loading="lazy">
+                <span data-i18n="lg_nacc_n">NACC</span><span aria-hidden="true">↗</span>
+              </button>
             </p>
             <p class="log-note" data-i18n="lg1_d">Day job: investigation communications. Independently built the office’s official-letter parking request and allocation system.</p>
             <button type="button" class="log-work" data-project="parking" aria-haspopup="dialog">
@@ -2837,8 +2900,10 @@ body.lang-flash main{animation:lang .3s ease}
             <p class="log-date" data-i18n="lg3_date">Feb–Jun 2023 · 3 mo</p>
             <h4 class="log-role" data-i18n="lg3_r">Intern — Comms · Graphics</h4>
             <p class="log-place">
-              <span class="log-seal" aria-hidden="true"><img src="assets/images/nacc.png" alt="" width="32" height="32" decoding="async" loading="lazy"></span>
-              <span data-i18n="lg_nacc_n">NACC</span>
+              <button type="button" class="log-office" data-office-history aria-haspopup="dialog" aria-controls="officeHistory" aria-label="View NACC work history" data-aria-th="ดูประวัติการทำงานที่สำนักงาน ป.ป.ช.">
+                <img src="assets/images/nacc-office-patch.webp" alt="" width="36" height="36" loading="lazy">
+                <span data-i18n="lg_nacc_n">NACC</span><span aria-hidden="true">↗</span>
+              </button>
             </p>
             <p class="log-note" data-i18n="lg3_d">3 months in government comms. Design met real process.</p>
           </article>
@@ -2936,6 +3001,31 @@ body.lang-flash main{animation:lang .3s ease}
     <span data-i18n="ft">Copyright (c) 2026 BlueWhaleX</span>
   </div>
 </footer>
+
+<dialog id="officeHistory" class="office-dialog" aria-labelledby="officeTitle">
+  <div class="office-sheet">
+    <form method="dialog" class="office-dismiss"><button type="submit" autofocus aria-label="Close work history" data-aria-th="ปิดประวัติการทำงาน">×</button></form>
+    <header class="office-head">
+      <img src="assets/images/nacc-office-patch.webp" width="120" height="120" alt="" loading="lazy">
+      <div><p class="office-label" data-i18n="office_history">Work history</p>
+        <h2 id="officeTitle" data-i18n="office_title">Office of the NACC</h2>
+      </div>
+    </header>
+    <ol class="office-timeline" reversed>
+      <li class="office-current"><p class="office-label" data-i18n="office_current">Current role</p>
+        <p class="office-period"><time id="officeStart" datetime="2025-07" data-i18n="office_start">Jul 2025</time> – <span data-i18n="office_present">present</span></p>
+        <h3 data-i18n="office_role">Investigator — Communications &amp; Special Affairs</h3>
+        <p data-i18n="office_branch">Office of the NACC, Nonthaburi Province</p>
+        <p class="office-tenure" id="officeTenure"></p>
+      </li>
+      <li><p class="office-label" data-i18n="office_intern">Internship</p>
+        <p class="office-period"><time datetime="2023-02" data-i18n="office_feb">Feb</time> – <time datetime="2023-06" data-i18n="office_jun">Jun 2023</time></p>
+        <h3 data-i18n="office_intern_role">Corporate Communications Intern</h3>
+        <p data-i18n="office_intern_copy">Three months designing graphics for the NACC’s communications team.</p>
+      </li>
+    </ol>
+  </div>
+</dialog>
 
 <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
   <div class="dossier-shell">
@@ -3687,7 +3777,7 @@ document.addEventListener('keydown',e=>{
     }
     return;
   }
-  if(projectDialog?.open) return;
+  if(projectDialog?.open||officeHistory.open) return;
   const keys={'1':'hero','2':'m1','3':'specs','4':'log','5':'uplink','6':'reserved'};
   const tag=(document.activeElement?.tagName||'').toLowerCase();
   const typing=tag==='input'||tag==='textarea'||document.activeElement?.isContentEditable;
@@ -3742,7 +3832,7 @@ const PROJECTS={
       stackTokens:['python','streamlit','sheets','reportlab'],
       thumb:{src:'assets/images/projects/overnight-parking-log-concept.webp',width:1440,height:900,alt:{en:'Monochrome concept of vehicles being logged in an office parking area at night',th:'ภาพคอนเซปต์ขาวดำของการตรวจและบันทึกรถในลานจอดช่วงกลางคืน'}}
     },
-    identity:{logo:'assets/images/nacc.png'},
+    identity:{office:'nacc'},
     video:{title:{en:'Overnight patrol log · product walkthrough',th:'ระบบบันทึกรถจอดค้างคืน · วิดีโอแนะนำการใช้งาน'}},
     technology:[
       {name:'Python',mark:'PY',role:{en:'Owns validation, duplicate detection, data preparation, and the reporting workflow.',th:'ดูแลกฎตรวจสอบข้อมูล การตรวจรายการซ้ำ การเตรียมข้อมูล และขั้นตอนสร้างรายงาน'}},
@@ -3843,7 +3933,7 @@ const PROJECTS={
       stackTokens:['typescript','nextjs','supabase','turborepo'],
       thumb:{src:'assets/images/projects/parking-request-allocation-concept.webp',width:1440,height:900,alt:{en:'Monochrome concept of an official letter flowing into parking allocation and field completion',th:'ภาพคอนเซปต์ขาวดำของหนังสือราชการที่เข้าสู่การจัดที่จอดและปิดงานภาคสนาม'}}
     },
-    identity:{logo:'assets/images/nacc.png'},
+    identity:{office:'nacc'},
     video:{title:{en:'Official-letter parking workflow · end-to-end demo',th:'ระบบขอและจัดที่จอดรถจากหนังสือราชการ · วิดีโอสาธิตครบขั้นตอน'}},
     technology:[
       {name:'TypeScript',mark:'TS',role:{en:'Defines shared domain types so requests, roles, statuses, and API data agree across both applications.',th:'กำหนดชนิดข้อมูลกลางให้คำขอ บทบาท สถานะ และข้อมูล API ตรงกันระหว่างสองแอป'}},
@@ -4367,9 +4457,14 @@ function renderProjectIdentity(project){
   const mark=$('#projectDialogMark');
   if(!mark) return;
   mark.textContent='';
-  if(project.identity?.logo){
-    const img=document.createElement('img');img.src=project.identity.logo;img.alt='';img.width=64;img.height=64;mark.appendChild(img);
+  if(project.identity?.office==='nacc'){
+    mark.removeAttribute('aria-hidden');
+    const button=$('.log-office').cloneNode(true);
+    button.className='dossier-office';
+    button.title=button.getAttribute('aria-label');
+    mark.appendChild(button);
   }else{
+    mark.setAttribute('aria-hidden','true');
     const span=document.createElement('span');span.textContent=project.identity?.mark||'PX';mark.appendChild(span);
   }
 }
@@ -4992,7 +5087,7 @@ filterToggle?.addEventListener('click',()=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||!filtersOpen||projectDialog?.open) return;
+  if(e.key!=='Escape'||!filtersOpen||projectDialog?.open||officeHistory.open) return;
   const t=e.target;
   if(t&&(projectFiltersEl?.contains(t)||filterToggle===t||filterToggle?.contains(t))){
     e.preventDefault();
@@ -5003,6 +5098,11 @@ document.addEventListener('keydown',e=>{
 
 /* i18n */
 const TH={
+  office_affiliation:"สำนักงานปัจจุบัน",office_title:"สำนักงาน ป.ป.ช.",office_view:"ดูประวัติการทำงาน",
+  office_history:"ประวัติการทำงาน",office_current:"งานปัจจุบัน",office_start:"ก.ค. 2025",office_present:"ปัจจุบัน",
+  office_role:"เจ้าหน้าที่สืบสวน — สื่อสารและกิจการพิเศษ",office_branch:"สำนักงาน ป.ป.ช. ประจำจังหวัดนนทบุรี",
+  office_intern:"ฝึกงาน",office_feb:"ก.พ.",office_jun:"มิ.ย. 2023",office_intern_role:"นักศึกษาฝึกงานด้านสื่อสารองค์กร",
+  office_intern_copy:"ออกแบบสื่อกราฟิกให้กับงานสื่อสารองค์กรของสำนักงาน ป.ป.ช. เป็นเวลา 3 เดือน",
   boot_skip:"ข้ามฉากเปิด", boot_caption:"ความมืดมีความถี่ของมัน", boot_status:"กำลังโหลดพอร์ตโฟลิโอ", boot_ready:"รับสัญญาณแล้ว",
   nav_m:"ภารกิจ", nav_s:"ตราภารกิจ", nav_l:"บันทึกการบิน", nav_u:"ติดต่อ", nav_ai:"AI",
   hero_eb_kind:"พอร์ตโฟลิโอสายเทค",
@@ -5152,6 +5252,35 @@ advancedOptions.forEach((option,index)=>{
     if(!move)return;event.preventDefault();const next=(index+move+advancedOptions.length)%advancedOptions.length;advancedOptions[next].focus();renderAdvanced(advancedOptions[next].dataset.advanced,false);
   });
 });
+const officeHistory=$('#officeHistory');
+let officeOpener=null;
+function updateOfficeTenure(){
+  const [startYear,startMonth]=$('#officeStart').dateTime.split('-').map(Number);
+  const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Bangkok',year:'numeric',month:'numeric'}).formatToParts(new Date());
+  const {year,month}=Object.fromEntries(parts.map(part=>[part.type,Number(part.value)]));
+  const total=Math.max(0,(year-startYear)*12+month-startMonth);
+  const years=Math.floor(total/12),months=total%12,thai=lang==='th';
+  const units=[];
+  if(years) units.push(thai?years+' ปี':years+(years===1?' year':' years'));
+  if(months) units.push(thai?months+' เดือน':months+(months===1?' month':' months'));
+  const duration=total?(thai?'ประมาณ ':'About ')+units.join(thai?' ':' and '):(thai?'ไม่ถึง 1 เดือน':'Under 1 month');
+  $('#officeTenure').textContent=thai?'อายุงาน '+duration:duration+' in this role';
+}
+document.addEventListener('click',event=>{
+  const trigger=event.target.closest?.('[data-office-history]');
+  if(!trigger||officeHistory.open) return;
+  officeOpener=trigger;
+  updateOfficeTenure();
+  officeHistory.showModal();
+  officeHistory.scrollTop=0;
+});
+officeHistory.addEventListener('click',event=>{
+  if(event.target===officeHistory) officeHistory.close();
+});
+officeHistory.addEventListener('close',()=>{
+  officeOpener?.focus({preventScroll:true});
+  officeOpener=null;
+});
 const projectPatches=$$('#specs .project-patch');
 function updatePatches(){
   // The flight log records a start year, so show approximate tenure rather than a precise anniversary.
@@ -5201,6 +5330,7 @@ function applyLang(){
     projectDialogClose.title=thai?'ปิด (Escape)':'Close (Escape)';
   }
   updatePatches();
+  updateOfficeTenure();
   storage.set('bwx-lang',lang);
   if(projectDialog?.open&&activeProject) renderProjectDialog();
   renderAdvanced(activeAdvanced,false);
