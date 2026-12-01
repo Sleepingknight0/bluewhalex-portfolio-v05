@@ -4565,7 +4565,9 @@ function openProjectDialog(id,trigger){
   if(dossierScroll) dossierScroll.scrollTop=0;
 }
 const projectHashPrefix='#project/';
+let projectBackPending=false;
 function syncProjectRoute(){
+  projectBackPending=false;
   const id=location.hash.startsWith(projectHashPrefix)?location.hash.slice(projectHashPrefix.length):'';
   if(!Object.hasOwn(PROJECTS,id)){
     if(projectDialog.open) projectDialog.close();
@@ -4578,13 +4580,15 @@ function syncProjectRoute(){
   openProjectDialog(id,trigger);
 }
 function closeProjectDialog(){
-  if(!projectDialog.open) return;
-  projectDialog.close();
-  if(history.state?.projectDossier===activeProject) history.back();
-  else{
-    history.replaceState(history.state,'','#mini-projects');
-    projectTrigger?.scrollIntoView({block:'center',behavior:'instant'});
+  if(!projectDialog.open||projectBackPending) return;
+  if(history.state?.projectDossier===activeProject){
+    projectBackPending=true;
+    history.back();
+    return;
   }
+  projectDialog.close();
+  history.replaceState(history.state,'','#mini-projects');
+  projectTrigger?.scrollIntoView({block:'center',behavior:'instant'});
 }
 document.addEventListener('click',e=>{
   const link=e.target.closest?.('a[data-project]');
