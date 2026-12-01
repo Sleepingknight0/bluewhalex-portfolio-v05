@@ -1347,37 +1347,90 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{
 html[lang="th"] .sub,html[lang="th"] .project-card p,html[lang="th"] .mega-copy p{line-height:1.85;max-width:68ch}
 html[lang="th"] .mega-copy h3{line-height:1.05;max-width:15ch}
 
-.spec-table{width:100%;border-top:1px solid var(--line);margin-top:2.4rem}
-.spec-row{
-  display:grid;grid-template-columns:1.7fr 1.2fr 1fr 2.1fr;gap:1.2rem;align-items:center;
-  padding:1.2rem 0;border-bottom:1px solid rgba(255,255,255,.08);
-  transition:background .25s,padding-left .3s var(--e),box-shadow .25s;
+/* Crew insignia and project patches */
+#specs .content{padding-block:clamp(3rem,6vw,6.5rem);padding-right:max(5.5vw,6.1rem)}
+.patch-heading .eyebrow{margin-bottom:.7rem}
+.patch-heading h2{font-size:clamp(2.9rem,6.9vw,6.3rem);letter-spacing:-.055em;line-height:1.02}
+.patch-mark{
+  display:block;flex:none;aspect-ratio:1;width:var(--patch-size);
+  background-image:url("assets/images/mission-patches.webp");background-repeat:no-repeat;
+  background-size:400% 200%;background-position:var(--patch-x) var(--patch-y);
+  filter:drop-shadow(0 3px 3px #000b);
 }
-.spec-row:not(.spec-head):hover{
-  background:linear-gradient(90deg,var(--signal-dim),transparent);
-  padding-left:.7rem;box-shadow:inset 2px 0 0 var(--signal);
+.patch-mark[data-patch="design"]{--patch-x:0%;--patch-y:0%}
+.patch-mark[data-patch="tech"]{--patch-x:33.3333%;--patch-y:0%}
+.patch-mark[data-patch="overnight"]{--patch-x:66.6667%;--patch-y:0%}
+.patch-mark[data-patch="parking"]{--patch-x:100%;--patch-y:0%}
+.patch-mark[data-patch="starlink"]{--patch-x:0%;--patch-y:100%}
+.patch-mark[data-patch="chessVision"]{--patch-x:33.3333%;--patch-y:100%}
+.patch-mark[data-patch="aiCliLauncher"]{--patch-x:66.6667%;--patch-y:100%}
+.patch-mark[data-patch="aiRcMissionControl"]{--patch-x:100%;--patch-y:100%}
+.patch-careers{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(1rem,2.6vw,2.5rem);
+  border-block:1px solid #414447;background:
+    repeating-linear-gradient(124deg,#fff0 0 3px,#ffffff04 3px 4px),
+    linear-gradient(110deg,#1a1a19,#101112 55%,#171b1e);
 }
-.spec-head{padding:.7rem 0}
-.spec-head span{font-family:var(--fm);font-size:.52rem;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
-.spec-row .sys{font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.95rem}
-.spec-row .cls,.spec-row .hrs{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--mist)}
-.bar-wrap{display:flex;align-items:center;gap:.9rem}
-.bar{flex:1;height:2px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
-.bar i{
-  position:absolute;inset:0 auto 0 0;width:0;
-  background:linear-gradient(90deg,rgba(255,255,255,.4),var(--signal));
-  transition:width 1.5s var(--e-out);box-shadow:0 0 12px var(--signal-glow);
+.patch-careers::before,.patch-careers::after{
+  content:"";position:absolute;inset-inline:0;height:1px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#ccd2d532 0 4px,transparent 4px 8px);
 }
-section.in .bar i{width:var(--w)}
-.bar-pct{font-family:var(--fm);font-size:.58rem;color:var(--mist);min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
+.patch-careers::before{top:6px}.patch-careers::after{bottom:6px}
+.career-patch{
+  --patch-size:clamp(6rem,12.3vw,11rem);
+  display:flex;position:relative;align-items:center;gap:clamp(.75rem,2vw,2rem);min-width:0;
+  padding:clamp(1.15rem,2.25vw,2.2rem) clamp(1rem,2.5vw,2.6rem);
+}
+.career-patch+.career-patch{border-left:1px solid #63686a55}
+.career-patch .patch-mark{transform:rotate(-3deg)}
+.career-patch+.career-patch .patch-mark{transform:rotate(3deg)}
+.career-patch .patch-dates,.project-patch small,.patch-projects-head p{
+  font:400 .76rem/1.5 var(--fm);color:#adb3b5;
+}
+.career-patch .patch-dates{letter-spacing:.055em;font-size:clamp(.67rem,.9vw,.83rem)}
+.career-patch h3{margin:.25rem 0 .2rem;font:600 clamp(1.3rem,2.4vw,2.45rem)/1.15 var(--fd);letter-spacing:-.035em}
+.career-patch .patch-duration{color:#dfd8c9;font-size:clamp(1.05rem,1.7vw,1.5rem)}
+.career-patch+.career-patch .patch-duration{color:#b3d2e3}
+.career-patch:is(:hover,:focus-visible) h3,.project-patch:is(:hover,:focus-visible) strong{
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+}
+.patch-projects-head{display:flex;align-items:baseline;justify-content:space-between;gap:.35rem 1rem;flex-wrap:wrap;margin:clamp(1.75rem,3vw,3rem) 0 .5rem}
+.patch-projects-head h3{font:600 clamp(1.3rem,2.2vw,2rem)/1.2 var(--fd);letter-spacing:-.03em}
+.patch-projects-head p{color:var(--mist)}
+.patch-collection{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--line2)}
+.patch-collection li{display:flex;min-width:0}
+.project-patch{
+  --patch-size:clamp(4.8rem,8vw,7.75rem);
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  padding:clamp(1rem,1.75vw,2rem) .45rem 1.25rem;text-align:center;color:var(--bone);
+}
+.project-patch .patch-mark{margin-bottom:.55rem}
+.project-patch strong{font:600 clamp(.88rem,1.18vw,1.14rem)/1.25 var(--fd);text-wrap:balance}
+.project-patch small{font-size:.65rem;letter-spacing:.045em;color:var(--mist)}
+.project-patch:is(:hover,:focus-visible){background:linear-gradient(0deg,#96bfcd10,transparent)}
+.project-patch:focus-visible,.career-patch:focus-visible{outline-offset:-3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .project-patch .patch-mark,.career-patch .patch-mark{transition:transform .23s var(--e-out)}
+  .project-patch:hover .patch-mark,.career-patch:hover .patch-mark{transform:translateY(-3px) rotate(2deg)}
+}
 @media(max-width:900px){
-  .spec-row{grid-template-columns:1.3fr 1fr}
-  .spec-row .hrs,.spec-head .hrs{display:none}
-  .spec-row .bar-wrap{grid-column:1/-1}
-  .spec-head{display:none}
   .orbits{display:none}
+  #specs .content{padding-right:5.5vw}
+  .patch-collection{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .patch-collection li:nth-child(n+4){border-top:1px solid var(--line)}
+  .project-patch{--patch-size:clamp(5rem,13vw,7rem)}
 }
-
+@media(max-width:640px){
+  .patch-careers{grid-template-columns:1fr}
+  .career-patch{--patch-size:clamp(5.4rem,20vw,6.8rem);padding:.9rem .8rem;gap:1rem}
+  .career-patch+.career-patch{border-left:0;border-top:1px solid #63686a55}
+  .patch-collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .patch-collection li:nth-child(n+3){border-top:1px solid var(--line)}
+  .project-patch{--patch-size:clamp(5rem,21vw,6.4rem)}
+  .patch-projects-head{margin-top:1.65rem}
+}
+html[lang="th"] .patch-heading h2{line-height:1.23}
+html[lang="th"] :is(.career-patch h3,.project-patch strong){line-height:1.4}
 /* Flight log */
 #log{display:block}
 #log .content{
@@ -2429,7 +2482,7 @@ body.lang-flash main{animation:lang .3s ease}
   <div class="rail-line" aria-hidden="true"></div>
   <a href="#hero" data-label="LAUNCH" data-sec="hero" aria-label="Hero"></a>
   <a href="#m1" data-label="PROJECTS" data-sec="m1" aria-label="Project registry"></a>
-  <a href="#specs" data-label="SPECS" data-sec="specs" aria-label="Specs"></a>
+  <a href="#specs" data-label="PATCHES" data-sec="specs" aria-label="Mission patches" data-aria-th="ตราภารกิจ"></a>
   <a href="#log" data-label="LOG" data-sec="log" aria-label="Flight log"></a>
   <a href="#uplink" data-label="UPLINK" data-sec="uplink" aria-label="Contact"></a>
   <a href="#reserved" data-label="AI" data-sec="reserved" aria-label="AI sector"></a>
@@ -2443,7 +2496,7 @@ body.lang-flash main{animation:lang .3s ease}
     <div class="nav-right">
       <div class="nav-links">
         <a href="#m1" data-i18n="nav_m" data-section="m1">MISSIONS</a>
-        <a href="#specs" data-i18n="nav_s" data-section="specs">SPECS</a>
+        <a href="#specs" data-i18n="nav_s" data-section="specs">PATCHES</a>
         <a href="#log" data-i18n="nav_l" data-section="log">FLIGHT LOG</a>
         <a href="#uplink" data-i18n="nav_u" data-section="uplink">CONTACT</a>
         <a href="#reserved" data-i18n="nav_ai" data-section="reserved">AI</a>
@@ -2464,7 +2517,7 @@ body.lang-flash main{animation:lang .3s ease}
     <span style="font-family:var(--fm);font-size:.55rem;letter-spacing:.22em;color:var(--mute)">MENU</span>
   </div>
   <a href="#m1" data-i18n="nav_m">MISSIONS</a>
-  <a href="#specs" data-i18n="nav_s">SPECS</a>
+  <a href="#specs" data-i18n="nav_s">PATCHES</a>
   <a href="#log" data-i18n="nav_l">FLIGHT LOG</a>
   <a href="#uplink" data-i18n="nav_u">CONTACT</a>
   <a href="#reserved" data-i18n="nav_ai">AI</a>
@@ -2669,26 +2722,58 @@ body.lang-flash main{animation:lang .3s ease}
   </div>
 </section>
 
-<section id="specs" class="panel" aria-label="Specifications">
+<section id="specs" class="panel" aria-labelledby="patchTitle">
   <div class="content">
-    <div class="panel-head">
-      <div>
-        <div class="eyebrow rv" data-i18n="sp_eb">VEHICLE SPECIFICATIONS</div>
-        <h2 class="rv split" style="--d:.08s" data-i18n="sp_t">SYSTEMS &amp; CAPABILITY</h2>
-      </div>
-      <div class="panel-index rv" style="--d:.12s">SEC // 02</div>
+    <header class="patch-heading">
+      <div class="eyebrow" data-i18n="patch_eyebrow">EXPERIENCE &amp; WORK</div>
+      <h2 id="patchTitle" data-i18n="patch_title">Mission patches</h2>
+    </header>
+    <div class="patch-careers">
+      <a class="career-patch" href="#log-2021">
+        <span class="patch-mark" data-patch="design" aria-hidden="true"></span>
+        <div><span class="patch-dates">2021–2025</span>
+          <h3 data-i18n="patch_design">Graphic design</h3>
+          <p class="patch-duration" data-i18n="patch_design_years">4 years</p>
+        </div>
+      </a>
+      <a class="career-patch" href="#log-current">
+        <span class="patch-mark" data-patch="tech" aria-hidden="true"></span>
+        <div><span class="patch-dates"><time id="techStartYear" datetime="2025">2025</time> <span data-i18n="patch_present">– present</span></span>
+          <h3 data-i18n="patch_tech">Software development</h3>
+          <p class="patch-duration" id="techTenure">About 1 year</p>
+        </div>
+      </a>
     </div>
-    <div class="spec-table rv" style="--d:.16s">
-      <div class="spec-row spec-head">
-        <span data-i18n="h_sys">SYSTEM</span><span data-i18n="h_cls">CLASS</span>
-        <span class="hrs" data-i18n="h_hrs">FLIGHT HOURS (EST.)</span><span data-i18n="h_cap">CAPABILITY</span>
-      </div>
-      <div class="spec-row"><span class="sys">Graphic Design</span><span class="cls">VISUAL · 4 YRS</span><span class="hrs">7,000 HRS</span><span class="bar-wrap"><span class="bar" style="--w:90%"><i></i></span><span class="bar-pct">90%</span></span></div>
-      <div class="spec-row"><span class="sys">Python · Streamlit</span><span class="cls">BACKEND OPS</span><span class="hrs">1,800 HRS</span><span class="bar-wrap"><span class="bar" style="--w:74%"><i></i></span><span class="bar-pct">74%</span></span></div>
-      <div class="spec-row"><span class="sys">Google Cloud APIs</span><span class="cls">SHEETS · DRIVE · OAUTH</span><span class="hrs">900 HRS</span><span class="bar-wrap"><span class="bar" style="--w:70%"><i></i></span><span class="bar-pct">70%</span></span></div>
-      <div class="spec-row"><span class="sys">TypeScript · React</span><span class="cls">FRONTEND</span><span class="hrs">1,200 HRS</span><span class="bar-wrap"><span class="bar" style="--w:66%"><i></i></span><span class="bar-pct">66%</span></span></div>
-      <div class="spec-row"><span class="sys">AI-Assisted Engineering</span><span class="cls">FORCE MULTIPLIER</span><span class="hrs">1,500 HRS</span><span class="bar-wrap"><span class="bar" style="--w:82%"><i></i></span><span class="bar-pct">82%</span></span></div>
+    <div class="patch-projects-head">
+      <h3 id="projectPatchTitle" data-i18n="patch_projects">Project collection</h3>
+      <p data-i18n="patch_choose">Select a patch to explore the project.</p>
     </div>
+    <ul class="patch-collection" aria-labelledby="projectPatchTitle">
+      <li><button type="button" class="project-patch" data-project="overnight" aria-haspopup="dialog">
+        <span class="patch-mark" data-patch="overnight" aria-hidden="true"></span>
+        <strong data-i18n="patch_overnight">Overnight Parking Log</strong><small>IN SERVICE</small>
+      </button></li>
+      <li><button type="button" class="project-patch" data-project="parking" aria-haspopup="dialog">
+        <span class="patch-mark" data-patch="parking" aria-hidden="true"></span>
+        <strong data-i18n="patch_parking">Parking Requests</strong><small>IN SERVICE</small>
+      </button></li>
+      <li><button type="button" class="project-patch" data-project="starlink" aria-haspopup="dialog">
+        <span class="patch-mark" data-patch="starlink" aria-hidden="true"></span>
+        <strong data-i18n="patch_starlink">Starlink Mission Control</strong><small>LIVE DEMO</small>
+      </button></li>
+      <li><button type="button" class="project-patch" data-project="chessVision" aria-haspopup="dialog">
+        <span class="patch-mark" data-patch="chessVision" aria-hidden="true"></span>
+        <strong data-i18n="patch_chessVision">Chess Vision Assistant</strong><small>WINDOWS DESKTOP BUILD</small>
+      </button></li>
+      <li><button type="button" class="project-patch" data-project="aiCliLauncher" aria-haspopup="dialog">
+        <span class="patch-mark" data-patch="aiCliLauncher" aria-hidden="true"></span>
+        <strong data-i18n="patch_aiCliLauncher">Universal AI CLI Launcher</strong><small>LOCAL WINDOWS TOOL</small>
+      </button></li>
+      <li><button type="button" class="project-patch" data-project="aiRcMissionControl" aria-haspopup="dialog">
+        <span class="patch-mark" data-patch="aiRcMissionControl" aria-hidden="true"></span>
+        <strong data-i18n="patch_aiRcMissionControl">AI-RC Mission Control</strong><small>PROTOTYPE 0</small>
+      </button></li>
+    </ul>
   </div>
 </section>
 
@@ -4375,7 +4460,7 @@ function openProjectDialog(id,trigger){
 }
 function closeProjectDialog(){if(projectDialog?.open) projectDialog.close();}
 document.addEventListener('click',e=>{
-  const button=e.target.closest?.('#projectGrid .project-open, #log .log-work');
+  const button=e.target.closest?.('#projectGrid .project-open, #log .log-work, #specs .project-patch');
   if(button) openProjectDialog(button.dataset.project,button);
 });
 projectDialogClose?.addEventListener('click',closeProjectDialog);
@@ -4919,7 +5004,7 @@ document.addEventListener('keydown',e=>{
 /* i18n */
 const TH={
   boot_skip:"ข้ามฉากเปิด", boot_caption:"ความมืดมีความถี่ของมัน", boot_status:"กำลังโหลดพอร์ตโฟลิโอ", boot_ready:"รับสัญญาณแล้ว",
-  nav_m:"ภารกิจ", nav_s:"สเปก", nav_l:"บันทึกการบิน", nav_u:"ติดต่อ", nav_ai:"AI",
+  nav_m:"ภารกิจ", nav_s:"ตราภารกิจ", nav_l:"บันทึกการบิน", nav_u:"ติดต่อ", nav_ai:"AI",
   hero_eb_kind:"พอร์ตโฟลิโอสายเทค",
   hero_eb_sub:"ดาดฟ้าภารกิจ",
   hero_sub:"ผมพัฒนาซอฟต์แวร์สำหรับงานปฏิบัติการ ตั้งแต่ระบบบันทึกข้อมูลและอนุมัติงาน ไปจนถึงเครื่องมืออัตโนมัติและต้นแบบ AI",
@@ -4964,8 +5049,15 @@ const TH={
   catalog_empty:"ไม่พบโปรเจกต์ที่ตรงกับตัวกรอง",
   no_deployment:"ยังไม่มีภารกิจที่กำหนด", awaiting:"สงวนช่องขีดความสามารถไว้",
   d_why:"01 // เหตุผลของภารกิจ", d_workflow:"02 // ขั้นตอนการทำงาน", d_arch:"03 // สถาปัตยกรรมระบบ", d_stack:"04 // เทคโนโลยีและหน้าที่", d_video:"05 // วิดีโอสาธิต", d_hl:"06 // การตัดสินใจเชิงวิศวกรรม",
-  sp_eb:"สเปกยาน", sp_t:"ระบบและขีดความสามารถ",
-  h_sys:"ระบบ", h_cls:"ประเภท", h_hrs:"ชั่วโมงบิน (ประมาณ)", h_cap:"ความสามารถ",
+  patch_eyebrow:"ประสบการณ์และผลงาน", patch_title:"ตราประจำภารกิจ",
+  patch_design:"กราฟิกดีไซน์", patch_design_years:"4 ปี", patch_tech:"พัฒนาซอฟต์แวร์", patch_present:"– ปัจจุบัน",
+  patch_projects:"ตราผลงาน", patch_choose:"เลือกตราเพื่อดูรายละเอียดของแต่ละโปรเจกต์",
+  patch_overnight:"บันทึกรถจอดค้างคืน",
+  patch_parking:"ระบบขอและจัดที่จอดรถ",
+  patch_starlink:"ศูนย์ควบคุม Starlink",
+  patch_chessVision:"ผู้ช่วยวิเคราะห์หมากรุก",
+  patch_aiCliLauncher:"Universal AI CLI Launcher",
+  patch_aiRcMissionControl:"AI-RC Mission Control",
   lg_eb:"บันทึกการบิน", lg_t:"เส้นทางอาชีพ",
   lg_intro:"ผมเริ่มจากงานกราฟิก วันนี้ผมสร้างเครื่องมือให้เพื่อนร่วมงานใช้จริง",
   lg_design:"กราฟิกดีไซน์", lg_comms:"กราฟิกและงานสื่อสาร",
@@ -5060,6 +5152,19 @@ advancedOptions.forEach((option,index)=>{
     if(!move)return;event.preventDefault();const next=(index+move+advancedOptions.length)%advancedOptions.length;advancedOptions[next].focus();renderAdvanced(advancedOptions[next].dataset.advanced,false);
   });
 });
+const projectPatches=$$('#specs .project-patch');
+function updatePatches(){
+  // The flight log records a start year, so show approximate tenure rather than a precise anniversary.
+  const years=Math.max(0,new Date().getFullYear()-Number($('#techStartYear').dateTime));
+  const duration=lang==='th'
+    ? (years===0?'ไม่ถึง 1 ปี':'ประมาณ '+years+' ปี')
+    : (years===0?'Under 1 year':'About '+years+(years===1?' year':' years'));
+  $('#techTenure').textContent=duration;
+  for(const patch of projectPatches){
+    patch.querySelector('small').textContent=PROJECTS[patch.dataset.project].catalog.statusLabel[lang];
+  }
+  $('.rail [data-sec="specs"]').dataset.label=lang==='th'?TH.nav_s:'PATCHES';
+}
 function applyLang(){
   nodes.forEach(n=>{
     const k=n.dataset.i18n;
@@ -5095,6 +5200,7 @@ function applyLang(){
     projectDialogClose.setAttribute('aria-label',thai?'ปิดรายละเอียดโปรเจกต์':'Close project details');
     projectDialogClose.title=thai?'ปิด (Escape)':'Close (Escape)';
   }
+  updatePatches();
   storage.set('bwx-lang',lang);
   if(projectDialog?.open&&activeProject) renderProjectDialog();
   renderAdvanced(activeAdvanced,false);
