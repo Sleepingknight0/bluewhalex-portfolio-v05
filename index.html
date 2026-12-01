@@ -13,6 +13,19 @@
 <meta property="og:image" content="https://bluewhalex-pf.vercel.app/assets/images/portrait-suit.jpg">
 <link rel="icon" type="image/png" href="assets/images/logo.png">
 <link rel="apple-touch-icon" href="assets/images/logo.png">
+<script>
+/* Preload the first-visit scene while the page is being parsed. */
+if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let seen=false;
+  try{seen=!!localStorage.getItem('bwx-intro-seen');}catch{}
+  if(!seen){
+    document.documentElement.classList.add('intro-pending');
+    const photo=document.createElement('link');
+    photo.rel='preload';photo.as='image';photo.href='assets/images/mega-black-hole.webp';
+    document.head.appendChild(photo);
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -84,53 +97,194 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + var(--safe-t) + 10px)}
   background:radial-gradient(ellipse 70% 60% at 50% 40%, transparent 20%, rgba(0,0,0,.7) 100%);
 }
 
-/* boot */
+/* First-visit transmission */
 #boot{
-  position:fixed;inset:0;z-index:9999;background:var(--void);
-  display:grid;place-items:center;
-  transition:opacity .8s var(--e),visibility .8s;
+  position:fixed;z-index:9999;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;border:0;overflow:hidden;background:#03060a;color:var(--bone);isolation:isolate;
+  --gutter:clamp(1.4rem,6vw,7rem);--ice:#b7edfa;
 }
-#boot.done{opacity:0;visibility:hidden;pointer-events:none}
-.boot-inner{width:min(400px,88vw);display:flex;flex-direction:column;gap:1rem}
-.boot-top{
-  display:flex;justify-content:space-between;
-  font-family:var(--fm);font-size:.6rem;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;
+#boot::backdrop{background:transparent}
+.intro-pending #boot,#boot[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+html:has(#boot[open]){overflow:hidden}
+body:not(.ready):has(> #boot[open]) > :not(#boot){visibility:hidden}
+.boot-sky{
+  position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 72% 47%,#121d24 0%,#070c10 45%,#030609 81%);
 }
-.boot-logo{
-  display:flex;justify-content:center;align-items:center;
-  opacity:0;animation:in .6s .12s var(--e-out) forwards;
-  margin:.6rem 0 .8rem;position:relative;
+.boot-field{
+  position:absolute;inset:0;opacity:.35;
+  background:
+    linear-gradient(0deg,#030609,transparent 30%),
+    linear-gradient(90deg,#030609 4%,transparent 70%),
+    var(--field-photo,none) left 55% / 190% auto no-repeat;
 }
-.boot-logo .logo{
-  width:min(560px,90vw);height:auto;
-  filter:drop-shadow(0 0 40px rgba(255,255,255,.2));
-  animation:logoFloat 4s ease-in-out infinite;
-  animation-delay:1s;
+#boot[open] .boot-field{--field-photo:url('assets/images/mega-black-hole.webp')}
+.boot-sky::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 4px,#0b171d 4px 5px);
+  opacity:.11;
 }
-.boot-logo::before{
-  content:"";position:absolute;inset:-24% -8%;
-  border:1px solid rgba(255,255,255,.08);border-radius:50%;
-  animation:spin 28s linear infinite;pointer-events:none;
+/* The dim photographic field becomes visible in full through the receiver's aperture. */
+.boot-receiver{
+  --diameter:min(49vw,69vh,50rem);
+  position:absolute;left:73%;top:45%;width:var(--diameter);height:var(--diameter);
+  transform:translate(-50%,-50%);border-radius:50%;isolation:isolate;
+  border:1px solid #65737a;
+  background:conic-gradient(from 30deg,#162029,#839095 16%,#202930 26%,#0a1117 42%,#8b9da4 55%,#1f2b31 68%,#111a20 82%,#566067 94%,#162029);
+  box-shadow:0 0 0 3px #05090b,0 0 0 4px #3b4b54,0 0 0 8px #071016,0 0 0 9px #202e36,0 14px 44px #0009;
 }
-.boot-logo::after{
-  content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:1px;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+.boot-receiver::before{
+  content:"";position:absolute;inset:2px;border-radius:50%;
+  background:repeating-conic-gradient(from -.22deg,#d3e6eb 0 .35deg,transparent .45deg 5deg);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
 }
-@keyframes logoFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-4px)}
+.boot-dial{
+  position:absolute;inset:-4.4%;border-radius:50%;opacity:.9;
+  background:conic-gradient(from -52deg,#a2c6cf 0 28deg,transparent 28deg 72deg,#658995 72deg 92deg,
+    transparent 92deg 175deg,#d0eaf1 175deg 199deg,transparent 199deg 266deg,#70919c 266deg 278deg,transparent 278deg);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
 }
-.boot-bar{height:2px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
-.boot-bar i{
-  position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--signal),var(--bone));
-  box-shadow:0 0 16px var(--signal-glow);transition:width .3s var(--e-out);
+.boot-glass{
+  position:absolute;inset:2.8%;border-radius:50%;overflow:hidden;background:#03070b;
+  box-shadow:0 0 0 2px #070c0f,0 0 0 3px #71848b;
 }
-.boot-log{font-family:var(--fm);font-size:.58rem;letter-spacing:.04em;color:var(--mist);line-height:1.9;min-height:7.5em;text-transform:uppercase}
-.boot-log .ok{color:var(--bone)}
-.boot-log .sig{color:var(--signal)}
-.boot-pct{font-family:var(--fm);font-size:.7rem;letter-spacing:.2em;text-align:right;color:var(--signal)}
-.boot-skip{font-family:var(--fm);font-size:.52rem;letter-spacing:.24em;color:var(--mute);text-align:center;text-transform:uppercase;opacity:0;animation:in .5s 1s forwards}
-@keyframes in{to{opacity:1}}
+.boot-glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(closest-side,transparent 67%,#09202b26 83%,#010507b3 100%);
+  box-shadow:inset 0 0 14px #000;
+}
+.boot-plate{
+  display:block;position:absolute;width:212%;height:auto;max-width:none;left:-109%;top:0;
+  transform-origin:75% 42%;
+}
+.boot-sight{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    linear-gradient(#adcad6,#adcad6) center top / 1px 10%,
+    linear-gradient(#adcad6,#adcad6) center bottom / 1px 10%,
+    linear-gradient(90deg,#adc8d2,transparent) left center / 19% 1px,
+    linear-gradient(270deg,#adc8d2,transparent) right center / 19% 1px;
+  background-repeat:no-repeat;
+}
+.boot-sight::before,.boot-sight::after{
+  content:"";position:absolute;top:43%;width:2.4%;height:14%;color:#bde4ec;
+  border-block:1px solid currentColor;opacity:.8;
+}
+.boot-sight::before{left:37%;border-left:1px solid}
+.boot-sight::after{right:37%;border-right:1px solid}
+.boot-index{
+  position:absolute;left:50%;top:-2.5%;height:6.7%;width:3px;transform:translateX(-50%);
+  background:#bff5fc;box-shadow:0 0 8px #85eaf2;
+}
+.boot-head,.boot-identity,.boot-console{margin-inline:var(--gutter)}
+.boot-head{display:flex;align-items:center;gap:clamp(.9rem,2vw,2.2rem);padding-top:max(1rem,var(--safe-t))}
+.boot-head::after{content:"";order:1;flex:1;height:1px;background:linear-gradient(90deg,#65838e65,transparent)}
+.boot-head .boot-skip{order:2}
+.boot-head span,.boot-skip,.boot-status{
+  font:500 clamp(.66rem,.85vw,.8rem)/1.4 var(--fm);letter-spacing:.12em;
+}
+.boot-head span{color:#c7cdd3}
+.boot-head span:focus{outline:none}
+.boot-skip{min-height:var(--touch);padding:.5rem 0 .5rem .6rem;color:var(--bone)}
+.boot-skip::after{
+  content:"→" / "";display:inline-grid;place-items:center;width:1.85em;height:1.85em;
+  margin-inline-start:.7em;border-radius:50%;border:1px solid #566b74;color:var(--ice);
+}
+.boot-skip:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.25em}
+.boot-identity{align-self:center;justify-self:start;position:relative;margin-top:3vh}
+.boot-mark{width:clamp(16rem,39vw,42rem)}
+.boot-mark img{display:block;width:100%;height:auto}
+.boot-caption{
+  margin:.6rem 0 0 .12rem;color:#dce5eb;
+  font:italic 400 clamp(1.32rem,2.7vw,2.75rem)/1.2 Georgia,serif;letter-spacing:-.035em;
+}
+html[lang="th"] .boot-caption{font:400 clamp(1.1rem,2.1vw,2.1rem)/1.45 var(--fd);letter-spacing:0}
+.boot-console{margin-bottom:max(clamp(1.55rem,5.4vh,4.5rem),var(--safe-b))}
+.boot-readout{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;
+  gap:clamp(.75rem,2.5vw,2.5rem);margin-bottom:.7rem;
+}
+.boot-status{margin-bottom:.23rem}
+.boot-wave{
+  align-self:end;justify-self:stretch;display:block;width:100%;height:clamp(1.4rem,5vh,3rem);
+  background:repeating-linear-gradient(90deg,#52657545 0 1px,transparent 1px 12.5%) left center/100% 5px no-repeat;
+}
+.boot-status{display:inline-flex;align-items:baseline;gap:.75em;text-transform:uppercase;color:#dce5eb}
+.boot-status::before{
+  content:"";align-self:center;width:.55rem;height:.55rem;border-radius:50%;
+  background:var(--ice);box-shadow:0 0 .7rem #80dff2;
+}
+.boot-value{
+  color:var(--bone);font:500 clamp(2.25rem,5.7vw,5.35rem)/.9 var(--fd);
+  font-variant-numeric:tabular-nums;letter-spacing:-.065em;
+}
+.boot-value small{margin-left:.15em;font:400 clamp(.8rem,1.6vw,1.4rem)/1 var(--fm);letter-spacing:0;color:var(--ice)}
+.boot-meter{position:relative;height:2px;background:#44535e;--fill:0%}
+.boot-meter::before{
+  content:"";display:block;width:var(--fill);height:100%;
+  background:linear-gradient(90deg,#618193 0%,#a4d4e2 76%,#e5fcff);
+}
+.boot-meter::after{
+  content:"";position:absolute;top:50%;left:var(--fill);width:5px;height:5px;
+  transform:translate(-50%,-50%) rotate(45deg);background:#eafcff;box-shadow:0 0 10px 2px #79cde0;
+}
+.boot-scale{
+  height:7px;margin-top:6px;opacity:.65;background:
+    repeating-linear-gradient(90deg,#a5b9c6 0 1px,transparent 1px 10%) top left / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg,#62727f 0 1px,transparent 1px 2%) top left / 100% 3px no-repeat;
+}
+.intro-pending .boot-mark,.intro-pending .boot-caption,#boot:not(.receiving) :is(.boot-mark,.boot-caption){opacity:0}
+#boot.receiving .boot-plate{animation:boot-approach 2s var(--e-out) both}
+/* Two graphite blades retract independently within the circular lens. */
+.boot-shutter{position:absolute;inset:0;overflow:hidden}
+.boot-shutter::before,.boot-shutter::after{
+  content:"";position:absolute;left:0;width:100%;height:33%;
+  background:repeating-linear-gradient(0deg,transparent 0 6px,#91b8c110 7px,transparent 8px),
+    linear-gradient(105deg,#0a1117,#25333c 68%,#101a21);
+}
+#boot.receiving .boot-shutter::before,#boot.receiving .boot-shutter::after{animation:boot-shutter .88s var(--e-out) both}
+.boot-shutter::before{top:0;--travel:-103%;border-bottom:1px solid #8da7b2}
+.boot-shutter::after{bottom:0;--travel:103%;border-top:1px solid #8da7b2}
+#boot.receiving .boot-dial{animation:boot-tune 1.65s cubic-bezier(.22,.85,.24,1) both}
+#boot.receiving .boot-sight{animation:boot-focus 1.45s var(--e-out) both}
+#boot.receiving .boot-index{animation:boot-caption .3s .66s both}
+#boot.is-locked .boot-receiver::after{
+  content:"";position:absolute;inset:-1%;border:1px solid var(--ice);border-radius:50%;
+  animation:boot-return .7s ease-out both;
+}
+@keyframes boot-return{from{transform:scale(.99);opacity:.8}to{transform:scale(1.12);opacity:0}}
+#boot.receiving .boot-mark{animation:boot-call-sign .95s .34s var(--e-out) both}
+#boot.receiving .boot-caption{animation:boot-caption .58s .79s var(--e-out) both}
+#boot.releasing{animation:boot-handoff .45s ease-in both}
+#boot.releasing :is(.boot-head,.boot-identity,.boot-console,.boot-field){opacity:0;transition:opacity .16s ease-out}
+#boot.releasing .boot-receiver{opacity:0;transform:translate(-50%,-50%) scale(1.07);transition:opacity .29s ease-out,transform .36s ease-in}
+@keyframes boot-approach{from{opacity:.6;transform:scale(1.45) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes boot-shutter{to{transform:translateY(var(--travel))}}
+@keyframes boot-tune{from{transform:rotate(-78deg)}to{transform:rotate(0)}}
+@keyframes boot-focus{from{opacity:0;transform:scale(1.65)}to{opacity:1;transform:none}}
+@keyframes boot-caption{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}
+@keyframes boot-call-sign{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-.6rem)}to{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes boot-handoff{0%,34%{opacity:1}to{opacity:0}}
+@media(max-width:660px){
+  .boot-head{padding-top:max(.5rem,var(--safe-t))}
+  .boot-receiver{--diameter:min(81vw,40vh);left:57%;top:31%}
+  .boot-field{background-position:left 65%;background-size:auto,auto,auto 112%}
+  .boot-readout{gap:.65rem}
+  .boot-wave{height:1.4rem}
+  .boot-identity{align-self:end;margin-bottom:clamp(1.7rem,7vh,4.2rem);margin-top:0}
+  .boot-mark{width:min(79vw,46vh,25rem)}
+  .boot-caption{margin-top:.35rem}
+  .boot-console{margin-bottom:max(1.6rem,var(--safe-b))}
+}
+@media(max-height:430px) and (orientation:landscape){
+  .boot-head{padding-top:0}
+  .boot-receiver{--diameter:min(37vw,58vh);top:43%}
+  .boot-identity{align-self:center;margin-block:0}
+  .boot-mark{width:min(30vw,13rem)}
+  .boot-caption{font-size:1.1rem;margin-top:.2rem}
+  .boot-console{margin-bottom:max(.8rem,var(--safe-b))}
+  .boot-value{font-size:2.1rem}
+}
 
 /* chrome */
 .progress{
@@ -2091,9 +2245,8 @@ body.lang-flash main{animation:lang .3s ease}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .anim .rv,.boot-logo,.boot-skip,.hero-brand{opacity:1!important;transform:none!important}
+  .anim .rv,.hero-brand{opacity:1!important;transform:none!important}
   .hero-grok{opacity:1!important}
-  .boot-logo .logo{animation:none!important}
   #boot{display:none}
   body.ready nav#nav,.rail{transform:none!important;opacity:1!important}
   .bg{transform:none!important;opacity:1!important}
@@ -2104,18 +2257,165 @@ body.lang-flash main{animation:lang .3s ease}
 </head>
 <body>
 
-<div id="boot" aria-hidden="true">
-  <div class="boot-inner">
-    <div class="boot-top"><span>BLUEWHALEX · FLIGHT DECK</span><span id="bootTime">T-00:00</span></div>
-    <div class="boot-logo">
-      <img class="logo" src="assets/images/logo.png" alt="BlueWhaleX" width="560" height="140" decoding="async" fetchpriority="high">
+<dialog id="boot" aria-label="Loading BlueWhaleX portfolio" data-aria-th="กำลังโหลดพอร์ตโฟลิโอ BlueWhaleX">
+  <div class="boot-sky" aria-hidden="true">
+    <div class="boot-field"></div>
+    <div class="boot-receiver">
+      <div class="boot-glass">
+        <img class="boot-plate" alt="" width="1672" height="941">
+        <div class="boot-sight"></div>
+        <div class="boot-shutter"></div>
+      </div>
+      <div class="boot-dial"></div>
+      <div class="boot-index"></div>
     </div>
-    <div class="boot-bar"><i id="bootFill"></i></div>
-    <div class="boot-pct" id="bootPct">0%</div>
-    <div class="boot-log" id="bootLog"></div>
-    <div class="boot-skip">CLICK · ESC · ENTER — SKIP</div>
   </div>
-</div>
+  <div class="boot-head">
+    <span tabindex="-1" autofocus>KITTIPHUM PRASOMSAP</span>
+    <button class="boot-skip" type="button" data-i18n="boot_skip">Skip intro</button>
+  </div>
+  <div class="boot-identity">
+    <div class="boot-mark"><img src="assets/images/logo.png" alt="BlueWhaleX" width="1356" height="472"></div>
+    <p class="boot-caption" data-i18n="boot_caption">The dark has a frequency.</p>
+  </div>
+  <div class="boot-console">
+    <div class="boot-readout">
+      <span class="boot-status" id="boot-status">
+        <span data-i18n="boot_status">Loading portfolio</span>
+        <span data-i18n="boot_ready" hidden>Signal acquired</span>
+      </span>
+      <canvas class="boot-wave" width="1200" height="80" aria-hidden="true"></canvas>
+      <span class="boot-value" aria-hidden="true"><span>0</span><small>%</small></span>
+    </div>
+    <div class="boot-meter" role="progressbar" aria-labelledby="boot-status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <div class="boot-scale" aria-hidden="true"></div>
+  </div>
+</dialog>
+<script>
+/* First visit on this browser, shared by both portfolio entry points. */
+(function startIntro(){
+  const intro=document.getElementById('boot');
+  const pending=document.documentElement.classList;
+  let frame,closeTimer,deadline,waveObserver;
+  function closeIntro(){
+    clearTimeout(deadline);
+    clearTimeout(closeTimer);
+    cancelAnimationFrame(frame);
+    waveObserver?.disconnect();
+    pending.remove('intro-pending');
+    if(intro.open) intro.close();
+    intro.remove();
+    document.body.classList.add('ready');
+  }
+  if(!pending.contains('intro-pending')||typeof intro.showModal!=='function'){
+    closeIntro();
+    return;
+  }
+  intro.addEventListener('click',closeIntro);
+  intro.addEventListener('cancel',event=>{event.preventDefault();closeIntro();});
+  intro.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();closeIntro();}
+  });
+  intro.showModal();
+  pending.remove('intro-pending');
+  try{localStorage.setItem('bwx-intro-seen','1');}catch{}
+
+  const scene=intro.querySelector('.boot-plate');
+  scene.src='assets/images/mega-black-hole.webp';
+  const meter=intro.querySelector('.boot-meter');
+  const digits=intro.querySelector('.boot-value span');
+  const pageParsed=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+  const assets=[scene.decode(),intro.querySelector('.boot-mark img').decode(),pageParsed];
+  const started=performance.now();
+  const loadingLabel=intro.querySelector('[data-i18n="boot_status"]');
+  const readyLabel=intro.querySelector('[data-i18n="boot_ready"]');
+  let ready=0,settled=0,target=0,displayed=0,previous=started;
+  let paintedFrames=0,sequenceStart=0;
+
+  const wave=intro.querySelector('.boot-wave');
+  const trace=wave.getContext('2d');
+  let waveWidth=0,waveHeight=0;
+  if(trace){
+    waveObserver=new ResizeObserver(([entry])=>{
+      const scale=Math.min(window.devicePixelRatio||1,2);
+      waveWidth=entry.contentRect.width;
+      waveHeight=entry.contentRect.height;
+      wave.width=Math.max(1,Math.round(waveWidth*scale));
+      wave.height=Math.max(1,Math.round(waveHeight*scale));
+      trace.setTransform(scale,0,0,scale,0,0);
+    });
+    waveObserver.observe(wave);
+  }
+  function drawWave(now,progress){
+    if(!trace||!waveWidth) return;
+    const width=waveWidth,height=waveHeight,mid=height/2;
+    const phase=(now-started)/210;
+    const lock=progress/100;
+    const center=.28+.38*lock;
+    const frequency=Math.min(105,Math.max(55,width*.2));
+    trace.clearRect(0,0,width,height);
+    trace.beginPath();
+    trace.moveTo(0,mid);
+    trace.lineTo(width,mid);
+    trace.strokeStyle='#46606b';
+    trace.lineWidth=1;
+    trace.stroke();
+    // A broad noisy band resolves into a narrow carrier as the assets arrive.
+    trace.beginPath();
+    for(let px=0;px<=width;px++){
+      const x=px/width;
+      const offset=(x-center)*(5+6*lock);
+      const envelope=Math.exp(-offset*offset);
+      const carrier=Math.sin(phase+x*frequency);
+      const noise=Math.sin(1.7*phase+x*193)*Math.sin(x*53);
+      const y=mid+envelope*(carrier*(.56+.36*lock)+noise*.45*(1-lock))*(mid-3);
+      if(px===0) trace.moveTo(px,y);
+      else trace.lineTo(px,y);
+    }
+    trace.lineWidth=1.4;
+    trace.strokeStyle='#b7edfa';
+    trace.stroke();
+  }
+
+  function release(){
+    if(!intro.open||intro.classList.contains('releasing')) return;
+    clearTimeout(deadline);
+    cancelAnimationFrame(frame);
+    document.body.classList.add('ready');
+    intro.classList.add('releasing');
+    closeTimer=setTimeout(closeIntro,450);
+  }
+  assets.forEach(asset=>asset.then(()=>{ready++;},()=>{}).then(()=>{
+    if(!intro.open||intro.classList.contains('releasing')) return;
+    settled++;
+    target=Math.round(100*ready/assets.length);
+    meter.setAttribute('aria-valuenow',String(target));
+  }));
+  function draw(now){
+    // Let the first layout settle before running the camera and logo reveal together.
+    if(!sequenceStart&&document.readyState!=='loading'&&++paintedFrames>=3){
+      intro.classList.add('receiving');
+      sequenceStart=now;
+    }
+    // Smooth the readout up to the last confirmed milestone, including on a warm cache.
+    displayed=Math.min(target,displayed+Math.max(0,now-previous)/14);
+    previous=now;
+    drawWave(now,displayed);
+    const value=Math.floor(displayed);
+    digits.textContent=String(value);
+    meter.style.setProperty('--fill',value+'%');
+    if(value===100&&readyLabel.hidden){
+      intro.classList.add('is-locked');
+      loadingLabel.hidden=true;
+      readyLabel.hidden=false;
+    }
+    if(settled===assets.length&&displayed>=target&&sequenceStart&&now-sequenceStart>=2000) release();
+    else frame=requestAnimationFrame(draw);
+  }
+  frame=requestAnimationFrame(draw);
+  deadline=setTimeout(release,4400);
+})();
+</script>
 
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="mesh" aria-hidden="true"></div>
@@ -2638,49 +2938,6 @@ const storage = {
 };
 document.documentElement.classList.add('anim');
 if(TOUCH) document.body.classList.add('touch');
-
-/* BOOT */
-const logs=[
-  [14,'MOUNT // FLIGHT_DECK'],
-  [32,'LOCK // STARFIELD'],
-  [50,'ARM // MONOCHROME_HUD'],
-  [68,'SYNC // TELEMETRY'],
-  [86,'CAL // TYPE_SYSTEM'],
-  [100,'GO // ALL SYSTEMS NOMINAL']
-];
-const bootEl=$('#boot'), bootLog=$('#bootLog'), bootFill=$('#bootFill'), bootPct=$('#bootPct');
-let li=0,pct=0,booted=false,bootTimer=0;
-function finishBoot(){
-  if(booted) return; booted=true; clearTimeout(bootTimer);
-  bootEl?.classList.add('done'); document.body.classList.add('ready');
-  setTimeout(()=>bootEl?.remove(),850);
-}
-function bootStep(){
-  if(booted||RM){ finishBoot(); return; }
-  if(!bootLog||!bootFill||!bootPct){ finishBoot(); return; }
-  if(li>=logs.length){ bootTimer=setTimeout(finishBoot,260); return; }
-  const [target,msg]=logs[li++];
-  const line=document.createElement('div');
-  line.innerHTML='<span class="sig">&gt;</span> <span class="ok"></span>';
-  line.querySelector('.ok').textContent=msg;
-  bootLog.appendChild(line);
-  const start=pct, t0=performance.now();
-  (function anim(t){
-    if(booted) return;
-    const p=Math.min((t-t0)/240,1);
-    pct=start+(target-start)*p;
-    bootFill.style.width=pct+'%'; bootPct.textContent=Math.round(pct)+'%';
-    if(p<1) requestAnimationFrame(anim); else bootTimer=setTimeout(bootStep,70);
-  })(t0);
-}
-if(RM) finishBoot();
-else {
-  bootTimer=setTimeout(bootStep,160);
-  bootEl?.addEventListener('click',finishBoot,{once:true});
-  document.addEventListener('keydown',function sk(e){
-    if(e.key==='Escape'||e.key==='Enter'||e.key===' '){ e.preventDefault(); finishBoot(); document.removeEventListener('keydown',sk); }
-  });
-}
 
 /* BG preload — encode spaces, always set image so sections never stay blank */
 $$('.bg[data-src]').forEach(bg=>{
@@ -3251,15 +3508,6 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 addEventListener('resize',onScroll,{passive:true});
 desktopNavMedia.addEventListener('change',syncCompactNav);
 addEventListener('pageshow',()=>requestAnimationFrame(()=>{scrollQueued=false;onScroll();}));
-
-/* boot clock */
-const t0=performance.now();
-const pad=n=>String(n).padStart(2,'0');
-function tick(){
-  const bt=$('#bootTime');
-  if(bt&&!booted) bt.textContent='T-'+pad(Math.max(0,7-Math.floor((performance.now()-t0)/1000)))+':00';
-}
-setInterval(tick,1000); tick();
 
 /* reveal + count */
 const counted=new WeakSet();
@@ -4670,6 +4918,7 @@ document.addEventListener('keydown',e=>{
 
 /* i18n */
 const TH={
+  boot_skip:"ข้ามฉากเปิด", boot_caption:"ความมืดมีความถี่ของมัน", boot_status:"กำลังโหลดพอร์ตโฟลิโอ", boot_ready:"รับสัญญาณแล้ว",
   nav_m:"ภารกิจ", nav_s:"สเปก", nav_l:"บันทึกการบิน", nav_u:"ติดต่อ", nav_ai:"AI",
   hero_eb_kind:"พอร์ตโฟลิโอสายเทค",
   hero_eb_sub:"ดาดฟ้าภารกิจ",
