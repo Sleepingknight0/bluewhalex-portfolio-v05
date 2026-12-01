@@ -1097,79 +1097,91 @@ section.in .tag{opacity:1;transform:none}
 @keyframes megaAuto{to{transform:scaleX(1)}}
 .mega-swipe{position:absolute;z-index:4;left:max(5.5vw,calc((100vw - 1280px)/2));bottom:calc(2.1rem + var(--tele-h) + var(--safe-b));font-family:var(--fm);font-size:.54rem;letter-spacing:.18em;color:#c5c6c8;text-transform:uppercase}
 
-/* Advanced concept selector and interactive system diagrams */
+/* Advanced concepts share a photographic stage and a four-stop simulation. */
 .advanced-workspace{
-  --trace:#b7e8e5;min-height:0;padding-bottom:0;align-items:stretch;display:grid;grid-template-columns:minmax(208px,.8fr) minmax(0,2.4fr);
-  border-block:1px solid var(--line2);background:#090c0d;
+  --film-ink:#f2f1ec;--film-muted:#b5b7b7;--film-accent:#e0bc88;
+  min-height:0;padding:0;display:block;overflow:visible;color:var(--film-ink);
 }
-.advanced-selector{min-width:0;border-inline-end:1px solid var(--line);background:#090a0b}
-.advanced-selector-head{padding:1.25rem;border-bottom:1px solid var(--line);font:500 .69rem var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#c6ccce}
+.advanced-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2)}
 .advanced-option{
-  display:grid;width:100%;min-height:6rem;grid-template-columns:3.2rem minmax(0,1fr);align-items:center;gap:.85rem;
-  padding:1rem;text-align:start;border-bottom:1px solid var(--line);color:#b4b8bc;
+  position:relative;display:flex;align-items:baseline;gap:clamp(.45rem,1vw,1.1rem);
+  min-height:50px;padding:1rem .55rem .95rem;color:#a3a5a5;text-align:start;
+  font:600 clamp(.94rem,1.45vw,1.22rem)/1.2 var(--fd);transition:color .16s;
 }
-.advanced-option:hover,.advanced-option:focus-visible{background:#191d20;color:white}
-.advanced-option.is-active{background:linear-gradient(90deg,#b7e8e51b,transparent);color:white;box-shadow:inset 3px 0 var(--trace)}
-.advanced-thumb{width:3.2rem;height:3.2rem;object-fit:cover;filter:grayscale(1) brightness(.72)}
-.advanced-option.is-active .advanced-thumb{filter:grayscale(.8) brightness(.95)}
-.advanced-option-copy{display:grid;gap:.3rem;min-width:0}
-.advanced-option-copy small,.advanced-kicker{font:.65rem var(--fm);letter-spacing:.1em;color:#9ca8ac}
-.advanced-option-copy strong{font:600 clamp(.94rem,1.22vw,1.18rem)/1.18 var(--fd);text-transform:uppercase;overflow-wrap:anywhere}
-.advanced-display{min-width:0;display:grid;align-content:center;gap:1rem;padding:clamp(1rem,3.7vw,3.4rem);background:linear-gradient(145deg,#13191b,#0a0c0d 65%)}
-.advanced-kicker{color:var(--trace)}
-.advanced-display h3{max-width:22ch;font:700 clamp(2rem,4.5vw,4.6rem)/.98 var(--fd);letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
-html[lang="th"] .advanced-display h3{line-height:1.13;letter-spacing:-.018em}
-.advanced-display>p{max-width:64ch;font-size:clamp(.96rem,1.15vw,1.08rem);color:#c5cbcd;line-height:1.55}
-.flow-map{
-  position:relative;isolation:isolate;height:clamp(188px,19vw,286px);overflow:hidden;
-  border:1px solid #54676975;border-radius:2px;
-  background:radial-gradient(ellipse at 55% 68%,#29494c55,transparent 70%),radial-gradient(#708c963e 1px,transparent 1px) 0 0/14px 14px,#0b1012;
+.advanced-option small{font:500 .66rem var(--fm);color:#86898b}
+.advanced-option:hover,.advanced-option[aria-pressed="true"]{color:white}
+.advanced-option[aria-pressed="true"] small{color:var(--film-accent)}
+.advanced-option::after{
+  content:"";position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--film-accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s var(--e-out)
 }
-.flow-map::after{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #778c941a}
-.flow-traces,.flow-stations{position:absolute;inset:0;width:100%;height:100%}
-.flow-traces path{fill:none;stroke:#91a9ae;stroke-opacity:.55;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.flow-traces path.passed{stroke:var(--trace);stroke-opacity:1;stroke-width:2}
+.advanced-option[aria-pressed="true"]::after{transform:scaleX(1)}
+.advanced-display{position:relative;isolation:isolate;overflow:hidden;background:#050607}
+.advanced-photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.advanced-photo img{
+  display:block;position:absolute;right:0;width:78%;height:100%;object-fit:cover;
+  object-position:var(--subject-x,55%) var(--subject-y,45%);filter:saturate(.58) contrast(1.05);
+  mask-image:linear-gradient(90deg,transparent,#000 26%);
+}
+.advanced-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#050607 0%,#050607f5 18%,#050607cf 32%,#05060742 54%,transparent 74%),
+    linear-gradient(0deg,#060709fa 0%,#05060792 16%,transparent 46%);
+}
+.advanced-body{position:relative;display:flex;align-items:center;min-height:clamp(24rem,34vw,35rem);padding:clamp(1.6rem,4.2vw,4rem)}
+.advanced-copy{position:relative;max-width:48%}
+.advanced-kicker{display:flex;align-items:center;gap:.7rem;color:#e9cba3;font:500 .69rem/1.5 var(--fm);letter-spacing:.12em}
+.advanced-kicker::before{content:"";width:2rem;height:1px;background:currentColor}
+.advanced-copy h3{
+  max-width:14ch;margin:.85rem 0 1rem;font:700 clamp(2.45rem,5.2vw,5.65rem)/.95 var(--fd);
+  letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word
+}
+.advanced-copy p{max-width:43ch;color:#cccfcf;font-size:clamp(.96rem,1.25vw,1.12rem);line-height:1.55;text-wrap:pretty}
+html[lang="th"] .advanced-copy h3{line-height:1.15;letter-spacing:-.02em}
+.advanced-credit{
+  position:absolute;right:clamp(1rem,2.3vw,2.4rem);top:1.25rem;max-width:48%;font:500 .61rem/1.5 var(--fm);
+  color:#f0ebe4;text-shadow:0 1px 4px #000,0 0 10px #000;letter-spacing:.04em;text-align:end;
+}
+.advanced-credit:hover{text-decoration:underline}
+.flow-deck{position:relative;padding:0 clamp(1.6rem,4.2vw,4rem) 1.6rem}
+.flow-stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none}
+.flow-stations li{
+  position:relative;padding:.85rem .35rem .1rem 0;border-top:1px solid #ffffff50;
+  color:#c6c8c8;font:500 .87rem/1.35 var(--fd)
+}
+.flow-stations li::before{
+  content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:#979997;
+}
+.flow-stations .passed::before,.flow-stations [aria-current="step"]::before{background:var(--film-accent)}
+.flow-stations .passed{border-color:var(--film-accent)}
+.flow-stations [aria-current="step"]{color:white}
+.flow-stations [aria-current="step"]::before{box-shadow:0 0 0 3px #d8ad6940,0 0 12px #d8ad6980}
+.flow-footer{display:flex;align-items:center;gap:1.15rem;margin-top:1.4rem;min-height:44px}
+.flow-control{
+  min-height:44px;display:inline-flex;align-items:center;gap:.7rem;padding:.5rem 1rem;
+  color:#191b1c;background:#e9e6de;font:650 .9rem/1.25 var(--fd);
+}
+.flow-control svg{width:.72rem;fill:currentColor}
+.flow-control:hover,.flow-control:focus-visible{background:white}
+.flow-footer output{color:var(--film-muted);font:.8rem/1.45 var(--fd)}
 @media(prefers-reduced-motion:no-preference){
-  .flow-station{animation:stationIn .32s ease-out both}
-  @keyframes stationIn{from{opacity:.25}to{opacity:1}}
+  .advanced-photo img{animation:advancedExposure .55s ease-out both}
+  @keyframes advancedExposure{from{opacity:.3;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 }
-.flow-stations{list-style:none}
-.flow-station{position:absolute;width:0;height:0}
-.flow-icon{
-  position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(30px,3.4vw,50px);aspect-ratio:1;
-  display:grid;place-items:center;background:#0d161a;border:1px solid #6d848a;border-radius:50%;color:#c5d5d7;
-  outline:1px solid #69848b36;outline-offset:3px;
-}
-.flow-icon svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.flow-station[data-gate] .flow-icon{border-radius:4px;outline-color:#c8b47855;color:#e6d6a6}
-.flow-station[aria-current="step"] .flow-icon{color:#e4ffff;border-color:var(--trace);box-shadow:inset 0 0 14px #86caca38,0 0 22px #b7e8e537}
-.flow-pulse{position:absolute;width:7px;height:7px;border-radius:50%;background:#dcffff;box-shadow:0 0 9px #b7e8e5;transform:translate(-50%,-50%);pointer-events:none}
-.flow-station span{
-  position:absolute;top:clamp(23px,2.5vw,34px);left:0;transform:translateX(-50%);text-align:center;
-  font:500 clamp(.68rem,1vw,.86rem)/1.35 var(--fm);color:#dae2e3;white-space:nowrap;
-}
-html[lang="th"] .flow-station span{font-family:var(--fd)}
-.flow-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px}
-.flow-footer output{font-size:.9rem;line-height:1.4;color:#c1ced1}
-.flow-control{min-height:44px;flex-shrink:0;padding:.58rem 1rem;border:1px solid #b7e8e575;border-radius:2px;color:var(--trace);font:600 .83rem var(--fd)}
-.flow-control::before{content:"▷";margin-inline-end:.55rem}
-.flow-control:is(:hover,:focus-visible){background:var(--trace);color:#091012}
-@media(max-width:820px){
-  .advanced-workspace{grid-template-columns:1fr}
-  .advanced-selector{border-inline-end:0;border-bottom:1px solid var(--line)}
-  .advanced-selector-head{padding:.75rem 1rem}
-  .advanced-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .advanced-option{display:flex;min-height:3.8rem;padding:.6rem .85rem;border-inline-end:1px solid var(--line)}
-  .advanced-thumb{display:none}
-  .advanced-option-copy small{font-size:.58rem}
-  .advanced-option-copy strong{font-size:.86rem}
-  .advanced-display{padding:clamp(.85rem,3.6vw,1.8rem);gap:.85rem}
-  .flow-station span{font-size:.65rem}
-}
-@media(max-width:420px){
-  .flow-footer{flex-wrap:wrap;gap:.55rem}
-  .flow-footer output{flex:1 1 9rem}
-  .flow-control{padding-inline:.7rem}
+@media(max-width:700px){
+  .advanced-option{display:grid;align-content:center;gap:.22rem;padding:.55rem .25rem;min-height:54px;font-size:clamp(.76rem,2.9vw,1rem)}
+  .advanced-option small{font-size:.58rem}
+  .advanced-photo{height:clamp(15rem,70vw,24rem)}
+  .advanced-photo img{width:100%;mask-image:none;object-position:var(--subject-x,55%) var(--subject-y,45%)}
+  .advanced-photo::after{background:linear-gradient(0deg,#050607 0%,#050607bb 12%,transparent 43%)}
+  .advanced-body{min-height:0;display:block;padding:clamp(11rem,51vw,17rem) 1rem 1.45rem}
+  .advanced-copy{max-width:none}
+  .advanced-copy h3{max-width:17ch;font-size:clamp(2rem,8.6vw,3.3rem);margin:.55rem 0 .7rem}
+  .advanced-copy p{font-size:.95rem}
+  .advanced-credit{max-width:85%;top:.65rem;right:.7rem;font-size:.55rem}
+  .flow-deck{padding:0 1rem 1.15rem}
+  .flow-stations li{font-size:.77rem}
+  .flow-footer{margin-top:1rem;gap:.8rem}
 }
 
 /* Mini catalog — simple search + show/hide filters. Easy to scan, easy to tap. */
@@ -2659,42 +2671,31 @@ body.lang-flash main{animation:lang .3s ease}
 
     <div class="tier-head rv" id="advanced-projects" style="--d:.12s">
       <span class="tier-name" data-i18n="tier_adv">02 // ADVANCED PROJECTS</span>
-      <span class="tier-state" data-i18n="tier_adv_st">MEDIUM–HIGH COMPLEXITY · CAPACITY RESERVED</span>
+      <span class="tier-state" data-i18n="tier_adv_st">FOUR SYSTEM CONCEPTS</span>
     </div>
     <section class="advanced-workspace rv" aria-label="Advanced project concept selector" data-aria-th="ตัวเลือกแนวคิดโปรเจกต์ขั้นสูง">
-      <aside class="advanced-selector">
-        <h3 class="advanced-selector-head" data-i18n="adv_select_title">Select a concept</h3>
-        <div class="advanced-list" aria-label="Advanced concept slots" data-aria-th="ช่องแนวคิดโปรเจกต์ขั้นสูง">
-          <button class="advanced-option is-active" type="button" data-advanced="operations" aria-controls="advancedDisplay" aria-pressed="true">
-            <img class="advanced-thumb" src="assets/images/whiteboard-flow.jpg" alt="" width="320" height="320" loading="lazy">
-            <span class="advanced-option-copy"><small>ADV-01</small><strong data-i18n="adv_ops_title">INTEGRATED OPERATIONS</strong></span>
-          </button>
-          <button class="advanced-option" type="button" data-advanced="automation" aria-controls="advancedDisplay" aria-pressed="false">
-            <img class="advanced-thumb" src="assets/images/lab-robotics.jpg" alt="" width="320" height="320" loading="lazy">
-            <span class="advanced-option-copy"><small>ADV-02</small><strong data-i18n="adv_auto_title">AUTOMATION & INTELLIGENCE</strong></span>
-          </button>
-          <button class="advanced-option" type="button" data-advanced="data" aria-controls="advancedDisplay" aria-pressed="false">
-            <img class="advanced-thumb" src="assets/images/studio-screen.jpg" alt="" width="320" height="320" loading="lazy">
-            <span class="advanced-option-copy"><small>ADV-03</small><strong data-i18n="adv_data_title">RESILIENT DATA PLATFORM</strong></span>
-          </button>
-          <button class="advanced-option" type="button" data-advanced="services" aria-controls="advancedDisplay" aria-pressed="false">
-            <img class="advanced-thumb" src="assets/images/cleanroom-wafer.jpg" alt="" width="320" height="320" loading="lazy">
-            <span class="advanced-option-copy"><small>ADV-04</small><strong data-i18n="adv_services_title">SECURE SERVICE FABRIC</strong></span>
-          </button>
-        </div>
-      </aside>
+      <div class="advanced-list" role="group" aria-label="Choose a concept" data-aria-th="เลือกแนวคิด">
+        <button class="advanced-option" type="button" data-advanced="operations" aria-controls="advancedDisplay" aria-pressed="true"><small>01</small><span data-i18n="adv_ops_title">Operations</span></button>
+        <button class="advanced-option" type="button" data-advanced="automation" aria-controls="advancedDisplay" aria-pressed="false"><small>02</small><span data-i18n="adv_auto_title">Automation</span></button>
+        <button class="advanced-option" type="button" data-advanced="data" aria-controls="advancedDisplay" aria-pressed="false"><small>03</small><span data-i18n="adv_data_title">Data</span></button>
+        <button class="advanced-option" type="button" data-advanced="services" aria-controls="advancedDisplay" aria-pressed="false"><small>04</small><span data-i18n="adv_services_title">Services</span></button>
+      </div>
       <article class="advanced-display" id="advancedDisplay" aria-labelledby="advancedTitle">
-        <span class="advanced-kicker" id="advancedKicker">ADV-01 // CONCEPT</span>
-        <h3 id="advancedTitle">Integrated operations system</h3>
-        <p id="advancedSummary">Follow a request from intake and approval to execution and an audit record.</p>
-        <div class="flow-map">
-          <svg id="flowTraces" class="flow-traces" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <i id="flowPulse" class="flow-pulse" hidden aria-hidden="true"></i>
-          <ol id="flowStations" class="flow-stations" aria-label="Workflow stages" data-aria-th="ขั้นตอนการทำงาน"></ol>
+        <div class="advanced-photo" id="advancedPhoto" aria-hidden="true"><img src="assets/images/advanced-operations.webp" alt="" loading="lazy" width="1800" height="1200"></div>
+        <div class="advanced-body">
+          <a class="advanced-credit" id="advancedCredit" href="https://images.nasa.gov/details/iss01-389-023" rel="noopener noreferrer" target="_blank">ISS · NASA ↗</a>
+          <div class="advanced-copy">
+            <span class="advanced-kicker" id="advancedKicker">ADV-01 // CONCEPT</span>
+            <h3 id="advancedTitle">Integrated operations</h3>
+            <p id="advancedSummary">Follow a request from intake and approval to execution and an audit record.</p>
+          </div>
         </div>
-        <div class="flow-footer">
-          <output id="flowStatus" aria-live="polite"></output>
-          <button id="flowControl" class="flow-control" type="button" data-i18n="flow_start">Run simulation</button>
+        <div class="flow-deck">
+          <ol id="flowStations" class="flow-stations" aria-label="Workflow stages" data-aria-th="ขั้นตอนการทำงาน"></ol>
+          <div class="flow-footer">
+            <button id="flowControl" class="flow-control" type="button"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span id="flowAction">Run simulation</span></button>
+            <output id="flowStatus" aria-live="polite"></output>
+          </div>
         </div>
       </article>
     </section>
@@ -5171,7 +5172,7 @@ const TH={
   p2_class:"ระบบงานหนังสือราชการ", p2_status:"ใช้งานจริง", p2_title:"ระบบขอและจัดที่จอดรถจากหนังสือราชการแบบเบ็ดเสร็จ ป.ป.ช.",
   p2_sub:"ระบบงานเบ็ดเสร็จที่รับคำขอที่จอดรถจากหนังสือราชการ อนุมัติและจัดที่จอด มอบหมายงาน สร้างป้ายจอด ตรวจหลักฐาน และปิดงาน",
   explore:"ดูรายละเอียดระบบ", source:"ดูซอร์สโค้ด ↗", caseStudy:"อ่านกรณีศึกษา ↗", live:"เปิดระบบจริง ↗",
-  tier_adv:"02 // โปรเจกต์ขั้นสูง", tier_adv_st:"ความซับซ้อนปานกลาง–สูง · สงวนขีดความสามารถ",
+  tier_adv:"02 // โปรเจกต์ขั้นสูง", tier_adv_st:"แนวคิดระบบ 4 แบบ",
   tier_mega:"01 // เมกะโปรเจกต์", tier_mega_st:"โปรแกรมวิสัยทัศน์ · รอการปล่อยภารกิจแรก",
   mega1_chapter:"01 // จุดเริ่มต้น · โลก", mega1_title:"เมกะคือทิศทาง", mega1_sub:"เริ่มจากปัญหาจริงบนโลก แล้วสร้างระบบที่มีขอบเขตไกลกว่าทีมเดียว เวิร์กโฟลว์เดียว หรือช่วงเวลาเดียว",
   mega2_chapter:"02 // วิถีโคจร · ดวงจันทร์", mega2_title:"สร้างให้ไกลกว่าขีดจำกัดปัจจุบัน", mega2_sub:"เมกะโปรเจกต์ต้องรวมสถาปัตยกรรมจริงจัง โครงสร้างพื้นฐาน ระบบอัตโนมัติ ความทนทาน และแผนพัฒนาระยะยาว ไม่ใช่เพียงหน้าจอที่ใหญ่ขึ้น",
@@ -5179,11 +5180,10 @@ const TH={
   mega_empty:"ยังไม่มีเมกะโปรเจกต์ · วิสัยทัศน์ทำงานอยู่", mega_swipe:"ลากหรือปัดในแนวนอน",
   adv_class:"ระดับระบบขั้นสูง", advanced_title:"สะพานเชื่อมระหว่างผลิตภัณฑ์กับแพลตฟอร์ม", advanced_sub:"สงวนไว้สำหรับงานซับซ้อนปานกลางถึงสูงที่มีสถาปัตยกรรมกว้าง การเชื่อมต่อลึก ผู้ใช้หลายบทบาท และผลกระทบที่วัดได้ ขณะนี้ยังไม่มีโปรเจกต์ในระดับนี้",
   adv_c1:"หลายเวิร์กโฟลว์", adv_c2:"การเชื่อมต่อลึก", adv_c3:"สเกลใช้งานจริง", adv_c4:"ผลกระทบที่วัดได้",
-  adv_select_title:"เลือกแนวคิด", flow_start:"เริ่มจำลอง",
-  adv_ops_title:"ระบบปฏิบัติการบูรณาการ",
-  adv_auto_title:"ระบบอัตโนมัติและปัญญาประดิษฐ์",
-  adv_data_title:"แพลตฟอร์มข้อมูลที่ทนทาน",
-  adv_services_title:"โครงข่ายบริการที่ปลอดภัย",
+  adv_ops_title:"ปฏิบัติการ",
+  adv_auto_title:"อัตโนมัติ",
+  adv_data_title:"ข้อมูล",
+  adv_services_title:"บริการ",
   catalog_search_label:"ค้นหาโปรเจกต์",
   catalog_show_filters:"แสดงตัวกรอง",
   catalog_hide_filters:"ซ่อนตัวกรอง",
@@ -5245,87 +5245,55 @@ nodes.forEach(n=>{ n.dataset.en=n.textContent; });
 $$('h2.split[data-i18n]').forEach(h=>{ if(!h.dataset.en) h.dataset.en=h.textContent.replace(/\s+/g,' ').trim(); });
 let lang=storage.get('bwx-lang','en');
 if(lang!=='th'&&lang!=='en') lang='en';
-const flowSymbols={
-  intake:'M4 12v7h16v-7 M8 12l4 4 4-4 M12 4v12',
-  review:'M5 4h14v16H5z M8 11l3 3 5-6',
-  run:'M7 4l13 8-13 8z',
-  record:'M5 3h12l2 3v15H5z M8 9h8 M8 13h8 M8 17h5',
-  signal:'M2 13h5l3-8 4 14 3-8 2 2h3',
-  route:'M4 17h5l4-10h7 M16 4l4 3-4 3',
-  human:'M9 8a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M5 20c0-7 14-7 14 0',
-  store:'M3 6l9-4 9 4-9 4z M3 11l9 4 9-4 M3 16l9 4 9-4',
-  restore:'M4 10a8 8 0 1 1 1 8 M4 4v6h6',
-  policy:'M12 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z M8 11l3 3 5-6',
-  service:'M3 4h18v7H3z M3 14h18v6H3z M6 7h2 M6 17h2'
-};
 const ADVANCED_CONCEPTS={
   operations:{
-    code:'ADV-01', symbols:['intake','review','run','record'],
-    title:['Integrated operations system','ระบบปฏิบัติการบูรณาการ'],
+    code:'ADV-01', photo:'assets/images/advanced-operations.webp', imageId:'iss01-389-023', credit:'ISS · NASA',
+    title:['Integrated operations','ระบบปฏิบัติการบูรณาการ'],
     summary:['Follow a request from intake and approval to execution and an audit record.','ติดตามคำขอตั้งแต่รับเรื่อง ผ่านการอนุมัติ ไปจนถึงการปฏิบัติงานและบันทึกผล'],
-    steps:[[13,52,'Intake','รับเรื่อง'],[37,28,'Review','ตรวจคำขอ'],[63,52,'Execute','ปฏิบัติงาน'],[86,28,'Record','บันทึกผล']],
-    paths:['M13 52 H23 L31 28 H37','M37 28 H48 L56 52 H63','M63 52 H73 L81 28 H86']
+    steps:[['Intake','รับเรื่อง'],['Review','ตรวจคำขอ'],['Execute','ปฏิบัติงาน'],['Record','บันทึกผล']]
   },
   automation:{
-    code:'ADV-02', symbols:['signal','route','human','run'],
-    title:['Automation & intelligence layer','ระบบอัตโนมัติและ AI'],
+    code:'ADV-02', photo:'assets/images/advanced-automation.webp', imageId:'iss071e418233', credit:'Canadarm2 / Cygnus · NASA',
+    title:['Automation & intelligence','ระบบอัตโนมัติและ AI'],
     summary:['An agent proposes an action. The simulation waits for your approval before it runs.','เอเจนต์เสนอการทำงาน แล้วรอให้คุณอนุมัติก่อนจึงจะเริ่มขั้นตอนถัดไป'],
-    steps:[[13,55,'Signal','รับสัญญาณ'],[36,55,'Proposal','เสนอแผน'],[62,26,'Human review','คนอนุมัติ'],[86,55,'Run','ทำงาน']],
-    paths:['M13 55 H36','M36 55 H44 L54 26 H62','M62 26 H69 L79 55 H86'],
+    steps:[['Signal','รับสัญญาณ'],['Proposal','เสนอแผน'],['Human review','คนอนุมัติ'],['Run','ทำงาน']],
     gate:2
   },
   data:{
-    code:'ADV-03', symbols:['intake','review','store','restore'],
+    code:'ADV-03', photo:'assets/images/advanced-data.webp', imageId:'GSFC_20171208_Archive_e000079', credit:'Webb · NASA/Goddard/Chris Gunn',
     title:['Resilient data platform','แพลตฟอร์มข้อมูลที่กู้คืนได้'],
     summary:['Validate incoming records, write a snapshot and restore a working copy from it.','ตรวจข้อมูลขาเข้า เก็บสำเนา ณ เวลานั้น แล้วใช้สำเนากู้คืนชุดข้อมูลที่พร้อมใช้งาน'],
-    steps:[[13,28,'Ingest','รับข้อมูล'],[48,28,'Validate','ตรวจสอบ'],[48,68,'Snapshot','เก็บสำเนา'],[84,68,'Restore','กู้คืน']],
-    paths:['M13 28 H48','M48 28 H59 V68 H48','M48 68 H84']
+    steps:[['Ingest','รับข้อมูล'],['Validate','ตรวจสอบ'],['Snapshot','เก็บสำเนา'],['Restore','กู้คืน']]
   },
   services:{
-    code:'ADV-04', symbols:['route','human','policy','service'],
+    code:'ADV-04', photo:'assets/images/advanced-services.webp', imageId:'PIA17793', credit:'Goldstone · NASA/JPL-Caltech',
     title:['Secure service fabric','เครือข่ายบริการที่ปลอดภัย'],
     summary:['A request reaches the service only after its identity and access policy have been checked.','คำขอจะไปถึงบริการได้เมื่อผ่านการยืนยันตัวตนและตรวจสิทธิ์ตามนโยบายแล้ว'],
-    steps:[[13,62,'Request','ส่งคำขอ'],[38,32,'Identity','ยืนยันตัวตน'],[63,32,'Policy','ตรวจสิทธิ์'],[86,62,'Service','เข้าบริการ']],
-    paths:['M13 62 H21 L31 32 H38','M38 32 H63','M63 32 H70 L80 62 H86']
+    steps:[['Request','ส่งคำขอ'],['Identity','ยืนยันตัวตน'],['Policy','ตรวจสิทธิ์'],['Service','เข้าบริการ']]
   }
 };
 const advancedOptions=$$('[data-advanced]');
-const flowTraces=$('#flowTraces'),flowStations=$('#flowStations'),flowStatus=$('#flowStatus'),flowControl=$('#flowControl');
-let activeAdvanced='operations',flowStep=-1,flowTimer,pulseAnimation;
-const flowPulse=$('#flowPulse');
-function moveFlowPulse(path){
-  pulseAnimation?.cancel();
-  flowPulse.hidden=!path||RM||TOUCH;
-  if(flowPulse.hidden)return;
-  const length=path.getTotalLength();
-  const points=Array.from({length:31},(_,i)=>{
-    const point=path.getPointAtLength(length*i/30);
-    return {left:point.x+'%',top:point.y+'%'};
-  });
-  pulseAnimation=flowPulse.animate(points,{duration:650,easing:'ease-in-out'});
-  pulseAnimation.onfinish=()=>{flowPulse.hidden=true;};
-}
+const flowStations=$('#flowStations'),flowStatus=$('#flowStatus'),flowControl=$('#flowControl');
+const advancedPhoto=$('#advancedPhoto'),advancedCredit=$('#advancedCredit');
+let activeAdvanced='operations',flowStep=-1,flowTimer;
 function showFlowStep(index){
   clearTimeout(flowTimer);
   const concept=ADVANCED_CONCEPTS[activeAdvanced],thai=lang==='th';
   flowStep=index;
   Array.from(flowStations.children).forEach((station,i)=>{
+    station.classList.toggle('passed',i<index);
     if(i===index)station.setAttribute('aria-current','step');else station.removeAttribute('aria-current');
   });
-  Array.from(flowTraces.children).forEach((trace,i)=>{
-    trace.classList.toggle('passed',i<index);
-  });
-  moveFlowPulse(flowTraces.children[index-1]);
   const waiting=index===concept.gate,finished=index===concept.steps.length-1;
   if(index<0){
-    flowStatus.textContent=thai?'พร้อมเริ่มจำลอง':'Ready to simulate';
+    flowStatus.textContent='';
   }else{
-    const name=concept.steps[index][thai?3:2];
+    const name=concept.steps[index][thai?1:0];
     flowStatus.textContent=waiting?(thai?'รอให้คุณอนุมัติ':'Waiting for your approval')
       :finished?(thai?'จบการจำลอง · ':'Simulation complete · ')+name
       :(index+1)+' / '+concept.steps.length+' · '+name;
   }
-  flowControl.textContent=waiting?(thai?'อนุมัติขั้นตอน':'Approve step')
+  $('#flowAction').textContent=waiting?(thai?'อนุมัติขั้นตอน':'Approve step')
     :index<0?(thai?'เริ่มจำลอง':'Run simulation'):(thai?'เริ่มใหม่':'Replay');
   if(index>=0&&!waiting&&!finished)flowTimer=setTimeout(()=>showFlowStep(index+1),950);
 }
@@ -5340,25 +5308,21 @@ function renderAdvanced(id=activeAdvanced,selected=false){
   $('#advancedTitle').textContent=concept.title[thai?1:0];
   $('#advancedKicker').textContent=concept.code+(thai?' // แนวคิด':' // CONCEPT');
   $('#advancedSummary').textContent=concept.summary[thai?1:0];
-  flowStations.replaceChildren(...concept.steps.map(([x,y,en,th],index)=>{
-    const station=document.createElement('li'),label=document.createElement('span');
-    station.className='flow-station';
-    station.style.left=x+'%';station.style.top=y+'%';
-    station.toggleAttribute('data-gate',index===concept.gate);
-    const icon=document.createElement('i');
-    icon.className='flow-icon';icon.setAttribute('aria-hidden','true');
-    const symbol=flowSymbols[concept.symbols[index]];
-    icon.innerHTML='<svg viewBox="0 0 24 24"><path d="'+symbol+'"/></svg>';
-    label.textContent=thai?th:en;station.append(icon,label);return station;
-  }));
-  flowTraces.replaceChildren(...concept.paths.map(d=>{
-    const trace=document.createElementNS('http://www.w3.org/2000/svg','path');
-    trace.setAttribute('d',d);return trace;
+  if(advancedPhoto.firstElementChild.getAttribute('src')!==concept.photo){
+    const image=document.createElement('img');
+    image.alt='';image.src=concept.photo;
+    advancedPhoto.replaceChildren(image);
+  }
+  advancedCredit.href='https://images.nasa.gov/details/'+concept.imageId;
+  advancedCredit.textContent=concept.credit+' ↗';
+  flowStations.replaceChildren(...concept.steps.map(step=>{
+    const station=document.createElement('li');
+    station.textContent=step[thai?1:0];return station;
   }));
   showFlowStep(-1);
   advancedOptions.forEach(option=>{
     const active=option.dataset.advanced===id;
-    option.classList.toggle('is-active',active);option.setAttribute('aria-pressed',String(active));
+    option.setAttribute('aria-pressed',String(active));
   });
   if(selected)setProjectLevel('advanced-projects');
 }
