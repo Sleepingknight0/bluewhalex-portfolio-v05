@@ -1051,7 +1051,7 @@ section.in .tag{opacity:1;transform:none}
 }
 .mega-slide::before{
   content:"";position:absolute;inset:0;z-index:-2;
-  background-image:url("assets/images/mega-black-hole.webp");background-size:cover;background-position:var(--space-pos);background-repeat:no-repeat;
+  background-image:var(--chapter-image);background-size:cover;background-position:var(--space-pos);background-repeat:no-repeat;
   filter:saturate(.72) contrast(1.08) brightness(.68);transform:scale(1.035);
   transition:transform 7s cubic-bezier(.16,1,.3,1),filter 1.2s ease;
 }
@@ -1059,15 +1059,17 @@ section.in .tag{opacity:1;transform:none}
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.68) 38%,rgba(0,0,0,.16) 72%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 35%,rgba(0,0,0,.75));
 }
-.mega-slide.earth{--space-pos:left center}
-.mega-slide.moon{--space-pos:center center}
-.mega-slide.horizon{--space-pos:right center}
+/* NASA ISS070-E-1178 and Apollo 8 AS08-14-2383. Credit appears with each chapter. */
+.mega-slide.earth{--chapter-image:url("assets/images/mega-orbital-sunrise.webp");--space-pos:50% 57%}
+.mega-slide.moon{--chapter-image:url("assets/images/mega-apollo-earthrise.webp");--space-pos:54% 66%}
+.mega-slide.horizon{--chapter-image:url("assets/images/mega-black-hole.webp");--space-pos:78% 49%}
+.mega-photo-credit{margin-inline-start:.9em;padding-inline-start:.9em;border-inline-start:1px solid #a5afb577;letter-spacing:.065em;text-transform:none}
 .mega-slide.is-active::before{transform:scale(1.095);filter:saturate(.86) contrast(1.1) brightness(.76)}
 .mega-copy{max-width:min(760px,78vw);padding-bottom:clamp(2.5rem,8vh,6rem);opacity:.28;transform:translateY(30px);transition:opacity .7s var(--e-out),transform .8s var(--e-out)}
 .mega-slide.is-active .mega-copy{opacity:1;transform:none}
 .mega-chapter{font-family:var(--fm);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#d3d4d6}
 .mega-copy h3{
-  max-width:13ch;margin:1rem 0 1.1rem;font-size:clamp(3rem,8vw,8.4rem);line-height:.86;
+  max-width:15ch;margin:1rem 0 1.1rem;font-size:clamp(2.8rem,min(7vw,10.3svh),7.6rem);line-height:.86;
   letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance;
 }
 .mega-copy p{max-width:62ch;color:#d1d2d4;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.7;text-wrap:pretty}
@@ -1334,8 +1336,13 @@ html[lang="th"] .flow-station span{font-family:var(--fd)}
   .mega-showcase{height:100svh;min-height:620px}
   .mega-slide{padding:2rem 1.35rem 5.8rem;align-items:flex-end}
   .mega-copy{max-width:100%;padding-bottom:1rem}
-  .mega-copy h3{font-size:clamp(2.5rem,13vw,5rem);max-width:11ch}
-  .mega-slide::after{background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35)),linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.1) 70%)}
+  .mega-copy h3{font-size:clamp(2.05rem,9.6vw,4rem);max-width:15ch}
+  .mega-slide::before{inset:6% 0 26%;mask-image:linear-gradient(#000 72%,transparent)}
+  .mega-slide::after{background:linear-gradient(0deg,rgba(0,0,0,.96) 2%,rgba(0,0,0,.78) 31%,rgba(0,0,0,.18) 61%,transparent 75%)}
+  .mega-slide.earth{--space-pos:50% center}
+  .mega-slide.moon{--space-pos:57% center}
+  .mega-slide.horizon{--space-pos:84% center}
+  .mega-photo-credit{letter-spacing:normal}
   .mega-controls{right:1.25rem;bottom:calc(1rem + var(--tele-h) + var(--safe-b))}
   .mega-swipe{left:1.35rem;bottom:calc(1.75rem + var(--tele-h) + var(--safe-b))}
   .tier-head{align-items:flex-start;flex-direction:column;gap:.75rem}
@@ -1369,7 +1376,6 @@ html[lang="th"] .flow-station span{font-family:var(--fd)}
   .project-visual{height:175px}
   .mega-showcase{height:100svh;min-height:680px}
   .mega-slide{padding-inline:1.15rem}
-  .mega-copy h3{font-size:clamp(2.4rem,14vw,3.8rem)}
   .mega-copy p{font-size:1rem;line-height:1.65}
   .mega-swipe{display:none}
   .advanced-card{flex-basis:94vw;padding:1.35rem;min-height:390px}
@@ -2642,7 +2648,7 @@ body.lang-flash main{animation:lang .3s ease}
       <div class="mega-track" id="megaTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Mega project vision" data-aria-th="วิสัยทัศน์เมกะโปรเจกต์">
         <article class="mega-slide earth" aria-label="Vision chapter 1 of 3" data-aria-th="วิสัยทัศน์บทที่ 1 จาก 3">
           <div class="mega-copy">
-            <div class="mega-chapter" data-i18n="mega1_chapter">01 // ORIGIN · EARTH</div>
+            <div class="mega-chapter"><span data-i18n="mega1_chapter">01 // ORIGIN · EARTH</span><span class="mega-photo-credit">NASA / ISS</span></div>
             <h3 data-i18n="mega1_title">MEGA IS A DIRECTION.</h3>
             <p data-i18n="mega1_sub">Begin with real problems on Earth, then engineer systems whose reach extends beyond one team, one workflow, or one moment in time.</p>
             <span class="mega-empty" data-i18n="mega_empty">NO MEGA PROJECT ASSIGNED — VISION ACTIVE</span>
@@ -2650,7 +2656,7 @@ body.lang-flash main{animation:lang .3s ease}
         </article>
         <article class="mega-slide moon" aria-label="Vision chapter 2 of 3" data-aria-th="วิสัยทัศน์บทที่ 2 จาก 3">
           <div class="mega-copy">
-            <div class="mega-chapter" data-i18n="mega2_chapter">02 // TRAJECTORY · MOON</div>
+            <div class="mega-chapter"><span data-i18n="mega2_chapter">02 // TRAJECTORY · MOON</span><span class="mega-photo-credit">NASA / Bill Anders</span></div>
             <h3 data-i18n="mega2_title">BUILD BEYOND THE CURRENT LIMIT.</h3>
             <p data-i18n="mega2_sub">A Mega Project must combine serious architecture, infrastructure, automation, resilience, and a long development horizon—not simply a larger interface.</p>
             <span class="mega-empty" data-i18n="mega_empty">NO MEGA PROJECT ASSIGNED — VISION ACTIVE</span>
