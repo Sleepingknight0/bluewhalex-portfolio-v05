@@ -1,0 +1,416 @@
+{
+  "overnight": {
+    "en": [
+      "NACC Overnight Parking Log",
+      "Security staff record overnight vehicles by building and review repeat stays."
+    ],
+    "th": [
+      "ระบบบันทึกรถจอดค้างคืน",
+      "รปภ. บันทึกรถจอดค้างคืนแยกตามอาคาร และดูรถที่จอดซ้ำหลายคืนได้ครับ"
+    ],
+    "project": "overnight",
+    "stack": {
+      "en": "Built with Python, Streamlit, pandas, gspread + Google Auth (Google Sheets), ReportLab + Pillow for Thai-font PDF/JPG reports, openpyxl, and pytest.",
+      "th": "พัฒนาด้วย Python, Streamlit, pandas, gspread + Google Auth (เชื่อม Google Sheets), ReportLab + Pillow สำหรับออกรายงาน PDF/JPG ภาษาไทย, openpyxl และ pytest ครับ"
+    },
+    "details": {
+      "en": "Replaces fragmented patrol notes with validated daily logs by building, catches duplicate entries, highlights multi-night repeat vehicles, and exports printable reports.",
+      "th": "เปลี่ยนการจดบันทึกที่กระจัดกระจายเป็นข้อมูลรายวันแยกตามอาคารที่ตรวจสอบได้ ป้องกันการกรอกซ้ำ แสดงรถที่จอดค้างหลายคืน และออกรายงานพิมพ์ได้ทันทีครับ"
+    },
+    "status": {
+      "en": "In service at NACC. It was developed collaboratively to log overnight vehicles by building.",
+      "th": "ใช้งานจริงที่ ป.ป.ช. เป็นงานพัฒนาร่วมกันสำหรับบันทึกรถจอดค้างคืนแยกตามอาคารครับ"
+    }
+  },
+  "parking": {
+    "en": [
+      "NACC Official-Letter Parking Request & Allocation",
+      "Tracks official parking requests, space allocation, field execution, and closure."
+    ],
+    "th": [
+      "ระบบขอและจัดที่จอดรถ ป.ป.ช.",
+      "ระบบนี้รับคำขอที่จอดรถจากหนังสือราชการ จัดสรรพื้นที่ มอบหมายงานภาคสนาม ตรวจหลักฐาน และปิดงานครับ"
+    ],
+    "project": "parking",
+    "stack": {
+      "en": "Built with TypeScript 5.7, Next.js 15, React 19, Supabase, Tailwind CSS, Zod, React Hook Form, Recharts, FullCalendar, and pnpm + Turborepo.",
+      "th": "พัฒนาด้วย TypeScript 5.7, Next.js 15, React 19, Supabase, Tailwind CSS, Zod, React Hook Form, Recharts, FullCalendar และ pnpm + Turborepo ครับ"
+    },
+    "details": {
+      "en": "Unifies official-letter requests, space allocation, printed per-vehicle signs, field assignments, photo evidence review, and an append-only audit trail in one workflow.",
+      "th": "รวมขั้นตอนตั้งแต่รับหนังสือราชการ จัดสรรที่จอด ออกป้ายประจำรถ มอบหมายเจ้าหน้าที่ ตรวจภาพหลักฐาน ไปจนถึงประวัติย้อนหลังแบบตรวจสอบได้ไว้ในระบบเดียวครับ"
+    },
+    "status": {
+      "en": "In service at NACC. Kittiphum independently built the official-letter request and allocation system.",
+      "th": "ใช้งานจริงที่ ป.ป.ช. กิตติภูมิพัฒนาระบบขอและจัดสรรที่จอดรถจากหนังสือราชการด้วยตัวเองครับ"
+    }
+  },
+  "starlink": {
+    "en": [
+      "Starlink Mission Control — 3D Explainer",
+      "An interactive bilingual 3D explainer and 24-hour constellation simulation."
+    ],
+    "th": [
+      "Starlink Mission Control — 3D Explainer",
+      "เว็บจำลองและอธิบายโครงข่ายดาวเทียม Starlink แบบ 3 มิติ 2 ภาษา ตลอดรอบ 24 ชั่วโมงครับ"
+    ],
+    "project": "starlink",
+    "stack": {
+      "en": "Built with HTML5, CSS, JavaScript, Three.js r128, WebGL, PBF + Geobuf, Playwright, and deployed on Vercel.",
+      "th": "พัฒนาด้วย HTML5, CSS, JavaScript, Three.js r128, WebGL, PBF + Geobuf, Playwright และโฮสต์บน Vercel ครับ"
+    },
+    "details": {
+      "en": "Combines a guided network explainer with a 24-hour orbital simulation so viewers can trace the path from user terminals to satellites, gateways, and laser inter-satellite links.",
+      "th": "ผสานคำอธิบายโครงข่ายกับการจำลองวงโคจร 24 ชั่วโมง ให้ผู้ชมเห็นเส้นทางสัญญาณจากเครื่องรับภาคพื้นดินสู่ดาวเทียม เกตเวย์ และลิงก์เลเซอร์ระหว่างดาวเทียมได้อย่างชัดเจนครับ"
+    },
+    "status": {
+      "en": "A public online demo and independent educational simulation. It uses modeled orbits and has no affiliation with SpaceX or Starlink.",
+      "th": "เป็นเดโมออนไลน์และสื่อการเรียนรู้อิสระ ใช้แบบจำลองวงโคจร และไม่มีความเกี่ยวข้องกับ SpaceX หรือ Starlink ครับ"
+    }
+  },
+  "chessVision": {
+    "en": [
+      "Chess Vision Assistant",
+      "A Windows practice tool with an aligned board overlay and Stockfish analysis."
+    ],
+    "th": [
+      "ผู้ช่วยวิเคราะห์หมากรุก (Chess Vision)",
+      "โปรแกรมฝึกหมากรุกบน Windows พร้อมโอเวอร์เลย์เทียบกระดานและการวิเคราะห์จาก Stockfish ครับ"
+    ],
+    "project": "chessVision",
+    "stack": {
+      "en": "Built with Python 3.12–3.13, PySide6, python-chess, Stockfish UCI (installed separately under GPL), pytest, PyInstaller, and Windows DPAPI.",
+      "th": "พัฒนาด้วย Python 3.12–3.13, PySide6, python-chess, Stockfish UCI (ติดตั้งแยกตามสัญญาอนุญาต GPL), pytest, PyInstaller และ Windows DPAPI ครับ"
+    },
+    "details": {
+      "en": "Lets the player record moves via panel, overlay, or UCI notation while Stockfish shows best-move arrows and ghost-board guidance, with opening books, Syzygy support, and FEN/PGN export.",
+      "th": "ผู้เล่นบันทึกตาเดินผ่านแผงด้านข้าง โอเวอร์เลย์ หรือรูปแบบ UCI ได้เอง โดยมีลูกศรและกระดานจำลองแนะนำตาเดินจาก Stockfish รองรับ Opening book, Syzygy และส่งออก FEN/PGN ครับ"
+    },
+    "status": {
+      "en": "A Windows desktop build for personal practice and settings that permit analysis tools. It requires a separate Stockfish installation.",
+      "th": "เป็นแอป Windows สำหรับฝึกหมากรุกในบริบทที่อนุญาตให้ใช้เครื่องมือช่วยวิเคราะห์ ต้องติดตั้ง Stockfish แยกครับ"
+    }
+  },
+  "aiCliLauncher": {
+    "en": [
+      "Universal AI CLI Launcher",
+      "A PowerShell orchestration menu for terminal AI tools with per-account isolation."
+    ],
+    "th": [
+      "Universal AI CLI Launcher",
+      "เมนู PowerShell สำหรับสลับใช้งานเครื่องมือ AI CLI และแยกโปรไฟล์บัญชีอย่างปลอดภัยครับ"
+    ],
+    "project": "aiCliLauncher",
+    "stack": {
+      "en": "Built with PowerShell 5.1 / 7+, a JSON provider registry, Windows Terminal ANSI/ASCII UI, native process APIs, and atomic cache/state files.",
+      "th": "พัฒนาด้วย PowerShell 5.1 / 7+, ระบบลงทะเบียนผู้ให้บริการแบบ JSON, หน้าจอ ANSI/ASCII บน Windows Terminal, Native Process APIs และไฟล์แคช/สถานะแบบ Atomic ครับ"
+    },
+    "details": {
+      "en": "Turns one `ai` command into a provider and account selector with isolated per-account config, cached usage telemetry, warm menu rendering in ~24–29 ms, and exact exit-code restoration.",
+      "th": "รวมคำสั่ง `ai` เดียวสำหรับเลือกผู้ให้บริการและบัญชีแบบแยกการตั้งค่าอิสระ แสดงโควตาจากแคช เปิดเมนูซ้ำเร็วราว 24–29 มิลลิวินาที และคืนค่า Exit Code เดิมครบถ้วนครับ"
+    },
+    "status": {
+      "en": "A private Windows tool with a public architecture case study. The launcher and installer are kept private.",
+      "th": "เป็นเครื่องมือ Windows ใช้ส่วนตัว มีกรณีศึกษาสถาปัตยกรรมให้ดู ส่วนตัวโปรแกรมและตัวติดตั้งเก็บไว้ใช้ภายในครับ"
+    }
+  },
+  "aiRcMissionControl": {
+    "en": [
+      "AI-RC Mission Control",
+      "A Windows-first prototype for managing Codex sessions, streamed activity, and approvals in the browser."
+    ],
+    "th": [
+      "AI-RC Mission Control",
+      "ต้นแบบบน Windows สำหรับจัดการเซสชัน Codex ดูสตรีมการทำงาน และอนุมัติคำขอผ่านเบราว์เซอร์ครับ"
+    ],
+    "project": "aiRcMissionControl",
+    "stack": {
+      "en": "Built with TypeScript, pnpm, React, a local WebSocket Core service, and a Connector communicating with Codex app-server over stdio.",
+      "th": "พัฒนาด้วย TypeScript, pnpm, React, บริการ Core แบบ WebSocket ในเครื่อง และ Connector ที่สื่อสารกับ Codex app-server ผ่าน stdio ครับ"
+    },
+    "details": {
+      "en": "Prototype 0 creates or resumes native Codex sessions from a React browser timeline while streaming live activity and approval requests through the local Core and Connector.",
+      "th": "ต้นแบบ 0 สามารถสร้างหรือเปิดเซสชัน Codex เดิมจากหน้า React พร้อมสตรีมกิจกรรมและคำขออนุมัติแบบเรียลไทม์ผ่านบริการ Core และ Connector บนเครื่องครับ"
+    },
+    "status": {
+      "en": "Prototype 0 with public source. The documented session workflow runs on Windows with a local Core and Connector.",
+      "th": "เป็นต้นแบบ 0 ที่เปิดซอร์สโค้ด เวิร์กโฟลว์จัดการเซสชันที่ระบุในพอร์ตทำงานบน Windows ผ่าน Core และ Connector ในเครื่องครับ"
+    }
+  },
+  "about": {
+    "en": [
+      "About BlueWhaleX",
+      "Kittiphum Prasomsap (BlueWhaleX) started in graphic design for 4 years and now builds operational software, automation tools, and AI prototypes."
+    ],
+    "th": [
+      "เกี่ยวกับ BlueWhaleX",
+      "กิตติภูมิ ประสมทรัพย์ (BlueWhaleX) เริ่มต้นจากสายกราฟิกดีไซน์ 4 ปี ปัจจุบันพัฒนาซอฟต์แวร์ใช้งานจริง เครื่องมืออัตโนมัติ และต้นแบบระบบ AI ครับ"
+    ],
+    "source": "#hero",
+    "intent": "Owner's professional focus, introduction, background, what kind of work he does."
+  },
+  "skills": {
+    "en": [
+      "Skills & Tech Stack",
+      "Core stack across published projects includes TypeScript, Next.js 15, React, Python, Streamlit, PySide6, Supabase, PowerShell, Three.js/WebGL, AI workflows, and graphic design."
+    ],
+    "th": [
+      "ทักษะและเทคโนโลยี",
+      "เทคโนโลยีหลักที่ใช้ในผลงาน ได้แก่ TypeScript, Next.js 15, React, Python, Streamlit, PySide6, Supabase, PowerShell, Three.js/WebGL, เวิร์กโฟลว์ AI และงานกราฟิกดีไซน์ครับ"
+    ],
+    "source": "#specs",
+    "intent": "General skills and tools across projects."
+  },
+  "career": {
+    "en": [
+      "Career & Flight Log",
+      "Graphic design freelance work (2021–2025), NACC communications internship (2023), then freelance technical operations and the NACC Investigator role (2025–present)."
+    ],
+    "th": [
+      "ประวัติการทำงาน",
+      "กราฟิกดีไซน์ฟรีแลนซ์ช่วง 2021–2025 ฝึกงานสื่อสารองค์กรที่ ป.ป.ช. ในปี 2023 และตั้งแต่ 2025 ทำงานเป็นเจ้าหน้าที่สืบสวนควบคู่กับงานฟรีแลนซ์สายเทคครับ"
+    ],
+    "source": "#log",
+    "intent": "Full career timeline and transition from design to technology."
+  },
+  "contact": {
+    "en": [
+      "Contact",
+      "You can reach Kittiphum at bwcodex@gmail.com, on GitHub (github.com/Sleepingknight0), LinkedIn, or Facebook."
+    ],
+    "th": [
+      "ช่องทางติดต่อ",
+      "ติดต่อกิตติภูมิได้ที่อีเมล bwcodex@gmail.com, GitHub (github.com/Sleepingknight0), LinkedIn หรือ Facebook ครับ"
+    ],
+    "action": "contact",
+    "source": "#uplink",
+    "intent": "Public email, GitHub username, LinkedIn, Facebook or contacting him."
+  },
+  "ai": {
+    "en": [
+      "AI Development",
+      "AI work in this portfolio covers Universal AI CLI Launcher, AI-RC Mission Control (Prototype 0), and this WhaleX AI portfolio guide."
+    ],
+    "th": [
+      "การพัฒนา AI",
+      "งานด้าน AI ในพอร์ตประกอบด้วย Universal AI CLI Launcher, ต้นแบบ AI-RC Mission Control และผู้ช่วย WhaleX AI ตัวนี้ครับ"
+    ],
+    "source": "#reserved",
+    "intent": "His AI projects and work, rather than how to use WhaleX itself."
+  },
+  "allProjects": {
+    "en": [
+      "All Published Projects",
+      "The first Advanced Project is F1 Race Day Full. The six Mini Projects include two NACC parking systems, Starlink 3D Explainer, Chess Vision Assistant, Universal AI CLI Launcher and AI-RC Mission Control."
+    ],
+    "th": [
+      "ผลงานทั้งหมดในพอร์ต",
+      "โปรเจกต์ขั้นสูงชิ้นแรกคือ F1 Race Day Full ส่วนมินิโปรเจกต์ 6 ชิ้นมีระบบจอดรถ ป.ป.ช. 2 ระบบ, Starlink 3D Explainer, Chess Vision Assistant, Universal AI CLI Launcher และ AI-RC Mission Control ครับ"
+    ],
+    "source": "#advanced-projects",
+    "intent": "List all portfolio projects across the Advanced and Mini sections."
+  },
+  "design": {
+    "en": [
+      "Graphic design",
+      "Four years of freelance graphic design: junior from 2021 to 2023 and mid-level from 2023 to 2025."
+    ],
+    "th": [
+      "กราฟิกดีไซน์",
+      "งานกราฟิกดีไซน์ฟรีแลนซ์ 4 ปี เริ่มระดับ Junior ช่วง 2021–2023 และระดับ Mid-level ช่วง 2023–2025 ครับ"
+    ],
+    "source": "#log-2021",
+    "intent": "Graphic design experience, years, junior and mid-level role."
+  },
+  "work": {
+    "en": [
+      "Work history",
+      "BlueWhaleX works as an Investigator (Comm. & Special Affairs) at the Office of the NACC in Nonthaburi since July 2025, alongside freelance tech work."
+    ],
+    "th": [
+      "งานปัจจุบัน",
+      "ปัจจุบัน BlueWhaleX ทำงานเป็นเจ้าหน้าที่สืบสวน — สื่อสารและกิจการพิเศษ ที่สำนักงาน ป.ป.ช. ประจำจังหวัดนนทบุรี (ตั้งแต่ ก.ค. 2025) ควบคู่กับงานฟรีแลนซ์สายเทคครับ"
+    ],
+    "source": "#log-current",
+    "intent": "Current job, exact employer, office location/title or July 2025 start date."
+  },
+  "projects": {
+    "en": [
+      "Projects in use",
+      "Two NACC systems are in live service: the overnight parking log and the official-letter parking allocation system. Which would you like to see?"
+    ],
+    "th": [
+      "งานที่ใช้จริง",
+      "มี 2 ระบบของ ป.ป.ช. ที่ใช้งานจริง คือ ระบบบันทึกรถจอดค้างคืน และระบบขอจัดสรรที่จอดรถจากหนังสือราชการ สนใจดูงานไหนครับ?"
+    ],
+    "source": "#mini-projects",
+    "intent": "Which projects are operational or in use."
+  },
+  "mobile": {
+    "en": [
+      "Mobile view",
+      "This is the mobile view of the overnight parking log."
+    ],
+    "th": [
+      "หน้ามือถือ",
+      "นี่คือหน้าปฏิบัติงานบนมือถือของระบบบันทึกรถจอดค้างคืนครับ"
+    ]
+  },
+  "dismiss": {
+    "en": [
+      "Portfolio guide",
+      "No problem — what else would you like to explore?"
+    ],
+    "th": [
+      "ผู้ช่วยแนะนำพอร์ต",
+      "ได้เลยครับ มีเรื่องไหนอยากถามต่อไหมครับ?"
+    ]
+  },
+  "unknown": {
+    "en": [
+      "Portfolio guide",
+      "That’s outside what I can help with. Would you like to explore BlueWhaleX’s projects or experience?"
+    ],
+    "th": [
+      "ผู้ช่วยแนะนำพอร์ต",
+      "เรื่องนี้อยู่นอกขอบเขตที่ผมช่วยได้ครับ สนใจดูผลงานหรือประสบการณ์ของ BlueWhaleX แทนไหมครับ?"
+    ]
+  },
+  "missing": {
+    "en": [
+      "Portfolio details",
+      "That detail hasn’t been published in the portfolio. Would you like to explore another topic?"
+    ],
+    "th": [
+      "รายละเอียดผลงาน",
+      "ข้อมูลส่วนนี้ยังไม่ได้เผยแพร่ในพอร์ตครับ สนใจดูหัวข้ออื่นไหมครับ?"
+    ]
+  },
+  "sample": {
+    "en": [
+      "Thai voice comparison",
+      "สวัสดีครับ ผมคือเวลเอ็กซ์ สนใจดูหน้ามือถือของระบบบันทึกรถจอดค้างคืนไหมครับ"
+    ],
+    "th": [
+      "เทียบเสียงไทย",
+      "สวัสดีครับ ผมคือเวลเอ็กซ์ สนใจดูหน้ามือถือของระบบบันทึกรถจอดค้างคืนไหมครับ"
+    ]
+  },
+  "name": {
+    "en": [
+      "Owner’s name",
+      "The portfolio owner is Kittiphum Prasomsap (กิตติภูมิ ประสมทรัพย์), also known as BlueWhaleX."
+    ],
+    "th": [
+      "ชื่อเจ้าของพอร์ต",
+      "เจ้าของพอร์ตชื่อกิตติภูมิ ประสมทรัพย์ (Kittiphum Prasomsap) ใช้ชื่อ BlueWhaleX ครับ"
+    ],
+    "source": "#hero",
+    "intent": "Owner's name, full/legal name as displayed, English/Thai spelling, or whose portfolio this is (เจ้าของเว็บชื่ออะไร, ชื่อจริง)."
+  },
+  "internship": {
+    "en": [
+      "NACC internship",
+      "Kittiphum spent three months designing graphics for the NACC corporate communications team. The flight log places the internship in Feb–Jun 2023."
+    ],
+    "th": [
+      "ฝึกงาน ป.ป.ช.",
+      "กิตติภูมิฝึกงานออกแบบกราฟิกกับทีมสื่อสารองค์กรของสำนักงาน ป.ป.ช. 3 เดือน พอร์ตระบุช่วง ก.พ.–มิ.ย. 2023 ครับ"
+    ],
+    "source": "#log-2023",
+    "intent": "Internship location, dates, duration and duties."
+  },
+  "techWork": {
+    "en": [
+      "Freelance technical work",
+      "Since 2025, Kittiphum has worked as a freelance Technical Operations Associate. He is self-taught and builds tools with AI-assisted workflows, such as Universal AI CLI Launcher."
+    ],
+    "th": [
+      "งานฟรีแลนซ์สายเทค",
+      "ตั้งแต่ปี 2025 กิตติภูมิทำงานฟรีแลนซ์ในบทบาท Technical Operations Associate เรียนรู้ด้วยตัวเองและใช้ AI ช่วยพัฒนาเครื่องมือ เช่น Universal AI CLI Launcher ครับ"
+    ],
+    "source": "#log-current",
+    "intent": "Freelance/technical operations role, self-taught, AI-assisted work, or when he began software development."
+  },
+  "naccHistory": {
+    "en": [
+      "NACC work history",
+      "Kittiphum interned in NACC communications in 2023. He joined the NACC Nonthaburi office as an Investigator in Communications & Special Affairs in July 2025 and built the official-letter parking allocation system independently."
+    ],
+    "th": [
+      "ประวัติที่ ป.ป.ช.",
+      "กิตติภูมิฝึกงานสื่อสารองค์กรที่ ป.ป.ช. ในปี 2023 และเริ่มทำงานเป็นเจ้าหน้าที่สืบสวนด้านสื่อสารและกิจการพิเศษที่สำนักงาน ป.ป.ช. นนทบุรีใน ก.ค. 2025 โดยพัฒนาระบบจัดสรรที่จอดรถจากหนังสือราชการด้วยตัวเองครับ"
+    ],
+    "source": "#log",
+    "intent": "Both internship and employment at the NACC, when he started there, or what he built at the office."
+  },
+  "missionPatches": {
+    "en": [
+      "Mission Patches",
+      "Mission Patches presents freelance graphic design (2021–2025), software development (2025–present), the current NACC office and selected work as mission badges."
+    ],
+    "th": [
+      "Mission Patches",
+      "Mission Patches ใช้ตราภารกิจแสดงงานกราฟิกฟรีแลนซ์ (2021–2025) งานพัฒนาซอฟต์แวร์ (2025–ปัจจุบัน) สำนักงาน ป.ป.ช. และผลงานที่คัดไว้ครับ"
+    ],
+    "source": "#specs",
+    "intent": "Mission patch badges, what the patch section shows, or timeline badges."
+  },
+  "mega": {
+    "en": [
+      "Mega Projects",
+      "The Mega Projects section is a vision for long-lived systems with substantial architecture, infrastructure, automation, resilience, and real-world impact. No project has been assigned to this tier."
+    ],
+    "th": [
+      "เมกะโปรเจกต์",
+      "Mega Projects คือวิสัยทัศน์สำหรับระบบระยะยาวที่มีสถาปัตยกรรม โครงสร้างพื้นฐาน ระบบอัตโนมัติ และรองรับความขัดข้อง โดยมีผลต่อการใช้งานจริง ตอนนี้ยังไม่มีโปรเจกต์ในหมวดนี้ครับ"
+    ],
+    "source": "#mega-projects",
+    "intent": "Mega Projects vision, criteria, or whether a Mega Project exists."
+  },
+  "f1RaceDay": {
+    "en": ["F1 Race Day Full", "BlueWhaleX built an OBS broadcast rehearsal around the 2024 Monaco Grand Prix, with camera switching, instant replay and an editable podium."],
+    "th": ["F1 Race Day Full", "BlueWhaleX ทำระบบซ้อมถ่ายทอดสดโมนาโกกรังด์ปรีซ์ 2024 ด้วย OBS สลับกล้อง เล่นรีเพลย์ และแก้อันดับบนโพเดียมได้ครับ"],
+    "project": "f1RaceDay",
+    "stack": {"en":"OBS Studio, Node.js, obs-websocket and Bitfocus Companion connect the show controls and mobile deck.","th":"ใช้ OBS Studio, Node.js, obs-websocket และ Bitfocus Companion เชื่อมระบบควบคุมรายการกับมือถือครับ"},
+    "details": {"en":"Edit the top three in Podium Studio, publish the approved graphic, then preview and take the scene from the mobile Race Director.","th":"แก้สามอันดับใน Podium Studio ยืนยันกราฟิก แล้วเลือกซีนใน Preview และกด TAKE จากมือถือเพื่อส่งขึ้นจอครับ"},
+    "status": {"en":"An independent rehearsal based on historical data. The installed OBS collection has 29 scenes, three camera inputs and seven stinger styles.","th":"เป็นโปรเจกต์ซ้อมถ่ายทอดสดจากข้อมูลย้อนหลัง ชุดที่ติดตั้งมี 29 ซีน รับภาพจากกล้อง 3 ช่อง และมีทรานซิชัน 7 แบบครับ"},
+    "intent": "F1 Race Day Full, Monaco 2024, the OBS project, Podium Studio or mobile Race Director."
+  },
+  "advanced": {
+    "en": [
+      "Advanced Projects",
+      "F1 Race Day Full is the first Advanced Project. Explore the 28-scene OBS reel and see how the operator publishes the podium and cues the next shot from a phone."
+    ],
+    "th": [
+      "โปรเจกต์ขั้นสูง",
+      "โปรเจกต์ขั้นสูงชิ้นแรกคือ F1 Race Day Full ดูวิดีโอ OBS ที่เลือกได้ 28 ซีน รวมถึงเบื้องหลังการจัดโพเดียมและการสั่งตัดภาพจากมือถือครับ"
+    ],
+    "source": "#advanced-projects",
+    "intent": "First Advanced Project, Monaco broadcast case study, and scenes available in its reel."
+  },
+  "parkingCompare": {
+    "en": [
+      "Two NACC parking systems",
+      "The Overnight Parking Log records vehicles already parked overnight. The official-letter system manages parking requests, space allocation and field assignments. Both are in service."
+    ],
+    "th": [
+      "สองระบบจอดรถ ป.ป.ช.",
+      "ระบบบันทึกรถจอดค้างคืนใช้บันทึกรถที่พบว่าจอดค้าง ส่วนระบบจากหนังสือราชการใช้รับคำขอ จัดสรรที่จอด และมอบหมายงานเจ้าหน้าที่ ทั้งสองระบบใช้งานจริงครับ"
+    ],
+    "source": "#mini-projects",
+    "intent": "Difference or comparison of the two NACC parking projects."
+  },
+  "whalexGuide": {
+    "en": [
+      "WhaleX AI",
+      "WhaleX is a bilingual guide to this portfolio. It can explain public projects and show their case studies. The orb in AI Development opens the voice experience."
+    ],
+    "th": [
+      "WhaleX AI",
+      "WhaleX เป็นผู้ช่วยแนะนำพอร์ตสองภาษา อธิบายผลงานสาธารณะและเปิดกรณีศึกษาให้ดูได้ ลูกกลมในส่วน AI Development ใช้เปิดโหมดเสียงครับ"
+    ],
+    "source": "#reserved",
+    "intent": "What WhaleX AI or the AI orb does, voice/chat interface and languages. About the assistant specifically."
+  }
+}

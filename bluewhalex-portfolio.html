@@ -1097,91 +1097,102 @@ section.in .tag{opacity:1;transform:none}
 @keyframes megaAuto{to{transform:scaleX(1)}}
 .mega-swipe{position:absolute;z-index:4;left:max(5.5vw,calc((100vw - 1280px)/2));bottom:calc(2.1rem + var(--tele-h) + var(--safe-b));font-family:var(--fm);font-size:.54rem;letter-spacing:.18em;color:#c5c6c8;text-transform:uppercase}
 
-/* Advanced concepts share a photographic stage and a four-stop simulation. */
-.advanced-workspace{
-  --film-ink:#f2f1ec;--film-muted:#b5b7b7;--film-accent:#e0bc88;
-  min-height:0;padding:0;display:block;overflow:visible;color:var(--film-ink);
-}
-.advanced-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2)}
-.advanced-option{
-  position:relative;display:flex;align-items:baseline;gap:clamp(.45rem,1vw,1.1rem);
-  min-height:50px;padding:1rem .55rem .95rem;color:#a3a5a5;text-align:start;
-  font:600 clamp(.94rem,1.45vw,1.22rem)/1.2 var(--fd);transition:color .16s;
-}
-.advanced-option small{font:500 .66rem var(--fm);color:#86898b}
-.advanced-option:hover,.advanced-option[aria-pressed="true"]{color:white}
-.advanced-option[aria-pressed="true"] small{color:var(--film-accent)}
-.advanced-option::after{
-  content:"";position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--film-accent);
-  transform:scaleX(0);transform-origin:left;transition:transform .25s var(--e-out)
-}
-.advanced-option[aria-pressed="true"]::after{transform:scaleX(1)}
-.advanced-display{position:relative;isolation:isolate;overflow:hidden;background:#050607}
-.advanced-photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.advanced-photo img{
-  display:block;position:absolute;right:0;width:78%;height:100%;object-fit:cover;
-  object-position:var(--subject-x,55%) var(--subject-y,45%);filter:saturate(.58) contrast(1.05);
-  mask-image:linear-gradient(90deg,transparent,#000 26%);
-}
-.advanced-photo::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,#050607 0%,#050607f5 18%,#050607cf 32%,#05060742 54%,transparent 74%),
-    linear-gradient(0deg,#060709fa 0%,#05060792 16%,transparent 46%);
-}
-.advanced-body{position:relative;display:flex;align-items:center;min-height:clamp(24rem,34vw,35rem);padding:clamp(1.6rem,4.2vw,4rem)}
-.advanced-copy{position:relative;max-width:48%}
-.advanced-kicker{display:flex;align-items:center;gap:.7rem;color:#e9cba3;font:500 .69rem/1.5 var(--fm);letter-spacing:.12em}
-.advanced-kicker::before{content:"";width:2rem;height:1px;background:currentColor}
-.advanced-copy h3{
-  max-width:14ch;margin:.85rem 0 1rem;font:700 clamp(2.45rem,5.2vw,5.65rem)/.95 var(--fd);
-  letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word
-}
-.advanced-copy p{max-width:43ch;color:#cccfcf;font-size:clamp(.96rem,1.25vw,1.12rem);line-height:1.55;text-wrap:pretty}
-html[lang="th"] .advanced-copy h3{line-height:1.15;letter-spacing:-.02em}
-.advanced-credit{
-  position:absolute;right:clamp(1rem,2.3vw,2.4rem);top:1.25rem;max-width:48%;font:500 .61rem/1.5 var(--fm);
-  color:#f0ebe4;text-shadow:0 1px 4px #000,0 0 10px #000;letter-spacing:.04em;text-align:end;
-}
-.advanced-credit:hover{text-decoration:underline}
-.flow-deck{position:relative;padding:0 clamp(1.6rem,4.2vw,4rem) 1.6rem}
-.flow-stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none}
-.flow-stations li{
-  position:relative;padding:.85rem .35rem .1rem 0;border-top:1px solid #ffffff50;
-  color:#c6c8c8;font:500 .87rem/1.35 var(--fd)
-}
-.flow-stations li::before{
-  content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:#979997;
-}
-.flow-stations .passed::before,.flow-stations [aria-current="step"]::before{background:var(--film-accent)}
-.flow-stations .passed{border-color:var(--film-accent)}
-.flow-stations [aria-current="step"]{color:white}
-.flow-stations [aria-current="step"]::before{box-shadow:0 0 0 3px #d8ad6940,0 0 12px #d8ad6980}
-.flow-footer{display:flex;align-items:center;gap:1.15rem;margin-top:1.4rem;min-height:44px}
-.flow-control{
-  min-height:44px;display:inline-flex;align-items:center;gap:.7rem;padding:.5rem 1rem;
-  color:#191b1c;background:#e9e6de;font:650 .9rem/1.25 var(--fd);
-}
-.flow-control svg{width:.72rem;fill:currentColor}
-.flow-control:hover,.flow-control:focus-visible{background:white}
-.flow-footer output{color:var(--film-muted);font:.8rem/1.45 var(--fd)}
-@media(prefers-reduced-motion:no-preference){
-  .advanced-photo img{animation:advancedExposure .55s ease-out both}
-  @keyframes advancedExposure{from{opacity:.3;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
-}
-@media(max-width:700px){
-  .advanced-option{display:grid;align-content:center;gap:.22rem;padding:.55rem .25rem;min-height:54px;font-size:clamp(.76rem,2.9vw,1rem)}
-  .advanced-option small{font-size:.58rem}
-  .advanced-photo{height:clamp(15rem,70vw,24rem)}
-  .advanced-photo img{width:100%;mask-image:none;object-position:var(--subject-x,55%) var(--subject-y,45%)}
-  .advanced-photo::after{background:linear-gradient(0deg,#050607 0%,#050607bb 12%,transparent 43%)}
-  .advanced-body{min-height:0;display:block;padding:clamp(11rem,51vw,17rem) 1rem 1.45rem}
-  .advanced-copy{max-width:none}
-  .advanced-copy h3{max-width:17ch;font-size:clamp(2rem,8.6vw,3.3rem);margin:.55rem 0 .7rem}
-  .advanced-copy p{font-size:.95rem}
-  .advanced-credit{max-width:85%;top:.65rem;right:.7rem;font-size:.55rem}
-  .flow-deck{padding:0 1rem 1.15rem}
-  .flow-stations li{font-size:.77rem}
-  .flow-footer{margin-top:1rem;gap:.8rem}
+/* Monaco broadcast case study */
+.race-feature,.race-reader{--race-paper:#f6f1e7;--race-red:#ff674c;--race-rule:#41403e;color:var(--race-paper)}
+#advanced-projects .tier-name{font-size:clamp(1.6rem,3vw,3.25rem)}
+.race-cover{position:relative;display:flex;align-items:flex-end;isolation:isolate;min-height:clamp(28rem,40vw,40rem);overflow:hidden;padding:clamp(1.5rem,4.5vw,5rem);background:#303d45}
+.race-cover>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(.83)}
+.race-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090c11c7,transparent 83%),linear-gradient(0deg,#07090ada,transparent 67%)}
+.race-eyebrow,.race-time{font:500 clamp(.65rem,.8vw,.76rem)/1.5 var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.race-eyebrow{display:flex;align-items:center;gap:.7rem}.race-eyebrow::before{content:"";width:1.9rem;height:2px;background:var(--race-red)}
+.race-cover h3{margin:.7rem 0 1.25rem;font:600 clamp(3.65rem,8.3vw,8.5rem)/.88 var(--fd);letter-spacing:-.066em;text-shadow:0 2px 12px #0003}
+.race-cover h3 em{display:block;padding-left:.35em;font:italic 400 1.05em/.96 Georgia,'Times New Roman',serif;letter-spacing:-.065em}
+.race-feature p.race-deck{max-width:45ch;margin:0;color:#f2efea;font:500 clamp(.99rem,1.12vw,1.16rem)/1.55 var(--fd);text-wrap:pretty}
+.race-play{display:inline-flex;align-items:center;gap:.7em;margin-top:1.35rem;min-height:48px;font:600 1rem/1.35 var(--fd);text-decoration:none}
+.race-play i{display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:50%;background:var(--race-paper);color:#172027;font:normal .83rem/1 var(--fd)}
+.race-play:hover span,.race-play:focus-visible span,.race-film-link:hover b,.race-film-link:focus-visible b{text-decoration:underline;text-underline-offset:.25em}
+.race-time{color:#c6c2bd;letter-spacing:.04em}
+.race-strip-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.7rem 0 .7rem}
+.race-strip-head h4{margin:0;font:500 clamp(1.18rem,2.2vw,1.75rem)/1.2 var(--fd)}
+.race-pager{display:flex;gap:.3rem}.race-pager button,.race-back,.race-lang{min-width:44px;min-height:44px;color:inherit}
+.race-pager button{font-size:1.35rem}.race-pager button:disabled{opacity:.28;cursor:default}
+.race-more,.race-cue-controls{display:none}
+.race-strip{display:flex;gap:clamp(.6rem,1.2vw,1.3rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:3px 3px .65rem;scrollbar-width:thin;scrollbar-color:#656462 #161616}
+.race-film-link{flex:0 0 min(32%,25rem);min-width:0;scroll-snap-align:start}
+.race-film-link img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#171719}
+.race-film-link span{display:flex;align-items:baseline;gap:.65rem;padding:.65rem 0 .35rem}.race-film-link b{font:550 clamp(.94rem,1.3vw,1.17rem)/1.4 var(--fd)}
+#projectDialog.race-mode{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;background:#0c0c0c;box-shadow:none;animation:none}
+.race-reader{height:100%;overflow:auto;overscroll-behavior:contain;background:#0c0c0c;color:var(--race-paper)}
+.race-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.3rem max(1rem,calc((100% - 77rem)/2));background:#0c0c0cf5;border-bottom:1px solid var(--race-rule)}
+.race-back,.race-lang{font:550 .9rem/1.4 var(--fd)}.race-lang{text-decoration:underline;text-underline-offset:3px}
+.race-page{width:min(77rem,90%);margin:0 auto;padding:clamp(1.35rem,3.5vw,3.25rem) 0}
+.race-reader-title{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.6rem 2rem;margin:.55rem 0 1.3rem}
+.race-reader-title h2,.race-backstage h3{margin:0;font:550 clamp(2.35rem,5vw,5rem)/1 var(--fd);letter-spacing:-.048em}
+.race-reader-title em,.race-backstage h3 em{font:italic 400 1.04em/1.05 Georgia,serif}
+.race-reader-title p{font:500 .85rem/1.5 var(--fd);color:#c4bfba}
+.race-screen{margin:0 auto;background:#060606}.race-screen video{display:block;width:100%;height:auto;max-height:66svh;aspect-ratio:16/9;background:#050505}
+.race-screen figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem;padding:.85rem 0;background:#0c0c0c}
+.race-now{font:550 clamp(1.1rem,1.9vw,1.65rem)/1.3 var(--fd)}.race-screen .race-time{white-space:nowrap}
+.race-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.7rem,2vw,2.2rem);margin:.9rem 0 1.9rem}
+.race-chapters details{border-top:1px solid var(--race-rule)}
+.race-chapters summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:48px;font:550 1rem/1.3 var(--fd)}
+.race-chapters summary::-webkit-details-marker{display:none}.race-chapters summary::after{content:"+"}.race-chapters details[open] summary::after{content:"−"}
+.race-chapters button{display:flex;align-items:baseline;gap:.6rem;width:100%;text-align:left;min-height:40px;padding:.45rem .25rem;color:#c5c2bc;font:500 .94rem/1.35 var(--fd)}
+.race-chapters button .race-time{font-size:.68rem}
+.race-chapters button[aria-current="true"],.race-chapters button:hover{color:#fff;background:#242222}
+.race-chapters button[aria-current="true"] .race-time{color:var(--race-red)}
+.race-backstage{background:#e7e2d6;color:#242322}
+.race-backstage .race-page{padding-block:clamp(2rem,5vw,5rem)}
+.race-backstage h3{margin-bottom:1.3rem}
+.race-pair,.race-timing{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1rem,3.2vw,3rem);align-items:center}
+.race-backstage figure{margin:0;min-width:0}
+.race-backstage figure img{display:block;width:100%;height:auto}
+.race-backstage figcaption{margin:.65rem 0 0;font:500 .95rem/1.55 var(--fd);max-width:58ch}
+.race-backstage figcaption b{display:block;margin-bottom:.15rem;font:650 1.15rem/1.35 var(--fd)}
+.race-timing{margin-top:clamp(2rem,4.5vw,4rem);padding-top:clamp(1.5rem,3vw,3rem);border-top:1px solid #aba69c;align-items:start}
+.race-remote{display:grid;grid-template-columns:minmax(5.5rem,.7fr) minmax(0,1fr);align-items:center;gap:1rem}
+.race-remote img{max-height:19rem;object-fit:contain}.race-remote figcaption{margin:0}
+.race-replay{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,3rem);margin-top:clamp(2rem,4.5vw,4rem);border-top:1px solid #aba69c;padding-top:clamp(1.5rem,3vw,3rem)}
+.race-replay video{display:block;width:100%;aspect-ratio:16/9;background:#151515}
+.race-replay h4{margin:0 0 .6rem;font:550 clamp(1.6rem,3vw,3rem)/1.12 var(--fd);letter-spacing:-.025em}
+.race-replay p{max-width:43ch;font:500 1rem/1.6 var(--fd)}
+.race-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;padding-top:1.5rem;margin-top:2rem;border-top:1px solid #aba69c;font:.86rem/1.5 var(--fd)}
+.race-foot a{text-decoration:underline;text-underline-offset:3px}
+html[lang="th"] .race-cover h3{font-size:clamp(2.9rem,6vw,6rem);line-height:1.19;letter-spacing:-.045em}
+html[lang="th"] .race-cover h3 em,html[lang="th"] .race-backstage h3 em{font-family:var(--fd);font-style:normal;font-weight:400;line-height:1.2;letter-spacing:-.03em}
+@media(max-width:720px){
+  .race-cover{min-height:clamp(19rem,75vw,25rem);padding:clamp(1.05rem,5vw,2rem)}
+  .race-cover h3{margin:.65rem 0 .85rem;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1}
+  html[lang="th"] .race-cover h3{font-size:clamp(2.1rem,8.2vw,3.5rem);line-height:1.2;letter-spacing:-.035em}
+  .race-cover h3 em{padding-left:0}
+  .race-feature p.race-deck{max-width:38ch;line-height:1.55}
+  .race-play{gap:.7rem;margin-top:1rem;padding:.65rem 1rem;min-height:48px;border-radius:.35rem;background:var(--race-paper);color:#141414}
+  .race-play i{width:auto;height:auto;background:none;color:inherit}
+  .race-play .race-time{color:#4b4844;padding-left:.65rem;border-left:1px solid #a49e95}
+  .race-cover>img{object-position:59% center}
+  .race-cover::before{background:linear-gradient(0deg,#080b10ed 0%,#0c101779 64%,#090c1118)}
+  .race-strip-head{margin:1.1rem 0 .35rem;gap:.45rem}
+  .race-pager,.race-chapters{display:none}
+  .race-more{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;padding:.45rem .65rem;font:550 .9rem/1.3 var(--fd);text-decoration:underline;text-underline-offset:3px}
+  .race-more[aria-expanded="false"] .race-less-label,.race-more[aria-expanded="true"] .race-more-label{display:none}
+  .race-strip{display:grid;gap:0;overflow:visible;padding:0;scroll-snap-type:none}
+  .race-strip:not(.is-expanded) .race-film-link:not([data-featured]){display:none}
+  .race-film-link{display:grid;grid-template-columns:clamp(3.8rem,18vw,6rem) minmax(0,1fr) auto;align-items:center;gap:.85rem;padding:.5rem .15rem;border-top:1px solid var(--race-rule);min-height:58px}
+  .race-film-link::after{content:"›";padding-right:.4rem;font:400 1.35rem/1 var(--fd);color:#d2ccc4}
+  .race-film-link span{flex-direction:column-reverse;align-items:start;gap:.15rem;padding:0}
+  .race-film-link b{font-size:1rem}.race-film-link .race-time{font-size:.72rem;letter-spacing:.02em}
+  .race-cue-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.45rem;margin-top:.45rem}
+  .race-cue-controls button,.race-cue-controls select{border:1px solid var(--race-rule);border-radius:.35rem;min-height:48px;color:var(--race-paper);background:#1c1c1c;font:550 .92rem/1.3 var(--fd)}
+  .race-cue-controls button{padding:.5rem .7rem}.race-cue-controls button:disabled{color:#a4a19b;background:transparent}
+  .race-cue-controls select{width:100%;min-width:0;padding:.4rem .25rem;font-size:1rem;color-scheme:dark}
+  .race-screen figcaption{padding:.65rem 0 .25rem}
+  .race-screen video{max-height:none}
+  .race-pair,.race-timing,.race-replay{grid-template-columns:1fr}
+  .race-page{width:calc(100% - 2rem)}
+  .race-remote{grid-template-columns:minmax(5.5rem,.5fr) 1fr}
+  .race-remote img{max-height:14rem}
+  .race-reader-title h2{font-size:clamp(2rem,8vw,3.3rem)}
+  .race-reader-title p{font-size:.8rem}
 }
 
 /* Mini catalog — simple search + show/hide filters. Easy to scan, easy to tap. */
@@ -1327,6 +1338,9 @@ html[lang="th"] .advanced-copy h3{line-height:1.15;letter-spacing:-.02em}
 .project-card p{color:#c2c3c5;font-size:.94rem;line-height:1.65;max-width:58ch;margin:.8rem 0 1rem;text-wrap:pretty}
 .project-card .tags{margin-top:0}
 .project-card .tag{opacity:1;transform:none;color:#b8b9bc;background:#0c0c0c}
+.project-card .tags-track,.project-card .tags-group{display:contents}
+.project-card .tags-clone{display:none}
+@keyframes projectTagMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - .15rem),0,0)}}
 .project-actions{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.9rem}
 .project-open{min-width:160px}
 .project-source{
@@ -1390,7 +1404,6 @@ html[lang="th"] .advanced-copy h3{line-height:1.15;letter-spacing:-.02em}
   .mega-slide{padding-inline:1.15rem}
   .mega-copy p{font-size:1rem;line-height:1.65}
   .mega-swipe{display:none}
-  .advanced-card{flex-basis:94vw;padding:1.35rem;min-height:390px}
 }
 
 html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{
@@ -1398,6 +1411,103 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{
 }
 html[lang="th"] .sub,html[lang="th"] .project-card p,html[lang="th"] .mega-copy p{line-height:1.85;max-width:68ch}
 html[lang="th"] .mega-copy h3{line-height:1.05;max-width:15ch}
+@media(max-width:680px){
+  .catalog-toolbar{gap:.45rem;margin-bottom:.75rem;padding:0 0 .55rem;border-bottom:0}
+  .catalog-bar{grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
+  .catalog-search input{min-height:40px;padding:.5rem .75rem;font-size:.88rem}
+  .catalog-toggle{width:auto;min-width:0;min-height:40px;padding:0 .8rem;font-size:.66rem;letter-spacing:.07em;border-color:rgba(255,255,255,.35)}
+  .catalog-count{font-size:.72rem;color:#9a9b9e}
+  .project-grid{grid-template-columns:1fr;gap:0;border-top:1px solid rgba(255,255,255,.14)}
+  .project-card{
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;isolation:isolate;overflow:hidden;
+    min-height:116px;padding:.78rem 1.55rem .78rem clamp(112px,34%,158px);
+    background:#050505;border:0;border-bottom:1px solid rgba(255,255,255,.12);
+    box-shadow:none;transition:background-color .18s var(--e);
+  }
+  .project-card::before{display:none}
+  .project-card::after{
+    content:"›";right:.3rem;top:50%;bottom:auto;transform:translateY(-50%);z-index:2;
+    width:auto;height:auto;border:0;font-family:var(--fd);font-size:1.3rem;line-height:1;
+    color:rgba(255,255,255,.46);transition:color .2s,transform .2s;
+  }
+  .project-card:hover,.project-card:focus-within,.project-card:active{
+    transform:none;box-shadow:none;border-color:rgba(255,255,255,.12);background:#0a0a0a;
+  }
+  .project-card:hover::after,.project-card:focus-within::after,.project-card:active::after{
+    color:#fff;transform:translate(2px,-50%);
+  }
+  .project-visual{
+    position:absolute;inset:0 auto 0 0;z-index:-1;
+    width:48%;height:100%;border:0;border-radius:0;pointer-events:none;
+    mask-image:linear-gradient(90deg,#000 0%,#000 28%,rgba(0,0,0,.68) 46%,rgba(0,0,0,.22) 64%,rgba(0,0,0,.04) 80%,transparent 94%);
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 28%,rgba(0,0,0,.68) 46%,rgba(0,0,0,.22) 64%,rgba(0,0,0,.04) 80%,transparent 94%);
+  }
+  .project-visual img{
+    width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+    filter:grayscale(.45) contrast(1.06) brightness(.9);transform:none;
+  }
+  .project-card:hover .project-visual img,.project-card:focus-within .project-visual img{
+    filter:grayscale(.3) contrast(1.08) brightness(.98);
+  }
+  .project-visual::after{
+    background:linear-gradient(90deg,rgba(5,5,5,.04) 0%,rgba(5,5,5,.16) 32%,rgba(5,5,5,.74) 56%,rgba(5,5,5,.96) 74%,#050505 88%);
+  }
+  .project-card[data-project-id="overnight"] .project-visual img{object-position:50% 62%;transform:translate(-6%,0) scale(1.08)}
+  .project-card[data-project-id="parking"] .project-visual img{object-position:22% 52%;transform:scale(1.04)}
+  .project-card[data-project-id="starlink"] .project-visual img{object-position:50% 48%;transform:translate(-15%,0) scale(1.26)}
+  .project-card[data-project-id="chessVision"] .project-visual img{object-position:50% 52%;transform:translate(-14%,0) scale(1.2);filter:grayscale(.45) contrast(1.05) brightness(.88)}
+  .project-card[data-project-id="aiCliLauncher"] .project-visual img{object-position:50% 42%;transform:translate(-15%,4%) scale(1.34)}
+  .project-card[data-project-id="aiRcMissionControl"] .project-visual img{object-position:50% 50%;transform:translate(-14%,0) scale(1.22)}
+  .project-code{display:none}
+  .project-body{padding:0;width:100%;min-width:0;position:static}
+  .project-meta{justify-content:flex-start;gap:.5rem;margin-bottom:.18rem;min-width:0}
+  .project-meta span{font-size:.56rem;letter-spacing:.09em;color:#9fa1a6;text-shadow:0 1px 6px rgba(0,0,0,.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .project-meta .project-status{flex:none;letter-spacing:.08em;gap:.32rem}
+  .project-meta .project-status::before{width:5px;height:5px}
+  .project-card h3{
+    font-size:.94rem;line-height:1.25;font-weight:600;letter-spacing:.005em;color:#f6f6f7;margin:0;
+    text-shadow:0 1px 10px rgba(0,0,0,.95);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .project-card p,html[lang="th"] .project-card p{
+    font-size:.78rem;line-height:1.4;color:#a8aaaf;margin:.18rem 0 0;max-width:none;
+    text-shadow:0 1px 8px rgba(0,0,0,.9);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .project-source{display:none}
+  .project-card .tags{display:block;margin:.34rem 0 0;overflow:hidden;position:relative}
+  .project-card .tags-track{display:flex;align-items:center;width:max-content;gap:.3rem}
+  .project-card .tags-group{display:flex;align-items:center;gap:.3rem;flex:none}
+  .project-card .tags-clone{display:none}
+  .project-card .tags.is-marquee{
+    mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 90%,transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 90%,transparent 100%);
+  }
+  .project-card .tags.is-marquee .tags-clone{display:flex}
+  .project-card .tags.is-marquee .tags-track{animation:projectTagMarquee var(--marquee-dur,12s) linear infinite;will-change:transform}
+  .project-card .tag{
+    flex:none;padding:.18rem .42rem;font-size:.5rem;line-height:1.2;letter-spacing:.1em;
+    color:#d4d6d9;background:rgba(5,5,5,.85);border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:none;white-space:nowrap;
+  }
+  .project-actions{position:static;margin:0;height:0;overflow:visible}
+  .project-card .project-open{
+    position:absolute;inset:0;z-index:3;width:100%;height:100%;
+    min-width:0;min-height:0;padding:0;margin:0;border:0;
+    background:transparent;box-shadow:none;overflow:visible;isolation:auto;transform:none;
+    font-size:0;line-height:0;color:transparent;
+  }
+  .project-card .project-open::before,.project-card .project-open::after{display:none}
+  .project-card .project-open:hover,.project-card .project-open:focus-visible,.project-card .project-open:active{
+    color:transparent;background:transparent;box-shadow:none;outline:none;transform:none;
+  }
+  .project-card:has(.project-open:focus-visible){outline:1px solid #fff;outline-offset:-1px}
+}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){
+  .project-card .tags.is-marquee .tags-track{animation:none}
+  .project-card .tags.is-marquee .tags-clone{display:none}
+}
 
 /* Crew insignia and project patches */
 #specs .content{padding-block:clamp(3rem,6vw,6.5rem);padding-right:max(5.5vw,6.1rem)}
@@ -2343,6 +2453,7 @@ body.lang-flash main{animation:lang .3s ease}
   h1 .line > span,h2 .char,.tag{transform:none!important;opacity:1!important}
 }
 </style>
+<link rel="stylesheet" href="assets/whalex/interface.css">
 </head>
 <body>
 
@@ -2624,7 +2735,7 @@ body.lang-flash main{animation:lang .3s ease}
     <p class="sub rv" style="--d:.16s;margin-top:1rem" data-i18n="pr_sub">Projects are ranked by operational scale. Mega leads the vision; Advanced holds complex systems; Mini is a searchable catalog built to scale beyond one hundred entries.</p>
     <nav class="registry-jump rv" style="--d:.2s" aria-label="Project levels" data-aria-th="ระดับโปรเจกต์">
       <a class="active" href="#mega-projects" aria-current="true"><span class="level-index">01</span><span class="level-copy"><span class="level-label" data-i18n="jump_mega">MEGA PROJECTS</span><b class="level-state" data-i18n="jump_mega_state">VISION PROGRAM</b></span><span class="level-arrow" aria-hidden="true">↗</span></a>
-      <a href="#advanced-projects"><span class="level-index">02</span><span class="level-copy"><span class="level-label" data-i18n="jump_adv">ADVANCED PROJECTS</span><b class="level-state" data-i18n="jump_adv_state">CAPACITY RESERVED</b></span><span class="level-arrow" aria-hidden="true">↗</span></a>
+      <a href="#advanced-projects"><span class="level-index">02</span><span class="level-copy"><span class="level-label" data-i18n="jump_adv">ADVANCED PROJECTS</span><b class="level-state" data-i18n="jump_adv_state">01 PROJECT</b></span><span class="level-arrow" aria-hidden="true">↗</span></a>
       <a href="#mini-projects"><span class="level-index">03</span><span class="level-copy"><span class="level-label" data-i18n="jump_mini">MINI PROJECTS</span><b class="level-state" data-i18n="jump_mini_state">04 PROJECTS</b></span><span class="level-arrow" aria-hidden="true">↗</span></a>
     </nav>
 
@@ -2671,34 +2782,33 @@ body.lang-flash main{animation:lang .3s ease}
 
     <div class="tier-head rv" id="advanced-projects" style="--d:.12s">
       <span class="tier-name" data-i18n="tier_adv">02 // ADVANCED PROJECTS</span>
-      <span class="tier-state" data-i18n="tier_adv_st">FOUR SYSTEM CONCEPTS</span>
+      <span class="tier-state" data-i18n="tier_adv_st">BROADCAST SYSTEMS</span>
     </div>
-    <section class="advanced-workspace rv" aria-label="Advanced project concept selector" data-aria-th="ตัวเลือกแนวคิดโปรเจกต์ขั้นสูง">
-      <div class="advanced-list" role="group" aria-label="Choose a concept" data-aria-th="เลือกแนวคิด">
-        <button class="advanced-option" type="button" data-advanced="operations" aria-controls="advancedDisplay" aria-pressed="true"><small>01</small><span data-i18n="adv_ops_title">Operations</span></button>
-        <button class="advanced-option" type="button" data-advanced="automation" aria-controls="advancedDisplay" aria-pressed="false"><small>02</small><span data-i18n="adv_auto_title">Automation</span></button>
-        <button class="advanced-option" type="button" data-advanced="data" aria-controls="advancedDisplay" aria-pressed="false"><small>03</small><span data-i18n="adv_data_title">Data</span></button>
-        <button class="advanced-option" type="button" data-advanced="services" aria-controls="advancedDisplay" aria-pressed="false"><small>04</small><span data-i18n="adv_services_title">Services</span></button>
+    <article class="race-feature" id="f1-race-day" aria-labelledby="raceHeadline">
+      <header class="race-cover">
+        <img src="assets/images/projects/f1-race-day/monaco-harbour.webp" alt="" width="1750" height="868" fetchpriority="low" decoding="async">
+        <div>
+          <p class="race-eyebrow">OBS STUDIO / MONACO 2024</p>
+          <h3 id="raceHeadline" aria-label="F1 Broadcast Rehearsal" data-aria-th="ระบบซ้อมถ่ายทอดสด F1"><span data-i18n="race_name_first">F1 Broadcast</span> <em data-i18n="race_name_last">Rehearsal</em></h3>
+          <p class="race-deck"><span data-i18n="race_intro">Switch cameras, cut to replay and show race results in OBS using Monaco 2024 data.</span></p>
+          <a class="race-play" href="#project/f1RaceDay" data-project="f1RaceDay" aria-haspopup="dialog"><i aria-hidden="true">▶</i><span data-i18n="race_open">Watch demo</span><small class="race-time">1:05</small></a>
+        </div>
+      </header>
+      <div class="race-strip-head">
+        <h4 data-i18n="race_select">Scene highlights</h4>
+        <button type="button" class="race-more" id="raceMore" aria-controls="raceStrip" aria-expanded="false"><span class="race-more-label" data-i18n="race_more">Show 4 more</span><span class="race-less-label" data-i18n="race_less">Show fewer</span></button>
+        <div class="race-pager"><button type="button" id="raceStripPrev" aria-label="Previous scenes" data-aria-th="เลื่อนดูซีนก่อนหน้า" aria-controls="raceStrip">←</button><button type="button" id="raceStripNext" aria-label="More scenes" data-aria-th="เลื่อนดูซีนถัดไป" aria-controls="raceStrip">→</button></div>
       </div>
-      <article class="advanced-display" id="advancedDisplay" aria-labelledby="advancedTitle">
-        <div class="advanced-photo" id="advancedPhoto" aria-hidden="true"><img src="assets/images/advanced-operations.webp" alt="" loading="lazy" width="1800" height="1200"></div>
-        <div class="advanced-body">
-          <a class="advanced-credit" id="advancedCredit" href="https://images.nasa.gov/details/iss01-389-023" rel="noopener noreferrer" target="_blank">ISS · NASA ↗</a>
-          <div class="advanced-copy">
-            <span class="advanced-kicker" id="advancedKicker">ADV-01 // CONCEPT</span>
-            <h3 id="advancedTitle">Integrated operations</h3>
-            <p id="advancedSummary">Follow a request from intake and approval to execution and an audit record.</p>
-          </div>
-        </div>
-        <div class="flow-deck">
-          <ol id="flowStations" class="flow-stations" aria-label="Workflow stages" data-aria-th="ขั้นตอนการทำงาน"></ol>
-          <div class="flow-footer">
-            <button id="flowControl" class="flow-control" type="button"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span id="flowAction">Run simulation</span></button>
-            <output id="flowStatus" aria-live="polite"></output>
-          </div>
-        </div>
-      </article>
-    </section>
+      <div class="race-strip" id="raceStrip">
+        <a href="#project/f1RaceDay" class="race-film-link" data-project="f1RaceDay" data-shot="4" aria-haspopup="dialog"><img src="assets/images/projects/f1-race-day/circuit-guide.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span><small class="race-time">00:08</small><b data-i18n="race_circuit-guide">Circuit guide</b></span></a>
+        <a href="#project/f1RaceDay" class="race-film-link" data-project="f1RaceDay" data-shot="8" aria-haspopup="dialog"><img src="assets/images/projects/f1-race-day/starting-grid.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span><small class="race-time">00:17</small><b data-i18n="race_starting-grid">Starting grid</b></span></a>
+        <a href="#project/f1RaceDay" class="race-film-link" data-project="f1RaceDay" data-shot="12" aria-haspopup="dialog"><img src="assets/images/projects/f1-race-day/tracker.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span><small class="race-time">00:26</small><b data-i18n="race_tracker">Race tracker</b></span></a>
+        <a href="#project/f1RaceDay" class="race-film-link" data-project="f1RaceDay" data-shot="17" aria-haspopup="dialog"><img src="assets/images/projects/f1-race-day/tyre-strategy.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span><small class="race-time">00:37</small><b data-i18n="race_tyre-strategy">Tyre strategy</b></span></a>
+        <a href="#project/f1RaceDay" class="race-film-link" data-project="f1RaceDay" data-shot="19" aria-haspopup="dialog"><img src="assets/images/projects/f1-race-day/instant-replay.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span><small class="race-time">00:41</small><b data-i18n="race_instant-replay">Instant replay</b></span></a>
+        <a href="#project/f1RaceDay" class="race-film-link" data-project="f1RaceDay" data-shot="21" aria-haspopup="dialog"><img src="assets/images/projects/f1-race-day/chequered-flag.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span><small class="race-time">00:46</small><b data-i18n="race_chequered-flag">Chequered flag</b></span></a>
+        <a href="#project/f1RaceDay" class="race-film-link" data-project="f1RaceDay" data-shot="23" aria-haspopup="dialog"><img src="assets/images/projects/f1-race-day/podium-on-air.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><span><small class="race-time">00:50</small><b data-i18n="race_podium-on-air">Podium</b></span></a>
+      </div>
+    </article>
 
     <div class="tier-head rv" id="mini-projects" style="--d:.12s">
       <span class="tier-name" data-i18n="tier_mini">03 // MINI PROJECTS</span>
@@ -2945,13 +3055,22 @@ body.lang-flash main{animation:lang .3s ease}
       <figure class="star-king-orb">
         <img src="assets/star-king/orb-idle.webp" alt="" width="700" height="770" loading="lazy">
         <canvas aria-hidden="true"></canvas>
-        <figcaption class="orb-caption">WhaleX AI</figcaption>
+        <button type="button" id="wxMic" class="wx-orb-hit" aria-label="View WhaleX Voice system notice" aria-haspopup="dialog" aria-controls="wxNotice" aria-pressed="false" aria-describedby="wxVoiceHint"></button>
+        <figcaption class="orb-caption"><span><b>WhaleX AI</b><span id="wxMicState" role="status">Standby · Patch Note</span></span></figcaption>
       </figure>
       <h2 class="r-title rv" style="--d:.08s">
         <span class="line" data-i18n="ai_t2">AI DEVELOPMENT</span>
         <span class="r-title-rail" aria-hidden="true"><b></b><i></i><b></b></span>
       </h2>
-      <p class="sub rv" style="--d:.12s" data-i18n="ai_sub">First AI deployment pending.</p>
+      <div class="wx-voice" id="wxVoice">
+        <span class="wx-visually-hidden" id="wxVoiceHint" data-wx="voicehint"></span>
+        <p id="wxStatus" role="status" class="wx-caption"></p>
+        <button type="button" class="wx-sys-trigger" id="wxNoticeBtn" aria-haspopup="dialog" aria-controls="wxNotice">
+          <span class="wx-sys-diamond" aria-hidden="true"></span>
+          <span data-wx="noticeTrigger">SYSTEM PATCH NOTE · STANDBY</span>
+        </button>
+        <a hidden href="/connect" id="wxVoiceConnect" data-wx="connect"></a>
+      </div>
     </div>
   </div>
 </section>
@@ -2968,6 +3087,96 @@ body.lang-flash main{animation:lang .3s ease}
     <span data-i18n="ft">Copyright (c) 2026 BlueWhaleX</span>
   </div>
 </footer>
+<button type="button" class="wx-launch" id="wxLaunch" aria-haspopup="dialog" aria-controls="wxBox"><span class="wx-satellite" aria-hidden="true"></span><span class="wx-call-sign" data-wx="ask">Ask WhaleX</span></button>
+<dialog class="wx-box" id="wxBox" aria-labelledby="wxChatTitle">
+  <header class="wx-head">
+    <span class="wx-avatar" aria-hidden="true"></span>
+    <div class="wx-identity"><h2 id="wxChatTitle" tabindex="-1">WhaleX</h2><small data-wx="tag">Portfolio guide</small></div>
+    <div class="wx-language" role="group" data-wx-aria="language" aria-label="Language">
+      <button type="button" lang="th" aria-label="ภาษาไทย" data-wx-lang="th" aria-pressed="false">ไทย</button>
+      <button type="button" lang="en" aria-label="English" data-wx-lang="en" aria-pressed="true">EN</button>
+    </div>
+    <button class="wx-icon wx-close" type="button" aria-label="Close">×</button>
+  </header>
+  <div class="wx-feed" id="wxFeed">
+    <div class="wx-welcome" id="wxWelcome">
+      <div class="wx-sky" aria-hidden="true">
+        <div class="wx-instrument"><span class="wx-dial"></span><span class="wx-orbit"></span><span class="wx-core"></span></div>
+      </div>
+      <h3 class="wx-intro" data-wx="intro">Behind the work.</h3>
+      <p class="wx-intro-copy" data-wx="introCopy">Ask about BlueWhaleX’s projects, tools, and experience.</p>
+      <button class="wx-feature" type="button" id="wxFeature">
+        <img alt="" width="96" height="72">
+        <span><small data-wx="featuredAction">Ask about this project</small><strong id="wxFeatureTitle"></strong></span>
+      </button>
+    </div>
+    <div class="wx-starters" id="wxStarters">
+      <button class="wx-choice" type="button" data-quick="projects">Which projects are in use?</button>
+      <button class="wx-choice" type="button" data-quick="skills">Skills &amp; tech stack</button>
+      <button class="wx-choice" type="button" data-quick="work">Where do you work?</button>
+      <button class="wx-choice" type="button" data-quick="contact">Contact channels</button>
+    </div>
+    <div id="wxMessages" role="log" aria-live="polite"></div>
+    <p class="wx-pending" id="wxPending" role="status" hidden></p>
+  </div>
+  <form class="wx-compose" id="wxForm"><input id="wxInput" autocomplete="off" maxlength="500" required>
+    <div class="wx-tools">
+      <button class="wx-topics" id="wxTopics" type="button" aria-controls="wxStarters" aria-expanded="false" data-wx="suggestions" hidden>Suggestions</button>
+      <button class="wx-send" id="wxSend" type="submit"><span class="wx-visually-hidden" data-wx="send">Send</span><span aria-hidden="true">↑</span></button>
+    </div>
+  </form>
+</dialog>
+<dialog class="wx-samples" id="wxLab" aria-labelledby="wxLabTitle">
+<header><h2 id="wxLabTitle" data-wx="compare">Compare Thai voices</h2><button class="wx-icon wx-close" aria-label="Close">×</button></header>
+<p data-wx="samples">Thai comparison · same script</p>
+<label>Google Translate · Thai<audio controls preload="none" src="assets/whalex/google-translate-th.mp3"></audio></label>
+<label>ElevenLabs · Multilingual v2<audio controls preload="none" src="assets/whalex/elevenlabs-th.mp3"></audio></label>
+<p class="wx-meta"><a class="wx-link" target="_blank" rel="noopener" href="assets/whalex/google-th.wav">Google Cloud · Standard A ↗</a></p>
+<div id="wxLabCloud" hidden><hr><p data-wx="match">Hear the same line via OpenRouter</p>
+<p lang="th">สวัสดีครับ ผมคือเวลเอ็กซ์ สนใจดูหน้ามือถือของระบบบันทึกรถจอดค้างคืนไหมครับ</p>
+<div class="wx-controls"><button class="wx-secondary" data-voice="google">▷ Google · Kore</button><button class="wx-secondary" data-voice="elevenlabs">▷ ElevenLabs · Alice</button></div><p role="status" id="wxLabState"></p><a id="wxLabConnect" class="wx-link" hidden href="/connect" data-wx="connect"></a>
+</div>
+</dialog>
+<dialog class="wx-sys" id="wxNotice" aria-labelledby="wxNoticeTitle">
+  <div class="wx-sys-frame">
+    <span class="wx-sys-corner tl" aria-hidden="true"></span>
+    <span class="wx-sys-corner tr" aria-hidden="true"></span>
+    <span class="wx-sys-corner bl" aria-hidden="true"></span>
+    <span class="wx-sys-corner br" aria-hidden="true"></span>
+    <header class="wx-sys-head">
+      <div class="wx-sys-crest" aria-hidden="true">
+        <span class="wx-sys-rail"></span>
+        <span class="wx-sys-emblem"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 12 12 22 2 12"/><path d="M12 7.5v5.5M12 16.2v.6" stroke-linecap="round"/></svg></span>
+        <span class="wx-sys-rail"></span>
+      </div>
+      <p class="wx-sys-kicker" data-wx="noticeKicker">SYSTEM CALL // FLUCTLIGHT CORE</p>
+      <h2 id="wxNoticeTitle" tabindex="-1" data-wx="noticeTitle">NOTIFICATION</h2>
+      <button class="wx-icon wx-close wx-sys-close" type="button" aria-label="Close">×</button>
+    </header>
+    <div class="wx-sys-body">
+      <dl class="wx-sys-meta">
+        <div><dt data-wx="noticeModuleLabel">MODULE</dt><dd data-wx="noticeModule">WhaleX Voice AI</dd></div>
+        <div><dt data-wx="noticeStatusLabel">STATUS</dt><dd class="wx-sys-status"><i aria-hidden="true"></i><span data-wx="noticeStatus">DISABLED · UNDER REVIEW</span></dd></div>
+      </dl>
+      <div class="wx-sys-card">
+        <h3 data-wx="noticeLead">Voice interface is not yet activated.</h3>
+        <p data-wx="noticeBody">Real-time voice conversation on the Fluctlight orb is temporarily disabled while we evaluate whether and how to open public live voice access.</p>
+      </div>
+      <div class="wx-sys-log">
+        <p class="wx-sys-log-head" data-wx="noticeLogTitle">PATCH NOTE // v0.9-STANDBY</p>
+        <ul>
+          <li><span class="wx-sys-tag is-off">OFF</span><span data-wx="noticeLog1">Live voice conversation on the AI Development orb is disabled for now.</span></li>
+          <li><span class="wx-sys-tag is-review">REVIEW</span><span data-wx="noticeLog2">Currently considering whether to launch public voice mode based on latency, voice quality, and stability.</span></li>
+          <li><span class="wx-sys-tag is-on">ONLINE</span><span data-wx="noticeLog3">Ask WhaleX text portfolio guide remains open and ready to use.</span></li>
+        </ul>
+      </div>
+    </div>
+    <footer class="wx-sys-actions">
+      <button type="button" class="wx-sys-btn primary" id="wxNoticeChat" data-wx="noticeOpenChat">OPEN TEXT CHAT</button>
+      <button type="button" class="wx-sys-btn" id="wxNoticeOk" data-wx="noticeAck">ACKNOWLEDGE</button>
+    </footer>
+  </div>
+</dialog>
 
 <dialog id="officeHistory" class="office-dialog" aria-labelledby="officeTitle">
   <div class="office-sheet">
@@ -3065,6 +3274,45 @@ body.lang-flash main{animation:lang .3s ease}
       </section>
     </div>
   </div>
+  <article class="race-reader" id="raceReader" hidden>
+    <header class="race-top"><button class="race-back" id="raceClose" type="button">← <span data-i18n="race_back">Back</span></button><button class="race-lang lang-btn" type="button" aria-label="Switch language to Thai">TH</button></header>
+    <div class="race-page">
+      <p class="race-eyebrow" data-i18n="race_reader_name">F1 Broadcast Rehearsal</p>
+      <div class="race-reader-title"><h2 id="raceReaderTitle" data-i18n="race_demo">Broadcast demo</h2><p data-i18n="race_length">Monaco 2024 · 1 min 5 sec</p></div>
+      <figure class="race-screen"><video id="raceVideo" controls playsinline preload="none" poster="assets/images/projects/f1-race-day/standby.webp" data-src="assets/videos/f1-race-day/scene-reel.mp4" aria-label="Monaco 2024 broadcast rehearsal scene reel" data-aria-th="วิดีโอลำดับซีนจากการซ้อมถ่ายทอดสดโมนาโก 2024"></video>
+        <figcaption><strong class="race-now" id="raceNow"></strong><small class="race-time" id="raceTime"></small></figcaption>
+      </figure>
+      <p id="raceMediaError" hidden role="status"><span data-i18n="race_unavailable">The film could not be loaded. Production stills are available below.</span></p>
+      <div class="race-cue-controls">
+        <button type="button" id="racePrevCue" aria-label="Previous scene" data-aria-th="ซีนก่อนหน้า"><span data-i18n="race_prev">Previous</span></button>
+        <select id="raceChooseCue" aria-label="Choose a scene" data-aria-th="เลือกซีนในวิดีโอ"><option value="" data-i18n="race_choose">All 28 scenes</option></select>
+        <button type="button" id="raceNextCue" aria-label="Next scene" data-aria-th="ซีนถัดไป"><span data-i18n="race_next">Next</span></button>
+      </div>
+      <nav class="race-chapters" aria-label="Jump to a scene in the reel" data-aria-th="เลือกซีนในวิดีโอ">
+        <details open><summary><span data-i18n="race_group_pre">Before the race</span></summary><div data-race-group="0"></div></details>
+        <details><summary><span data-i18n="race_group_race">Race & replay</span></summary><div data-race-group="1"></div></details>
+        <details><summary><span data-i18n="race_group_finish">After the flag</span></summary><div data-race-group="2"></div></details>
+        <details><summary><span data-i18n="race_group_feeds">Camera feeds</span></summary><div data-race-group="3"></div></details>
+      </nav>
+    </div>
+    <div class="race-backstage"><div class="race-page">
+      <h3><span data-i18n="race_operator">Behind</span> <em data-i18n="race_operator_em">the podium.</em></h3>
+      <div class="race-pair">
+        <figure><img src="assets/images/projects/f1-race-day/podium-studio.webp" loading="lazy" decoding="async" width="1800" height="962" alt="The operator’s draft" data-alt-th="หน้าจอของผู้ควบคุม"><figcaption><b data-i18n="race_studio">The operator’s draft</b><span data-i18n="race_studio_copy">Swap two finishers in Podium Studio. Each name, number, team colour and portrait moves with the driver.</span></figcaption></figure>
+        <figure><img src="assets/images/projects/f1-race-day/podium-on-air.webp" loading="lazy" decoding="async" width="1440" height="810" alt="The audience’s view" data-alt-th="ภาพที่ส่งให้ผู้ชม"><figcaption><b data-i18n="race_output">The audience’s view</b><span data-i18n="race_output_copy">Publish the three places together. Whale-X in first place is a rehearsal entry.</span></figcaption></figure>
+      </div>
+      <div class="race-replay">
+        <video id="raceReplay" controls playsinline preload="none" poster="assets/images/projects/f1-race-day/instant-replay.webp" src="assets/videos/f1-race-day/replay-cue.mp4" aria-label="Four-second OBS replay transition" data-aria-th="คลิปสี่วินาทีแสดงการตัดเข้ารีเพลย์ใน OBS"></video>
+        <div><h4 data-i18n="race_replay_title">Roll the replay.</h4><p data-i18n="race_replay_detail">Watch the cut from the track camera into replay. The director can roll the saved buffer at full or half speed, then use Back Live to return to the previous camera scene.</p></div>
+      </div>
+      <div class="race-timing">
+        <figure><img src="assets/images/projects/f1-race-day/timing-rehearsal.webp" loading="lazy" decoding="async" width="1440" height="810" alt="Practising a change of position" data-alt-th="ซ้อมจังหวะเปลี่ยนอันดับ"><figcaption><b data-i18n="race_timing">Practising a change of position</b><span data-i18n="race_timing_copy">The timing tower pages through 20 drivers. Rehearse a pass, add a time penalty, or undo the last change.</span></figcaption></figure>
+        <figure class="race-remote"><img src="assets/images/projects/f1-race-day/race-director-mobile.webp" loading="lazy" decoding="async" width="416" height="900" alt="Calling the next shot" data-alt-th="สั่งตัดซีนจากมือถือ"><figcaption><b data-i18n="race_remote">Calling the next shot</b><span data-i18n="race_remote_copy">Choose the next scene in Preview. TAKE sends it to Program while the director can see which feed is on air.</span></figcaption></figure>
+      </div>
+      <div class="race-foot"><span data-i18n="race_archive">Independent rehearsal using historical race data · OBS Studio, obs-websocket and Bitfocus Companion</span><a href="projects/f1-race-day/credits.html" target="_blank" rel="noopener"><span data-i18n="race_credits">Media & data credits ↗</span></a></div>
+    </div></div>
+  </article>
+  <div class="wx-dialog-bar" id="wxDialogBar" hidden><span id="wxDialogState" role="status"></span> <button type="button" class="wx-secondary" id="wxDialogStop" data-wx="end">End voice chat</button></div>
   <div class="toast dossier-toast" id="projectDialogToast" role="status" aria-live="polite" aria-atomic="true"></div>
 </dialog>
 
@@ -3434,31 +3682,49 @@ function armAiVideo(){
   const canvas=host.querySelector('canvas');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const options={glow:1,response:1,enhanced:false,reduced:false};
-  let orb,loading,visible=false,contextLost=false,frame=0,last=0,time=0;
+  let readOutput=()=>0, energy=0;
+  let orb,loading,visible=false,contextLost=false,failed=false,frame=0,last=0,time=0;
 
   function paint(now){
     frame=0;
-    if(last) time+=Math.min((now-last)/1000,.05);
+    const dt=last?Math.min((now-last)/1000,.08):0;
+    time+=dt;
     last=now;
-    orb.render(time,0,1,options);
-    host.classList.add('is-live');
+    const state=document.body.dataset.wxState;
+    const target=state==='listen'?.045+.03*Math.sin(time*2):readOutput();
+    energy+=(target-energy)*(1-Math.exp(-dt*(target>energy?18:9)));
+    if(orb&&!contextLost){
+      orb.render(time,energy,1,options);
+      host.classList.add('is-live');
+    }else{
+      host.style.setProperty('--wx-poster-scale',String(1+energy*.085));
+      if(state!=='speak')return;
+    }
     frame=requestAnimationFrame(paint);
   }
 
   function sync(){
-    if(!visible||document.hidden||motion.matches||contextLost){
+    if(!visible||document.hidden||motion.matches){
       cancelAnimationFrame(frame);
       frame=0;
       last=0;
-      if(motion.matches||contextLost) host.classList.remove('is-live');
+      if(motion.matches) host.classList.remove('is-live');
       return;
     }
-    if(!orb){
+    if(contextLost||failed){
+      host.classList.remove('is-live');
+      if(document.body.dataset.wxState!=='speak'){
+        host.style.removeProperty('--wx-poster-scale');
+        return;
+      }
+    }else if(!orb){
       if(!loading){
-        loading=import('./assets/star-king/src/orb.js').then(({Fluctlight})=>{
+        loading=import('./assets/whalex/orb-signal.js').then(async({outputLevel})=>{
+          readOutput=outputLevel;
+          const {Fluctlight}=await import('./assets/star-king/src/orb.js');
           orb=new Fluctlight(canvas);
           sync();
-        }).catch(()=>host.classList.remove('is-live'));
+        }).catch(()=>{failed=true;sync();});
       }
       return;
     }
@@ -3470,6 +3736,7 @@ function armAiVideo(){
     sync();
   }).observe(host);
   new ResizeObserver(()=>orb?.resize()).observe(host);
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-wx-state']});
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener('change',sync);
   canvas.addEventListener('webglcontextlost',()=>{contextLost=true;sync()});
@@ -3833,6 +4100,10 @@ copyEmail?.addEventListener('click',async()=>{
 });
 /* project dossier */
 const PROJECTS={
+  f1RaceDay:{
+    section:'advanced-projects',
+    gallery:[{src:'assets/images/projects/f1-race-day/standby.webp'}]
+  },
   overnight:{
     catalog:{
       code:'OPS-LOG // 01',
@@ -4364,7 +4635,7 @@ const PROJECTS={
       },
       tags:['TypeScript','React','WebSocket','Codex'],
       stackTokens:['typescript','react','websocket','codex'],
-      thumb:{src:'assets/images/projects/ai-rc-architecture.webp',width:1200,height:750,alt:{en:'Diagram showing the browser connecting to Core over WebSocket, then to the Connector and Codex over stdio',th:'แผนผังแสดงเบราว์เซอร์เชื่อมกับ Core ผ่าน WebSocket จากนั้นผ่าน Connector ไปยัง Codex ด้วย stdio'}}
+      thumb:{src:'assets/images/projects/ai-rc-mission-control-concept.webp',width:1440,height:900,alt:{en:'Monochrome 3D isometric mission control console linked by white fiber-optic paths through a verification prism to AI session nodes',th:'ภาพคอนเซปต์ 3 มิติขาวดำของคอนโซล Mission Control ที่เชื่อมเส้นใยข้อมูลสีขาวผ่านปริซึมตรวจสอบไปยังเซสชัน AI'}}
     },
     identity:{mark:'RC'},
     technology:[
@@ -4495,7 +4766,7 @@ function renderProjectDialog(){
   status.dataset.status=project.catalog?.statusId||'';
   status.classList.toggle('is-active',projectStatusIsActive(project.catalog?.statusId));
   $('#projectDialogSummary').textContent=copy.summary;
-  $('#projectDialogKicker').textContent=`${project.catalog?.code||'PROJECT'} // ${thai?'แฟ้มข้อมูลภารกิจ':'MISSION DOSSIER'}`;
+  $('#projectDialogKicker').textContent=`${project.code||project.catalog?.code||'PROJECT'} // ${thai?'แฟ้มข้อมูลภารกิจ':'MISSION DOSSIER'}`;
   $('#projectDialogProblem').textContent=copy.problem||'';
   $('#projectDialogPurpose').textContent=copy.purpose||'';
   $('#projectDialogOutcome').textContent=copy.outcome||'';
@@ -4543,10 +4814,12 @@ function renderProjectDialog(){
     $('#projectDialogVideoState').textContent=thai?'เปิดวิดีโอ':'PLAY VIDEO';
   }else{projectDialogVideo.removeAttribute('href');}
   const source=$('#projectDialogSource'),live=$('#projectDialogLive');
-  const referenceUrl=project.source||project.caseStudy||'';
+  const referenceUrl=project.source||project.caseStudy||project.credits||'';
   if(referenceUrl){
     source.href=referenceUrl;source.hidden=false;
-    source.textContent=project.source
+    source.textContent=project.credits&&!project.source&&!project.caseStudy
+      ?(thai?'เครดิตภาพและข้อมูล ↗':'MEDIA AND DATA CREDITS ↗')
+      :project.source
       ?(lang==='th'?(TH.source||'ดูซอร์สโค้ด ↗'):'SOURCE CODE ↗')
       :(lang==='th'?(TH.caseStudy||'อ่านกรณีศึกษา ↗'):'CASE STUDY ↗');
   }else{source.hidden=true;source.removeAttribute('href');}
@@ -4562,16 +4835,31 @@ function syncProjectDialogViewport(){
 }
 window.visualViewport?.addEventListener('resize',syncProjectDialogViewport);
 window.visualViewport?.addEventListener('scroll',syncProjectDialogViewport);
-function openProjectDialog(id,trigger){
+function openProjectDialog(id,trigger,shotIndex=0,playMedia=false){
   if(!projectDialog||!Object.hasOwn(PROJECTS,id)) return;
   if(drawer?.classList.contains('open')) setDrawer(false);
-  activeProject=id;projectTrigger=trigger;renderProjectDialog();
+  activeProject=id;projectTrigger=trigger;
+  const isRace=id==='f1RaceDay';
+  raceVideo.pause();
+  raceReplay.pause();
+  projectDialog.classList.toggle('race-mode',isRace);
+  projectDialog.setAttribute('aria-labelledby',isRace?'raceReaderTitle':'projectDialogTitle');
+  $('.dossier-shell',projectDialog).hidden=isRace;
+  raceReader.hidden=!isRace;
+  if(!isRace) renderProjectDialog();
   const dossierScroll=$('.dossier-scroll',projectDialog);
   document.body.classList.add('modal-open');
   if(!projectDialog.open) projectDialog.showModal();
-  projectDialogClose?.focus({preventScroll:true});
   syncProjectDialogViewport();
-  projectGalleryTrack.scrollLeft=0;updateProjectGalleryCount();
+  if(isRace){
+    openRaceReel(shotIndex,!!trigger?.matches('.race-play,.race-film-link')&&playMedia);
+    return;
+  }
+  projectDialogClose?.focus({preventScroll:true});
+  const shot=projectGalleryTrack.children[shotIndex];
+  const firstShot=projectGalleryTrack.firstElementChild;
+  projectGalleryTrack.scrollTo({left:shot&&firstShot?shot.offsetLeft-firstShot.offsetLeft:0,behavior:'instant'});
+  updateProjectGalleryCount();
   if(dossierScroll) dossierScroll.scrollTop=0;
 }
 const projectHashPrefix='#project/';
@@ -4584,10 +4872,10 @@ function syncProjectRoute(){
     return;
   }
   if(projectDialog.open&&activeProject===id) return;
-  const origin=document.getElementById(history.state?.projectSection)||projectGrid;
+  const origin=document.getElementById(history.state?.projectSection)||(PROJECTS[id].section?projectRegistry:projectGrid);
   const trigger=origin.querySelector('[data-project="'+id+'"]');
   if(!history.state?.projectDossier) trigger?.scrollIntoView({block:'center',behavior:'instant'});
-  openProjectDialog(id,trigger);
+  openProjectDialog(id,trigger,history.state?.projectShot);
 }
 function closeProjectDialog(){
   if(!projectDialog.open||projectBackPending) return;
@@ -4597,7 +4885,7 @@ function closeProjectDialog(){
     return;
   }
   projectDialog.close();
-  history.replaceState(history.state,'','#mini-projects');
+  history.replaceState(history.state,'','#'+(PROJECTS[activeProject]?.section||'mini-projects'));
   projectTrigger?.scrollIntoView({block:'center',behavior:'instant'});
 }
 document.addEventListener('click',e=>{
@@ -4605,8 +4893,9 @@ document.addEventListener('click',e=>{
   if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
   e.preventDefault();
   const section=link.closest('section[id]');
-  history.pushState({projectDossier:link.dataset.project,projectSection:section?.id},'',link.href);
-  openProjectDialog(link.dataset.project,link);
+  const shotIndex=Number(link.dataset.shot||0);
+  history.pushState({projectDossier:link.dataset.project,projectSection:section?.id,projectShot:shotIndex},'',link.href);
+  openProjectDialog(link.dataset.project,link,shotIndex,true);
 });
 window.addEventListener('popstate',syncProjectRoute);
 window.addEventListener('hashchange',syncProjectRoute);
@@ -4619,6 +4908,8 @@ $('#projectDialogCopy').addEventListener('click',async()=>{
 projectDialog?.addEventListener('cancel',e=>{e.preventDefault();closeProjectDialog();});
 projectDialog?.addEventListener('close',()=>{
   if(projectDialog.open) return;
+  raceVideo.pause();
+  raceReplay.pause();
   if(projectDialogToast){
     clearTimeout(projectDialogToast._toastTimer);
     projectDialogToast.classList.remove('show');
@@ -4639,7 +4930,7 @@ projectGalleryTrack?.addEventListener('keydown',e=>{
 });
 projectDialog?.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();closeProjectDialog();return;}
-  if(e.key!=='Tab') return;
+  if(e.key!=='Tab'||projectDialog.classList.contains('race-mode')) return;
   const focusable=$$('a[href]:not([hidden]),button:not([disabled])',projectDialog).filter(el=>el.getClientRects().length);
   if(!focusable.length){e.preventDefault();projectDialogClose?.focus();return;}
   const first=focusable[0],last=focusable[focusable.length-1];
@@ -5016,7 +5307,7 @@ function renderProjectCard(id,index){
   article.dataset.stack=(c.stackTokens||[]).join(' ');
   article.style.setProperty('--d',`${Math.min(.24+index*.04,.5)}s`);
   const thumbAlt=c.thumb?.alt?c.thumb.alt[thai?'th':'en']:'';
-  const tags=(c.tags||[]).map(tag=>`<span class="tag">${tag}</span>`).join('');
+  const tagItems=(c.tags||[]).map(tag=>`<span class="tag">${tag}</span>`).join('');
   const statusClass=projectStatusIsActive(c.statusId)?' is-active':'';
   const liveLink=project.live
     ?`<a class="project-source" href="${project.live}" target="_blank" rel="noopener noreferrer">${thai?(TH.live||'เปิดระบบจริง ↗'):'LIVE APP ↗'}</a>`
@@ -5035,7 +5326,7 @@ function renderProjectCard(id,index){
       <div class="project-meta"><span>${thai?c.classLabel.th:c.classLabel.en}</span><span class="project-status${statusClass}" data-status="${c.statusId||''}">${thai?c.statusLabel.th:c.statusLabel.en}</span></div>
       <h3>${copy.title}</h3>
       <p>${thai?c.blurb.th:c.blurb.en}</p>
-      <div class="tags">${tags}</div>
+      <div class="tags"><div class="tags-track"><div class="tags-group">${tagItems}</div><div class="tags-group tags-clone" aria-hidden="true">${tagItems}</div></div></div>
       <div class="project-actions">
         <a class="btn signal mag project-open" href="#project/${id}" data-project="${id}" aria-haspopup="dialog">${thai?(TH.explore||'ดูรายละเอียดระบบ'):'EXPLORE SYSTEM'}</a>
         ${referenceLink}
@@ -5053,6 +5344,30 @@ function renderProjectCards(){
   projectGrid.appendChild(frag);
   catalogBuilt=true;
 }
+let marqueeRaf=0;
+function syncProjectTagMarquees(){
+  cancelAnimationFrame(marqueeRaf);
+  marqueeRaf=requestAnimationFrame(()=>{
+    const mobile=window.innerWidth<=680;
+    for(const tagsEl of $$('#projectGrid .project-card:not([hidden]) .tags')){
+      const group=tagsEl.querySelector('.tags-group');
+      if(!mobile||!group){
+        tagsEl.classList.remove('is-marquee');
+        tagsEl.style.removeProperty('--marquee-dur');
+        continue;
+      }
+      const overflow=group.scrollWidth>tagsEl.clientWidth+2;
+      tagsEl.classList.toggle('is-marquee',overflow);
+      if(overflow){
+        const sec=Math.max(8,Math.round((group.scrollWidth/34)*10)/10);
+        tagsEl.style.setProperty('--marquee-dur',`${sec}s`);
+      }else{
+        tagsEl.style.removeProperty('--marquee-dur');
+      }
+    }
+  });
+}
+window.addEventListener('resize',syncProjectTagMarquees,{passive:true});
 function updateMiniCounts(){
   const ids=miniProjectIds();
   const total=ids.length;
@@ -5101,6 +5416,7 @@ function updateProjectCatalog(){
   renderActiveTags();
   syncFilterToggleHot();
   updateMiniCounts();
+  syncProjectTagMarquees();
 }
 function selectFilterChip(chip){
   const group=chip?.dataset.filter;
@@ -5165,25 +5481,50 @@ const TH={
   hero_cta:"ดูผลงาน", hero_cta2:"ติดต่อ", scroll:"เลื่อน",
   pr_eb:"ทะเบียนภารกิจ — ผลงานคัดสรร", pr_title:"ระบบและโปรเจกต์",
   pr_sub:"จัดลำดับโปรเจกต์ตามขนาดงาน เมกะนำเสนอวิสัยทัศน์ โปรเจกต์ขั้นสูงรองรับระบบซับซ้อน และมินิโปรเจกต์เป็นแค็ตตาล็อกที่ค้นหาได้แม้มีมากกว่าหนึ่งร้อยรายการ",
-  jump_mega:"เมกะโปรเจกต์", jump_mega_state:"โปรแกรมวิสัยทัศน์", jump_adv:"โปรเจกต์ขั้นสูง", jump_adv_state:"สงวนขีดความสามารถ", jump_mini:"มินิโปรเจกต์", jump_mini_state:"04 โปรเจกต์",
+  jump_mega:"เมกะโปรเจกต์", jump_mega_state:"โปรแกรมวิสัยทัศน์", jump_adv:"โปรเจกต์ขั้นสูง", jump_adv_state:"01 โปรเจกต์", jump_mini:"มินิโปรเจกต์", jump_mini_state:"04 โปรเจกต์",
   tier_mini:"03 // มินิโปรเจกต์", tier_active:"4 โปรเจกต์ · ใช้งานจริง 2 ระบบ",
   p1_class:"บันทึกรถจอดค้างคืน", p1_status:"ใช้งานจริง", p1_title:"ระบบบันทึกรถจอดค้างคืน ป.ป.ช.",
   p1_sub:"ระบบปฏิบัติงานสำหรับบันทึกรถที่จอดค้างคืนในอาคาร ป.ป.ช. และวิเคราะห์รายการที่พบซ้ำหรือจอดค้างหลายคืน",
   p2_class:"ระบบงานหนังสือราชการ", p2_status:"ใช้งานจริง", p2_title:"ระบบขอและจัดที่จอดรถจากหนังสือราชการแบบเบ็ดเสร็จ ป.ป.ช.",
   p2_sub:"ระบบงานเบ็ดเสร็จที่รับคำขอที่จอดรถจากหนังสือราชการ อนุมัติและจัดที่จอด มอบหมายงาน สร้างป้ายจอด ตรวจหลักฐาน และปิดงาน",
   explore:"ดูรายละเอียดระบบ", source:"ดูซอร์สโค้ด ↗", caseStudy:"อ่านกรณีศึกษา ↗", live:"เปิดระบบจริง ↗",
-  tier_adv:"02 // โปรเจกต์ขั้นสูง", tier_adv_st:"แนวคิดระบบ 4 แบบ",
+  tier_adv:"02 // โปรเจกต์ขั้นสูง", tier_adv_st:"ระบบควบคุมการถ่ายทอดสด",
+  race_name_first:"ระบบซ้อม",race_name_last:"ถ่ายทอดสด F1",race_reader_name:"ระบบซ้อมถ่ายทอดสด F1",
+  race_intro:"สลับกล้อง ตัดเข้ารีเพลย์ และขึ้นกราฟิกผลแข่งใน OBS ด้วยข้อมูลโมนาโก 2024",
+  race_open:"ดูวิดีโอตัวอย่าง",race_select:"ตัวอย่างซีน",race_more:"ดูเพิ่มอีก 4 ซีน",race_less:"แสดงน้อยลง",
+  "race_circuit-guide":"แนะนำสนาม",
+  "race_starting-grid":"กริดสตาร์ต",
+  "race_tracker":"ติดตามรถในสนาม",
+  "race_tyre-strategy":"กลยุทธ์ยาง",
+  "race_instant-replay":"รีเพลย์",
+  "race_chequered-flag":"ธงตาหมากรุก",
+  "race_podium-on-air":"โพเดียม",
+  race_back:"กลับ",race_demo:"ตัวอย่างการถ่ายทอดสด",race_length:"โมนาโก 2024 · 1 นาที 5 วินาที",
+  race_prev:"ก่อนหน้า",race_next:"ถัดไป",race_choose:"เลือกซีน (28)",
+  "race_unavailable":"โหลดวิดีโอไม่สำเร็จ ดูภาพจากห้องควบคุมด้านล่างได้",
+  "race_group_pre":"ก่อนออกสตาร์ต",
+  "race_group_race":"ช่วงแข่งและรีเพลย์",
+  "race_group_finish":"หลังเข้าเส้นชัย",
+  "race_group_feeds":"สัญญาณจากกล้อง",
+  "race_operator":"เบื้องหลัง",
+  "race_operator_em":"กราฟิกโพเดียม",
+  "race_studio":"หน้าจอของผู้ควบคุม",
+  "race_studio_copy":"สลับนักแข่งสองอันดับใน Podium Studio ชื่อ หมายเลข สีทีม และภาพประจำตัวจะย้ายไปพร้อมกัน",
+  race_replay_title:"ตัดเข้ารีเพลย์",
+  race_replay_detail:"ดูจังหวะเปลี่ยนจากกล้องสนามเป็นภาพย้อนหลัง ผู้กำกับเล่นภาพที่เพิ่งบันทึกด้วยความเร็วปกติหรือครึ่งหนึ่ง แล้วกด Back Live เพื่อกลับเข้าซีนกล้องเดิม",
+  "race_output":"ภาพที่ส่งให้ผู้ชม",
+  "race_output_copy":"เมื่อยืนยัน ทั้งสามอันดับจะขึ้นจอพร้อมกัน ภาพนี้ใช้ Whale-X เป็นอันดับหนึ่งสำหรับการซ้อม",
+  "race_timing":"ซ้อมจังหวะเปลี่ยนอันดับ",
+  "race_timing_copy":"ตารางอันดับสลับแสดงนักแข่ง 20 คน ผู้ควบคุมซ้อมจังหวะแซง เพิ่มโทษเวลา หรือย้อนการเปลี่ยนแปลงล่าสุดได้",
+  "race_remote":"สั่งตัดซีนจากมือถือ",
+  "race_remote_copy":"เลือกซีนถัดไปใน Preview แล้วกด TAKE เพื่อส่งขึ้น Program ผู้กำกับเห็นได้ว่าภาพไหนกำลังออกจอ",
+  "race_archive":"ระบบซ้อมถ่ายทอดสดอิสระจากข้อมูลการแข่งขันย้อนหลัง · OBS Studio, obs-websocket และ Bitfocus Companion",
+  "race_credits":"เครดิตภาพและข้อมูล ↗",
   tier_mega:"01 // เมกะโปรเจกต์", tier_mega_st:"โปรแกรมวิสัยทัศน์ · รอการปล่อยภารกิจแรก",
   mega1_chapter:"01 // จุดเริ่มต้น · โลก", mega1_title:"เมกะคือทิศทาง", mega1_sub:"เริ่มจากปัญหาจริงบนโลก แล้วสร้างระบบที่มีขอบเขตไกลกว่าทีมเดียว เวิร์กโฟลว์เดียว หรือช่วงเวลาเดียว",
   mega2_chapter:"02 // วิถีโคจร · ดวงจันทร์", mega2_title:"สร้างให้ไกลกว่าขีดจำกัดปัจจุบัน", mega2_sub:"เมกะโปรเจกต์ต้องรวมสถาปัตยกรรมจริงจัง โครงสร้างพื้นฐาน ระบบอัตโนมัติ ความทนทาน และแผนพัฒนาระยะยาว ไม่ใช่เพียงหน้าจอที่ใหญ่ขึ้น",
   mega3_chapter:"03 // ขอบฟ้าเหตุการณ์ · อนาคต", mega3_title:"ภารกิจแรกต้องคู่ควรกับขนาดนี้", mega3_sub:"พื้นที่นี้จะว่างไว้จนกว่าระบบหนึ่งจะแสดงความลึก ผลกระทบในโลกจริง และศักยภาพที่จะเติบโตต่อเนื่องหลายปี",
   mega_empty:"ยังไม่มีเมกะโปรเจกต์ · วิสัยทัศน์ทำงานอยู่", mega_swipe:"ลากหรือปัดในแนวนอน",
-  adv_class:"ระดับระบบขั้นสูง", advanced_title:"สะพานเชื่อมระหว่างผลิตภัณฑ์กับแพลตฟอร์ม", advanced_sub:"สงวนไว้สำหรับงานซับซ้อนปานกลางถึงสูงที่มีสถาปัตยกรรมกว้าง การเชื่อมต่อลึก ผู้ใช้หลายบทบาท และผลกระทบที่วัดได้ ขณะนี้ยังไม่มีโปรเจกต์ในระดับนี้",
-  adv_c1:"หลายเวิร์กโฟลว์", adv_c2:"การเชื่อมต่อลึก", adv_c3:"สเกลใช้งานจริง", adv_c4:"ผลกระทบที่วัดได้",
-  adv_ops_title:"ปฏิบัติการ",
-  adv_auto_title:"อัตโนมัติ",
-  adv_data_title:"ข้อมูล",
-  adv_services_title:"บริการ",
   catalog_search_label:"ค้นหาโปรเจกต์",
   catalog_show_filters:"แสดงตัวกรอง",
   catalog_hide_filters:"ซ่อนตัวกรอง",
@@ -5245,94 +5586,113 @@ nodes.forEach(n=>{ n.dataset.en=n.textContent; });
 $$('h2.split[data-i18n]').forEach(h=>{ if(!h.dataset.en) h.dataset.en=h.textContent.replace(/\s+/g,' ').trim(); });
 let lang=storage.get('bwx-lang','en');
 if(lang!=='th'&&lang!=='en') lang='en';
-const ADVANCED_CONCEPTS={
-  operations:{
-    code:'ADV-01', photo:'assets/images/advanced-operations.webp', imageId:'iss01-389-023', credit:'ISS · NASA',
-    title:['Integrated operations','ระบบปฏิบัติการบูรณาการ'],
-    summary:['Follow a request from intake and approval to execution and an audit record.','ติดตามคำขอตั้งแต่รับเรื่อง ผ่านการอนุมัติ ไปจนถึงการปฏิบัติงานและบันทึกผล'],
-    steps:[['Intake','รับเรื่อง'],['Review','ตรวจคำขอ'],['Execute','ปฏิบัติงาน'],['Record','บันทึกผล']]
-  },
-  automation:{
-    code:'ADV-02', photo:'assets/images/advanced-automation.webp', imageId:'iss071e418233', credit:'Canadarm2 / Cygnus · NASA',
-    title:['Automation & intelligence','ระบบอัตโนมัติและ AI'],
-    summary:['An agent proposes an action. The simulation waits for your approval before it runs.','เอเจนต์เสนอการทำงาน แล้วรอให้คุณอนุมัติก่อนจึงจะเริ่มขั้นตอนถัดไป'],
-    steps:[['Signal','รับสัญญาณ'],['Proposal','เสนอแผน'],['Human review','คนอนุมัติ'],['Run','ทำงาน']],
-    gate:2
-  },
-  data:{
-    code:'ADV-03', photo:'assets/images/advanced-data.webp', imageId:'GSFC_20171208_Archive_e000079', credit:'Webb · NASA/Goddard/Chris Gunn',
-    title:['Resilient data platform','แพลตฟอร์มข้อมูลที่กู้คืนได้'],
-    summary:['Validate incoming records, write a snapshot and restore a working copy from it.','ตรวจข้อมูลขาเข้า เก็บสำเนา ณ เวลานั้น แล้วใช้สำเนากู้คืนชุดข้อมูลที่พร้อมใช้งาน'],
-    steps:[['Ingest','รับข้อมูล'],['Validate','ตรวจสอบ'],['Snapshot','เก็บสำเนา'],['Restore','กู้คืน']]
-  },
-  services:{
-    code:'ADV-04', photo:'assets/images/advanced-services.webp', imageId:'PIA17793', credit:'Goldstone · NASA/JPL-Caltech',
-    title:['Secure service fabric','เครือข่ายบริการที่ปลอดภัย'],
-    summary:['A request reaches the service only after its identity and access policy have been checked.','คำขอจะไปถึงบริการได้เมื่อผ่านการยืนยันตัวตนและตรวจสิทธิ์ตามนโยบายแล้ว'],
-    steps:[['Request','ส่งคำขอ'],['Identity','ยืนยันตัวตน'],['Policy','ตรวจสิทธิ์'],['Service','เข้าบริการ']]
-  }
-};
-const advancedOptions=$$('[data-advanced]');
-const flowStations=$('#flowStations'),flowStatus=$('#flowStatus'),flowControl=$('#flowControl');
-const advancedPhoto=$('#advancedPhoto'),advancedCredit=$('#advancedCredit');
-let activeAdvanced='operations',flowStep=-1,flowTimer;
-function showFlowStep(index){
-  clearTimeout(flowTimer);
-  const concept=ADVANCED_CONCEPTS[activeAdvanced],thai=lang==='th';
-  flowStep=index;
-  Array.from(flowStations.children).forEach((station,i)=>{
-    station.classList.toggle('passed',i<index);
-    if(i===index)station.setAttribute('aria-current','step');else station.removeAttribute('aria-current');
-  });
-  const waiting=index===concept.gate,finished=index===concept.steps.length-1;
-  if(index<0){
-    flowStatus.textContent='';
-  }else{
-    const name=concept.steps[index][thai?1:0];
-    flowStatus.textContent=waiting?(thai?'รอให้คุณอนุมัติ':'Waiting for your approval')
-      :finished?(thai?'จบการจำลอง · ':'Simulation complete · ')+name
-      :(index+1)+' / '+concept.steps.length+' · '+name;
-  }
-  $('#flowAction').textContent=waiting?(thai?'อนุมัติขั้นตอน':'Approve step')
-    :index<0?(thai?'เริ่มจำลอง':'Run simulation'):(thai?'เริ่มใหม่':'Replay');
-  if(index>=0&&!waiting&&!finished)flowTimer=setTimeout(()=>showFlowStep(index+1),950);
-}
-flowControl.addEventListener('click',()=>{
-  const gate=ADVANCED_CONCEPTS[activeAdvanced].gate;
-  showFlowStep(flowStep===gate?flowStep+1:0);
+// Starts are taken from the OBS Scene Motion Selector, in seconds.
+const raceCues=[
+  [0,'Standby','เตรียมออกอากาศ'],[2.2,'Overture','เปิดรายการ'],[4.4,'Presentation','แนะนำรายการ'],
+  [6.6,'Two-way view','ภาพสองมุม'],[8.8,'Circuit guide','แนะนำสนาม'],[11,'Free practice','รอบฝึกซ้อม'],
+  [13.2,'Qualifying','รอบคัดเลือก'],[15.4,'Pole lap','รอบโพล'],[17.6,'Starting grid','กริดสตาร์ต'],
+  [19.8,'Formation lap','รอบฟอร์เมชัน'],[22,'Track camera','กล้องสนาม'],[24.2,'Harbour camera','กล้องท่าเรือ'],
+  [26.4,'Race tracker','ติดตามรถในสนาม'],[28.6,'Driver focus','ข้อมูลนักแข่ง'],[30.8,'Head to head','เทียบนักแข่ง'],
+  [33,'Pit lane','พิทเลน'],[35.2,'Pit stops','เวลาเข้าพิท'],[37.4,'Tyre strategy','กลยุทธ์ยาง'],
+  [39.6,'Race control','ข้อความจากกรรมการ'],[41.8,'Instant replay','รีเพลย์'],[44,'Intermission','พักรายการ'],
+  [46.2,'Chequered flag','ธงตาหมากรุก'],[48.4,'Classification','ผลการแข่งขัน'],[50.6,'Podium','โพเดียม'],
+  [56.4,'End credits','เครดิตท้ายรายการ'],[58.6,'A · Track','A · กล้องสนาม'],[60.8,'B · Aerial / studio','B · มุมสูง / สตูดิโอ'],[63,'C · Pit lane','C · พิทเลน']
+];
+const raceReader=$('#raceReader'),raceVideo=$('#raceVideo'),raceStrip=$('#raceStrip');
+const raceReplay=$('#raceReplay');
+raceVideo.addEventListener('play',()=>raceReplay.pause());
+raceReplay.addEventListener('play',()=>raceVideo.pause());
+const raceGroups=$$('[data-race-group]',raceReader);
+const raceChooseCue=$('#raceChooseCue'),racePrevCue=$('#racePrevCue'),raceNextCue=$('#raceNextCue');
+const raceMenuGroups=raceGroups.map(()=>{
+  const group=document.createElement('optgroup');
+  raceChooseCue.append(group);
+  return group;
 });
-function renderAdvanced(id=activeAdvanced,selected=false){
-  const concept=ADVANCED_CONCEPTS[id];if(!concept)return;
-  activeAdvanced=id;
-  const thai=lang==='th';
-  $('#advancedTitle').textContent=concept.title[thai?1:0];
-  $('#advancedKicker').textContent=concept.code+(thai?' // แนวคิด':' // CONCEPT');
-  $('#advancedSummary').textContent=concept.summary[thai?1:0];
-  if(advancedPhoto.firstElementChild.getAttribute('src')!==concept.photo){
-    const image=document.createElement('img');
-    image.alt='';image.src=concept.photo;
-    advancedPhoto.replaceChildren(image);
-  }
-  advancedCredit.href='https://images.nasa.gov/details/'+concept.imageId;
-  advancedCredit.textContent=concept.credit+' ↗';
-  flowStations.replaceChildren(...concept.steps.map(step=>{
-    const station=document.createElement('li');
-    station.textContent=step[thai?1:0];return station;
-  }));
-  showFlowStep(-1);
-  advancedOptions.forEach(option=>{
-    const active=option.dataset.advanced===id;
-    option.setAttribute('aria-pressed',String(active));
-  });
-  if(selected)setProjectLevel('advanced-projects');
+const raceStamp=seconds=>new Date(Math.floor(seconds)*1000).toISOString().slice(14,19);
+let raceIndex=0,racePending=null;
+function showRaceCue(index){
+  raceIndex=index;
+  const cue=raceCues[index];
+  $('#raceNow').textContent=cue[lang==='th'?2:1];
+  $('#raceTime').textContent=raceStamp(cue[0])+' / 01:05';
+  raceButtons.forEach((btn,i)=>btn.setAttribute('aria-current',String(i===index)));
+  racePrevCue.disabled=index===0;
+  raceNextCue.disabled=index===raceCues.length-1;
 }
-advancedOptions.forEach((option,index)=>{
-  option.addEventListener('click',()=>renderAdvanced(option.dataset.advanced,true));
-  option.addEventListener('keydown',event=>{
-    const move={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[event.key];
-    if(!move)return;event.preventDefault();const next=(index+move+advancedOptions.length)%advancedOptions.length;advancedOptions[next].focus();renderAdvanced(advancedOptions[next].dataset.advanced,false);
-  });
+function seekRaceCue(index){
+  const cue=raceCues[index];
+  if(!cue)return;
+  racePending=index;
+  if(raceVideo.readyState>=1){
+    raceVideo.currentTime=cue[0]+.04;
+    racePending=null;
+  }
+  showRaceCue(index);
+}
+const raceButtons=raceCues.map((cue,i)=>{
+  const button=document.createElement('button'),time=document.createElement('small'),name=document.createElement('span');
+  button.type='button';time.className='race-time';time.textContent=raceStamp(cue[0]);button.append(time,name);
+  const group=i<10?0:i<21?1:i<25?2:3;
+  raceGroups[group].append(button);
+  raceMenuGroups[group].append(new Option('',String(i)));
+  button.addEventListener('click',()=>seekRaceCue(i));
+  return button;
 });
+function translateRaceCues(){
+  raceButtons.forEach((btn,i)=>{
+    const cue=raceCues[i],name=cue[lang==='th'?2:1];
+    btn.lastElementChild.textContent=name;
+    raceChooseCue.options[i+1].textContent=raceStamp(cue[0])+' · '+name;
+  });
+  raceMenuGroups.forEach((group,i)=>{group.label=raceGroups[i].previousElementSibling.textContent;});
+  showRaceCue(raceIndex);
+}
+raceChooseCue.addEventListener('change',()=>{
+  if(raceChooseCue.value!=='')seekRaceCue(Number(raceChooseCue.value));
+  raceChooseCue.value='';
+});
+racePrevCue.addEventListener('click',()=>seekRaceCue(raceIndex-1));
+raceNextCue.addEventListener('click',()=>seekRaceCue(raceIndex+1));
+$('#raceMore').addEventListener('click',event=>{
+  const expanded=raceStrip.classList.toggle('is-expanded');
+  event.currentTarget.setAttribute('aria-expanded',String(expanded));
+});
+raceVideo.addEventListener('loadedmetadata',()=>{if(racePending!==null)seekRaceCue(racePending);});
+raceVideo.addEventListener('timeupdate',()=>{
+  if(racePending!==null||raceVideo.seeking)return;
+  const i=raceCues.findLastIndex(cue=>cue[0]<=raceVideo.currentTime);
+  if(i>=0&&i!==raceIndex)showRaceCue(i);
+});
+raceVideo.addEventListener('error',()=>{$('#raceMediaError').hidden=false;});
+function openRaceReel(shot,play){
+  const index=Number.isInteger(shot)&&raceCues[shot]?shot:0;
+  raceGroups.forEach(group=>{group.parentElement.open=group.contains(raceButtons[index]);});
+  if(!raceVideo.hasAttribute('src')||raceVideo.error){
+    $('#raceMediaError').hidden=true;
+    raceVideo.preload='metadata';
+    raceVideo.src=raceVideo.dataset.src;
+  }
+  seekRaceCue(index);
+  if(play)raceVideo.play().catch(()=>{ /* Native controls remain available when autoplay is blocked. */ });
+  raceReader.scrollTop=0;
+  $('#raceClose').focus({preventScroll:true});
+}
+$('#raceClose').addEventListener('click',closeProjectDialog);
+function syncRaceStrip(){
+  $('#raceStripPrev').disabled=raceStrip.scrollLeft<2;
+  $('#raceStripNext').disabled=raceStrip.scrollLeft+raceStrip.clientWidth>=raceStrip.scrollWidth-2;
+}
+for(const [id,direction] of [['#raceStripPrev',-1],['#raceStripNext',1]]){
+  $(id).addEventListener('click',()=>{
+    const step=raceStrip.children[1].offsetLeft-raceStrip.children[0].offsetLeft;
+    raceStrip.scrollBy({left:direction*step,behavior:RM?'instant':'smooth'});
+  });
+}
+raceStrip.addEventListener('scroll',syncRaceStrip,{passive:true});
+window.addEventListener('resize',syncRaceStrip,{passive:true});
+syncRaceStrip();
+
 const officeHistory=$('#officeHistory');
 let officeOpener=null;
 function updateOfficeTenure(){
@@ -5413,17 +5773,33 @@ function applyLang(){
   updatePatches();
   updateOfficeTenure();
   storage.set('bwx-lang',lang);
-  if(projectDialog?.open&&activeProject) renderProjectDialog();
-  renderAdvanced(activeAdvanced,false);
+  if(projectDialog?.open&&activeProject&&activeProject!=='f1RaceDay') renderProjectDialog();
+  translateRaceCues();
   updateMegaToggle();
   rebuildProjectCatalog();
 }
 applyLang();
 syncProjectRoute();
+function setPortfolioLanguage(next){
+  if((next!=='en'&&next!=='th')||next===lang)return;
+  lang=next;
+  applyLang();
+}
+import('./assets/whalex/guide.js').then(({initGuide})=>initGuide({
+  projects: PROJECTS,
+  setPortfolioLanguage,
+  openDossier(id,trigger){
+    history.pushState({projectDossier:id,projectSection:'reserved'},'','#project/'+id);
+    openProjectDialog(id,trigger);
+  },
+  showMobile(){
+    const index=PROJECTS[activeProject]?.gallery?.findIndex(shot=>shot.orientation==='portrait');
+    if(index>=0) projectGalleryTrack.children[index]?.scrollIntoView({behavior:'instant',block:'center',inline:'start'});
+  }
+}));
 $$('.lang-btn').forEach(b=>b.addEventListener('click',()=>{
-  lang=lang==='en'?'th':'en';
   document.body.classList.remove('lang-flash'); void document.body.offsetWidth;
-  document.body.classList.add('lang-flash'); applyLang();
+  document.body.classList.add('lang-flash'); setPortfolioLanguage(lang==='en'?'th':'en');
 }));
 
 })();
