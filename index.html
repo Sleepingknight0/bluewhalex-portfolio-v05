@@ -1673,7 +1673,7 @@ html[lang="th"] #log .log-title{letter-spacing:normal;line-height:1.16}
 }
 .log-stop:is(:hover,:focus-visible) .log-year{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
 .log-year{font:600 clamp(2rem,4.1vw,4.2rem)/1 var(--fd);letter-spacing:-.055em;color:var(--bone)}
-.log-present{font:500 .3em/1.2 var(--fm);letter-spacing:.04em;white-space:nowrap}
+.log-start-year{font:500 .3em/1.2 var(--fm);letter-spacing:.04em;white-space:nowrap}
 .log-phase{display:block;margin-top:.4rem;font-size:clamp(.88rem,1.3vw,1.2rem);line-height:1.4;color:var(--bone)}
 @media(prefers-reduced-motion:no-preference){
   .anim #log.in .log-stop::before{animation:log-ascent .85s var(--e-out) both}
@@ -1766,7 +1766,7 @@ html[lang="th"] #log .log-title{letter-spacing:normal;line-height:1.16}
   .log-stop{padding:.8rem .4rem 1rem .8rem;background:none}
   .log-stop:first-child{padding-inline-start:1.35rem;background:linear-gradient(var(--line2),var(--line2)) var(--node) 0/1px 100% no-repeat}
   .log-year{font-size:clamp(1.38rem,5.7vw,2.5rem)}
-  .log-present{display:block;font-size:.63rem;margin-top:.25rem}
+  .log-start-year{display:block;font-size:.63rem;margin-top:.25rem}
   .log-phase{font-size:.78rem}
   .log-chapters{display:block}
   .log-chapter{--inset:2rem;position:relative;scroll-margin-block-start:calc(var(--nav-h) + var(--safe-t) + 1rem);padding-top:1.25rem}
@@ -2985,7 +2985,7 @@ body.lang-flash main{animation:lang .3s ease}
          aria-label="Earthset on the Far Side, photo by NASA on Artemis II" data-aria-th="ภาพโลกลับขอบดวงจันทร์โดย NASA จากภารกิจ Artemis II">NASA / ARTEMIS II <span aria-hidden="true">↗</span></a>
       <nav class="log-route" aria-label="Career timeline" data-aria-th="ไทม์ไลน์อาชีพ">
         <a class="log-stop" href="#log-current">
-          <span class="log-year">2023 <span class="log-present" data-i18n="lg_present">– Now</span></span>
+          <span class="log-year"><span data-i18n="lg_present">NOW</span> <span class="log-start-year">– 2023</span></span>
           <span class="log-phase" data-i18n="lg_band_now">Current roles</span>
         </a>
         <a class="log-stop" href="#log-2023">
@@ -5681,7 +5681,7 @@ const TH={
   lg_eb:"บันทึกการบิน", lg_t:"เส้นทางอาชีพ",
   lg_intro:"ผมเริ่มจากงานกราฟิก วันนี้ผมสร้างเครื่องมือให้เพื่อนร่วมงานใช้จริง",
   lg_design:"กราฟิกดีไซน์", lg_comms:"กราฟิกและงานสื่อสาร",
-  lg_present:"– ปัจจุบัน",
+  lg_present:"ปัจจุบัน",
   lg_band_now:"บทบาทปัจจุบัน", lg_work_cli:"Universal AI CLI Launcher", lg_work_parking:"ระบบขอและจัดที่จอดรถ",
   lg_free_n:"Freelance Tech · Self-Employed",
   lg_nacc_n:"ป.ป.ช.",
