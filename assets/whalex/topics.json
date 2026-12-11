@@ -164,11 +164,11 @@
   "career": {
     "en": [
       "Career & Flight Log",
-      "Graphic design freelance work (2021–2025), NACC communications internship (2023), then freelance technical operations and the NACC Investigator role (2025–present)."
+      "Kittiphum freelanced in graphic design (2021–2025) and interned at NANO Studio24 and the NACC in 2023. He has worked part-time at NANO Studio24 since July 2023 and added freelance technical operations and an NACC Investigator role in 2025."
     ],
     "th": [
       "ประวัติการทำงาน",
-      "กราฟิกดีไซน์ฟรีแลนซ์ช่วง 2021–2025 ฝึกงานสื่อสารองค์กรที่ ป.ป.ช. ในปี 2023 และตั้งแต่ 2025 ทำงานเป็นเจ้าหน้าที่สืบสวนควบคู่กับงานฟรีแลนซ์สายเทคครับ"
+      "กิตติภูมิทำกราฟิกฟรีแลนซ์ช่วง 2021–2025 และฝึกงานที่ NANO Studio24 กับสำนักงาน ป.ป.ช. ในปี 2023 เริ่มทำพาร์ตไทม์ที่สตูดิโอในเดือนกรกฎาคม 2023 และในปี 2025 เริ่มงานเจ้าหน้าที่สืบสวนกับงานฟรีแลนซ์สายเทคครับ"
     ],
     "source": "#log",
     "intent": "Full career timeline and transition from design to technology."
@@ -225,11 +225,11 @@
   "work": {
     "en": [
       "Work history",
-      "BlueWhaleX works as an Investigator (Comm. & Special Affairs) at the Office of the NACC in Nonthaburi since July 2025, alongside freelance tech work."
+      "BlueWhaleX works as an Investigator (Communications & Special Affairs) at the NACC in Nonthaburi (since July 2025), as a Creative & Production Generalist Part-time at NANO Studio24 (since July 2023), and in freelance tech."
     ],
     "th": [
       "งานปัจจุบัน",
-      "ปัจจุบัน BlueWhaleX ทำงานเป็นเจ้าหน้าที่สืบสวน — สื่อสารและกิจการพิเศษ ที่สำนักงาน ป.ป.ช. ประจำจังหวัดนนทบุรี (ตั้งแต่ ก.ค. 2025) ควบคู่กับงานฟรีแลนซ์สายเทคครับ"
+      "ปัจจุบันเป็นเจ้าหน้าที่สืบสวนด้านสื่อสารและกิจการพิเศษที่สำนักงาน ป.ป.ช. นนทบุรี (ตั้งแต่ ก.ค. 2025) ทำงานพาร์ตไทม์ด้านครีเอทีฟและโปรดักชันที่ NANO Studio24 (ตั้งแต่ ก.ค. 2023) และรับงานฟรีแลนซ์สายเทคครับ"
     ],
     "source": "#log-current",
     "intent": "Current job, exact employer, office location/title or July 2025 start date."
@@ -310,15 +310,15 @@
   },
   "internship": {
     "en": [
-      "NACC internship",
-      "Kittiphum spent three months designing graphics for the NACC corporate communications team. The flight log places the internship in Feb–Jun 2023."
+      "Internships",
+      "In 2023 Kittiphum interned at NANO Studio24 (March–June) and designed graphics for the NACC communications team (three months within February–June)."
     ],
     "th": [
-      "ฝึกงาน ป.ป.ช.",
-      "กิตติภูมิฝึกงานออกแบบกราฟิกกับทีมสื่อสารองค์กรของสำนักงาน ป.ป.ช. 3 เดือน พอร์ตระบุช่วง ก.พ.–มิ.ย. 2023 ครับ"
+      "ประวัติฝึกงาน",
+      "ในปี 2023 กิตติภูมิฝึกงานที่ NANO Studio24 ช่วง มี.ค.–มิ.ย. และฝึกออกแบบกราฟิกกับทีมสื่อสารองค์กรของสำนักงาน ป.ป.ช. เป็นเวลา 3 เดือนในช่วง ก.พ.–มิ.ย. ครับ"
     ],
     "source": "#log-2023",
-    "intent": "Internship location, dates, duration and duties."
+    "intent": "General questions about internships across both employers. For a specific studio or office choose its named work history."
   },
   "techWork": {
     "en": [
@@ -344,14 +344,26 @@
     "source": "#log",
     "intent": "Both internship and employment at the NACC, when he started there, or what he built at the office."
   },
+  "nanoStudio24": {
+    "en": [
+      "NANO Studio24",
+      "Kittiphum interned at NANO Studio24 from March to June 2023. Since July 2023, his role there has been Creative & Production Generalist Part-time."
+    ],
+    "th": [
+      "ประวัติที่ NANO Studio24",
+      "กิตติภูมิฝึกงานที่ NANO Studio24 ตั้งแต่มีนาคมถึงมิถุนายน 2023 และทำงานในตำแหน่ง Creative & Production Generalist Part-time ตั้งแต่กรกฎาคม 2023 จนถึงปัจจุบันครับ"
+    ],
+    "source": "#nano-studio24",
+    "intent": "NANO Studio24 studio internship dates, part-time creative and production work, job title or start year at the studio."
+  },
   "missionPatches": {
     "en": [
       "Mission Patches",
-      "Mission Patches presents freelance graphic design (2021–2025), software development (2025–present), the current NACC office and selected work as mission badges."
+      "Mission Patches covers freelance graphic design, software development, roles at NANO Studio24 and the NACC, and selected projects. Open either employer’s badge for the internship and current role."
     ],
     "th": [
       "Mission Patches",
-      "Mission Patches ใช้ตราภารกิจแสดงงานกราฟิกฟรีแลนซ์ (2021–2025) งานพัฒนาซอฟต์แวร์ (2025–ปัจจุบัน) สำนักงาน ป.ป.ช. และผลงานที่คัดไว้ครับ"
+      "Mission Patches รวมเบจงานกราฟิกฟรีแลนซ์ งานพัฒนาซอฟต์แวร์ และผลงานที่คัดไว้ กดเบจ NANO Studio24 หรือสำนักงาน ป.ป.ช. เพื่อดูช่วงฝึกงานและตำแหน่งปัจจุบันได้ครับ"
     ],
     "source": "#specs",
     "intent": "Mission patch badges, what the patch section shows, or timeline badges."
