@@ -294,7 +294,7 @@ export async function initGuide({projects,openDossier,showMobile,setPortfolioLan
     if(spoken){note(answer()+(pending?' '+t('Open this project?','เปิดดูโปรเจกต์นี้ไหมครับ?'):''));return speak(id,responseLang());}
   }
   const aliases={
-    f1RaceDay:/^(?:f1 race day(?: full)?|monaco 2024|podium studio|โปรเจกต์\s*(?:obs|f1)|ระบบซ้อมถ่ายทอดสด)[?？]?$/i,
+    f1RaceDay:/^(?:f1 broadcast rehearsal|f1 race day(?: full)?|monaco 2024|podium studio|โปรเจกต์\s*(?:obs|f1)|ระบบซ้อมถ่ายทอดสด(?:\s*f1)?)[?？]?$/i,
     name:/^(?:เจ้าของ\s*(?:เว็บ(?:ไซต์)?(?:นี้)?|พอร์ต(?:โฟลิโอ)?|portfolio|(?:bluewhalex|whalex))\s*(?:มี)?ชื่อ(?:จริง|เต็ม)?(?:ว่า)?(?:อะไร|อะไรเหรอ|อะไรนะ|ใคร)|ใคร(?:เป็นเจ้าของ|ทำ|สร้าง)(?:เว็บ(?:นี้)?|พอร์ต(?:นี้)?|portfolio)|(?:ชื่อจริง|ชื่อเต็ม)(?:ของ)?\s*(?:bluewhalex|เจ้าของ(?:เว็บ|พอร์ต))?(?:คือ|ชื่อว่า)?(?:อะไร)?|(?:what(?: is|'s) (?:the (?:website|site|portfolio) owner(?:'s|’s) (?:full |real )?name|(?:bluewhalex|kittiphum)(?:'s|’s) (?:full |real )?name)|who (?:owns|built|made) (?:this|the) (?:site|website|portfolio)))(?:\s*(?:ครับ|คะ|ค่ะ))?[?？.]*$/iu,
     overnight:/^(?:overnight parking(?: log)?|nacc overnight parking log|บันทึกรถจอดค้างคืน|รถจอดค้างคืน|ระบบรถจอดค้างคืน)[?？]?$/i,
     parking:/^(?:parking requests?|parking allocation|nacc official-letter parking.*|จัดสรรที่จอด|ระบบขอจัดสรรที่จอด|ระบบขอและจัดที่จอดรถ.*)[?？]?$/i,

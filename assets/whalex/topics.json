@@ -201,11 +201,11 @@
   "allProjects": {
     "en": [
       "All Published Projects",
-      "The first Advanced Project is F1 Race Day Full. The six Mini Projects include two NACC parking systems, Starlink 3D Explainer, Chess Vision Assistant, Universal AI CLI Launcher and AI-RC Mission Control."
+      "The first Advanced Project is F1 Broadcast Rehearsal. The six Mini Projects include two NACC parking systems, Starlink 3D Explainer, Chess Vision Assistant, Universal AI CLI Launcher and AI-RC Mission Control."
     ],
     "th": [
       "ผลงานทั้งหมดในพอร์ต",
-      "โปรเจกต์ขั้นสูงชิ้นแรกคือ F1 Race Day Full ส่วนมินิโปรเจกต์ 6 ชิ้นมีระบบจอดรถ ป.ป.ช. 2 ระบบ, Starlink 3D Explainer, Chess Vision Assistant, Universal AI CLI Launcher และ AI-RC Mission Control ครับ"
+      "โปรเจกต์ขั้นสูงชิ้นแรกคือระบบซ้อมถ่ายทอดสด F1 ส่วนมินิโปรเจกต์ 6 ชิ้นมีระบบจอดรถ ป.ป.ช. 2 ระบบ, Starlink 3D Explainer, Chess Vision Assistant, Universal AI CLI Launcher และ AI-RC Mission Control ครับ"
     ],
     "source": "#advanced-projects",
     "intent": "List all portfolio projects across the Advanced and Mini sections."
@@ -369,22 +369,22 @@
     "intent": "Mega Projects vision, criteria, or whether a Mega Project exists."
   },
   "f1RaceDay": {
-    "en": ["F1 Race Day Full", "BlueWhaleX built an OBS broadcast rehearsal around the 2024 Monaco Grand Prix, with camera switching, instant replay and an editable podium."],
-    "th": ["F1 Race Day Full", "BlueWhaleX ทำระบบซ้อมถ่ายทอดสดโมนาโกกรังด์ปรีซ์ 2024 ด้วย OBS สลับกล้อง เล่นรีเพลย์ และแก้อันดับบนโพเดียมได้ครับ"],
+    "en": ["F1 Broadcast Rehearsal", "BlueWhaleX built an OBS system to rehearse camera cuts, replays and race graphics using Monaco 2024 data."],
+    "th": ["ระบบซ้อมถ่ายทอดสด F1", "BlueWhaleX ใช้ OBS ซ้อมสลับกล้อง ตัดเข้ารีเพลย์ และขึ้นกราฟิกผลแข่งด้วยข้อมูลโมนาโก 2024 ครับ"],
     "project": "f1RaceDay",
     "stack": {"en":"OBS Studio, Node.js, obs-websocket and Bitfocus Companion connect the show controls and mobile deck.","th":"ใช้ OBS Studio, Node.js, obs-websocket และ Bitfocus Companion เชื่อมระบบควบคุมรายการกับมือถือครับ"},
     "details": {"en":"Edit the top three in Podium Studio, publish the approved graphic, then preview and take the scene from the mobile Race Director.","th":"แก้สามอันดับใน Podium Studio ยืนยันกราฟิก แล้วเลือกซีนใน Preview และกด TAKE จากมือถือเพื่อส่งขึ้นจอครับ"},
     "status": {"en":"An independent rehearsal based on historical data. The installed OBS collection has 29 scenes, three camera inputs and seven stinger styles.","th":"เป็นโปรเจกต์ซ้อมถ่ายทอดสดจากข้อมูลย้อนหลัง ชุดที่ติดตั้งมี 29 ซีน รับภาพจากกล้อง 3 ช่อง และมีทรานซิชัน 7 แบบครับ"},
-    "intent": "F1 Race Day Full, Monaco 2024, the OBS project, Podium Studio or mobile Race Director."
+    "intent": "F1 Broadcast Rehearsal (formerly F1 Race Day Full), Monaco 2024, the OBS project, Podium Studio or mobile Race Director."
   },
   "advanced": {
     "en": [
       "Advanced Projects",
-      "F1 Race Day Full is the first Advanced Project. Explore the 28-scene OBS reel and see how the operator publishes the podium and cues the next shot from a phone."
+      "F1 Broadcast Rehearsal is the first Advanced Project. Explore the 28-scene OBS reel and see how the operator publishes the podium and cues the next shot from a phone."
     ],
     "th": [
       "โปรเจกต์ขั้นสูง",
-      "โปรเจกต์ขั้นสูงชิ้นแรกคือ F1 Race Day Full ดูวิดีโอ OBS ที่เลือกได้ 28 ซีน รวมถึงเบื้องหลังการจัดโพเดียมและการสั่งตัดภาพจากมือถือครับ"
+      "โปรเจกต์ขั้นสูงชิ้นแรกคือระบบซ้อมถ่ายทอดสด F1 ดูวิดีโอ OBS ที่เลือกได้ 28 ซีน รวมถึงเบื้องหลังการจัดโพเดียมและการสั่งตัดภาพจากมือถือครับ"
     ],
     "source": "#advanced-projects",
     "intent": "First Advanced Project, Monaco broadcast case study, and scenes available in its reel."
