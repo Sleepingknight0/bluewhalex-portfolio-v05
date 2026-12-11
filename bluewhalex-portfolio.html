@@ -2287,6 +2287,47 @@ html:has(.office-dialog[open]){overflow:hidden}
 .office-timeline li>p:not([class]){color:#b9babc;font-size:.96rem;line-height:1.55}
 .office-tenure{margin-top:.4rem;color:#e3c989;font-size:.94rem}
 .office-source{margin:0 clamp(1.1rem,5vw,2.65rem) 1rem;display:inline-flex;align-items:center;min-height:44px;gap:.4rem;color:var(--bone);text-decoration:underline;text-underline-offset:.2em}
+#nanoHistory{--studio-inset:clamp(1rem,3.5vw,2.25rem);width:min(59rem,calc(100% - 1.25rem));border-color:#485359;background:#101417}
+#nanoHistory .office-head{padding:.85rem 3.2rem .85rem var(--studio-inset);border-bottom:1px solid #384044;background:#151a1e}
+#nanoHistory .office-head img{width:clamp(3.4rem,7vw,4.4rem)}
+#nanoHistory .office-label{color:#b8c9d2}
+#nanoHistory .office-head h2{font-size:clamp(1.4rem,3.5vw,2rem)}
+#nanoHistory .office-timeline{padding-inline:var(--studio-inset)}
+#nanoHistory .office-source{margin-inline:var(--studio-inset)}
+#nano-studio-patch{scroll-margin-top:calc(var(--nav-h) + 1rem)}
+.studio-gallery{padding:clamp(1rem,3vw,1.8rem) var(--studio-inset) 1rem;border-bottom:1px solid var(--line2)}
+.studio-gallery h3{margin:0;font:600 clamp(1.65rem,4.4vw,3rem)/1.16 var(--fd);letter-spacing:-.04em}
+.studio-note{color:var(--mist);margin:.4rem 0 1rem;max-width:65ch;font-size:.93rem;line-height:1.55}
+.studio-strip{--gap:.85rem;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#576469 transparent;padding:4px 0 .65rem;position:relative}
+.studio-roll{display:flex;gap:var(--gap);flex:none;padding-right:var(--gap);position:relative}
+.studio-shot{display:block;flex:none;width:clamp(9rem,calc(var(--ratio) * clamp(9.8rem,25vw,13.6rem)),21rem);text-align:start;align-self:flex-start;border:0;padding:0;color:var(--bone);background:none;font:inherit;cursor:zoom-in}
+.studio-shot img{display:block;width:100%;height:clamp(9.8rem,25vw,13.6rem);object-fit:contain;background:#090c0e;border:1px solid #3c4347}
+.studio-shot time,.studio-view-meta{display:block;color:#a4b8c2;font:500 .71rem/1.5 var(--fm);font-variant-numeric:tabular-nums}
+.studio-shot time{margin:.55rem 0 .12rem}
+.studio-shot strong{display:block;font:550 .95rem/1.35 var(--fd)}
+.studio-shot:is(:hover,:focus-visible) img{border-color:#b5cbd4}
+.studio-shot:focus-visible{outline-offset:-2px}
+.studio-tools,.studio-years,.studio-controls{display:flex;align-items:center;gap:.3rem}
+.studio-tools{justify-content:space-between;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 0}
+.studio-tools button,.studio-view-nav button{min-width:44px;min-height:44px;background:transparent;color:var(--mist);border:1px solid transparent;font:500 .78rem/1 var(--fm);cursor:pointer}
+.studio-years button{padding-inline:.45rem;border-bottom-color:var(--line2)}
+.studio-years button[aria-current="date"]{border-bottom-color:#bad6e2;color:#ecf5f9}
+.studio-controls button,.studio-view-nav button{border:1px solid var(--line2);border-radius:50%;font-size:1.1rem;color:var(--bone)}
+.studio-tools button:hover,.studio-view-nav button:hover{color:white;background:#242d33}
+.studio-view{width:min(56rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);margin:auto;padding:0;color:var(--bone);background:#101417;border:1px solid #485359}
+.studio-view::backdrop{background:#040607eb}
+.studio-view figure{margin:0}
+.studio-view-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem .5rem .35rem 1rem;border-bottom:1px solid var(--line2)}
+.studio-view-top button{background:none;border:0;color:var(--bone);width:44px;height:44px;font-size:1.65rem;cursor:pointer}
+.studio-full{display:block;background:#080a0b;width:100%;height:min(66dvh,42rem);object-fit:contain}
+.studio-view-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-top:1px solid var(--line2)}
+.studio-view-foot strong{display:block;font:600 clamp(1rem,2.8vw,1.4rem)/1.4 var(--fd)}
+.studio-view-nav{display:flex;flex:none;gap:.35rem}
+@media(min-width:641px){
+  #nanoHistory .office-timeline{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-block:1.25rem}
+  #nanoHistory .office-timeline li+li{margin:0}
+  #nanoHistory .office-timeline li:first-child::after{display:none}
+}
 html[lang="th"] :is(.office-name,.office-head h2){line-height:1.4}
 html[lang="th"] .office-label{letter-spacing:normal}
 .dossier-kicker{font-family:var(--fm);font-size:.68rem;letter-spacing:.17em;color:#c2c3c5;text-transform:uppercase;margin-bottom:.55rem}
@@ -2887,12 +2928,12 @@ body.lang-flash main{animation:lang .3s ease}
           <span class="office-cta"><span data-i18n="office_view">View work history</span> <span aria-hidden="true">↗</span></span>
         </span>
       </button>
-      <button class="career-patch office-patch" type="button" data-office-history aria-haspopup="dialog" aria-controls="nanoHistory">
+      <button class="career-patch office-patch" id="nano-studio-patch" type="button" data-office-history aria-haspopup="dialog" aria-controls="nanoHistory">
         <img src="assets/images/nano-studio24-patch.webp" alt="" width="400" height="400" loading="lazy">
         <span class="office-patch-copy">
           <span class="patch-dates" data-i18n="nano_dates">Part-time · Jul 2023–present</span>
           <strong class="office-name">NANO Studio24</strong>
-          <span class="office-cta"><span data-i18n="office_view">View work history</span> <span aria-hidden="true">↗</span></span>
+          <span class="office-cta"><span data-i18n="nano_view">View work &amp; history</span> <span aria-hidden="true">↗</span></span>
         </span>
       </button>
     </div>
@@ -2988,7 +3029,7 @@ body.lang-flash main{animation:lang .3s ease}
             <p class="log-date"><time datetime="2023-07" data-i18n="nano_jul">Jul 2023</time> <span data-i18n="patch_present">– present</span></p>
             <h4 class="log-role" lang="en">Creative &amp; Production Generalist Part-time</h4>
             <p class="log-place">
-              <button type="button" class="log-office" data-office-history aria-haspopup="dialog" aria-controls="nanoHistory" aria-label="View NANO Studio24 work history" data-aria-th="ดูประวัติการทำงานที่ NANO Studio24">
+              <button type="button" class="log-office" data-office-history aria-haspopup="dialog" aria-controls="nanoHistory" aria-label="View NANO Studio24 work and history" data-aria-th="ดูผลงานและประวัติการทำงานที่ NANO Studio24">
                 <img src="assets/images/nano-studio24-patch.webp" alt="" width="36" height="36" loading="lazy">
                 <span>NANO Studio24</span><span aria-hidden="true">↗</span>
               </button>
@@ -3012,7 +3053,7 @@ body.lang-flash main{animation:lang .3s ease}
             <p class="log-date"><time datetime="2023-03" data-i18n="nano_mar">Mar</time> – <time datetime="2023-06" data-i18n="office_jun">Jun 2023</time></p>
             <h4 class="log-role" data-i18n="nano_intern">Studio intern</h4>
             <p class="log-place">
-              <button type="button" class="log-office" data-office-history aria-haspopup="dialog" aria-controls="nanoHistory" aria-label="View NANO Studio24 work history" data-aria-th="ดูประวัติการทำงานที่ NANO Studio24">
+              <button type="button" class="log-office" data-office-history aria-haspopup="dialog" aria-controls="nanoHistory" aria-label="View NANO Studio24 work and history" data-aria-th="ดูผลงานและประวัติการทำงานที่ NANO Studio24">
                 <img src="assets/images/nano-studio24-patch.webp" alt="" width="36" height="36" loading="lazy">
                 <span>NANO Studio24</span><span aria-hidden="true">↗</span>
               </button>
@@ -3242,6 +3283,19 @@ body.lang-flash main{animation:lang .3s ease}
         <h2 id="nanoTitle">NANO Studio24</h2>
       </div>
     </header>
+    <div class="studio-gallery" role="region" aria-labelledby="studioWorkTitle">
+      <h3 id="studioWorkTitle" data-i18n="studio_work">Selected studio work</h3>
+      <p class="studio-note" data-i18n="studio_note">I can share about 20% of my work with the studio. These examples are ordered by the date they appeared on the studio’s page.</p>
+      <div class="studio-strip" id="studioStrip" role="group" aria-label="Studio work by publication date" data-aria-th="ตัวอย่างผลงานเรียงตามวันที่เผยแพร่"></div>
+      <div class="studio-tools">
+        <div class="studio-years" id="studioYears" role="group" aria-label="Jump to year" data-aria-th="เลือกปีที่เผยแพร่"></div>
+        <div class="studio-controls">
+          <button type="button" id="studioBack" aria-label="Previous work" data-aria-th="ผลงานก่อนหน้า">←</button>
+          <button type="button" id="studioPlay" aria-label="Pause gallery">Ⅱ</button>
+          <button type="button" id="studioNext" aria-label="Next work" data-aria-th="ผลงานถัดไป">→</button>
+        </div>
+      </div>
+    </div>
     <ol class="office-timeline" reversed>
       <li class="office-current"><p class="office-label" data-i18n="office_current">Current role</p>
         <p class="office-period"><time datetime="2023-07" data-i18n="nano_jul">Jul 2023</time> – <span data-i18n="office_present">present</span></p>
@@ -3254,6 +3308,23 @@ body.lang-flash main{animation:lang .3s ease}
     </ol>
     <a class="office-source" href="https://www.facebook.com/share/1FM58T1Exp/" target="_blank" rel="noopener noreferrer"><span data-i18n="nano_facebook">NANO Studio24 on Facebook</span><span aria-hidden="true">↗</span></a>
   </div>
+</dialog>
+
+<dialog class="studio-view" id="studioViewer" aria-labelledby="studioViewTitle">
+  <div class="studio-view-top">
+    <span class="studio-view-meta" id="studioCount"></span>
+    <form method="dialog"><button type="submit" autofocus aria-label="Close image" data-aria-th="ปิดภาพ">×</button></form>
+  </div>
+  <figure>
+    <img class="studio-full" id="studioFull" alt="">
+    <figcaption class="studio-view-foot">
+      <div aria-live="polite"><time class="studio-view-meta" id="studioViewDate"></time><strong id="studioViewTitle"></strong></div>
+      <div class="studio-view-nav">
+        <button type="button" id="studioViewBack" aria-label="Previous image" data-aria-th="ภาพก่อนหน้า">←</button>
+        <button type="button" id="studioViewNext" aria-label="Next image" data-aria-th="ภาพถัดไป">→</button>
+      </div>
+    </figcaption>
+  </figure>
 </dialog>
 
 <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
@@ -5520,6 +5591,8 @@ document.addEventListener('keydown',e=>{
 
 /* i18n */
 const TH={
+  nano_view:"ดูผลงานและประวัติ",studio_work:"ตัวอย่างผลงานสตูดิโอ",
+  studio_note:"ผลงานที่เผยแพร่ได้มีประมาณ 20% ของงานทั้งหมดที่ทำกับสตูดิโอ ตัวอย่างเหล่านี้เรียงตามวันที่ลงเพจ",
   nano_dates:"พาร์ตไทม์ · ก.ค. 2023–ปัจจุบัน",nano_jul:"ก.ค. 2023",nano_mar:"มี.ค.",nano_intern:"นักศึกษาฝึกงานที่สตูดิโอ",nano_facebook:"ดูเพจ NANO Studio24 บน Facebook",
   office_affiliation:"สำนักงานปัจจุบัน",office_title:"สำนักงาน ป.ป.ช.",office_view:"ดูประวัติการทำงาน",
   office_history:"ประวัติการทำงาน",office_current:"งานปัจจุบัน",office_start:"ก.ค. 2025",office_present:"ปัจจุบัน",
@@ -5747,6 +5820,150 @@ raceStrip.addEventListener('scroll',syncRaceStrip,{passive:true});
 window.addEventListener('resize',syncRaceStrip,{passive:true});
 syncRaceStrip();
 
+// Studio samples are ordered by the publication dates on the Facebook posts.
+const studioWorks=[
+  {date:'2024-10-22',file:'yourclinic-october',ratio:1.000,en:'YourClinic 10.10 campaign',th:'แคมเปญ 10.10 ของ YourClinic'},
+  {date:'2024-11-20',file:'clinic-social',ratio:1.000,en:'Clinic social campaign',th:'ชุดกราฟิกโซเชียลสำหรับคลินิก'},
+  {date:'2024-12-14',file:'soft-power',ratio:1.000,en:'Soft Power programme graphics',th:'ชุดสื่อโครงการ Soft Power'},
+  {date:'2024-12-21',file:'december-social',ratio:1.000,en:'December social ads',th:'ชุดโฆษณาโซเชียลประจำเดือนธันวาคม'},
+  {date:'2025-05-19',file:'cooperative-label',ratio:0.800,en:'Thai cooperatives anniversary label',th:'สติกเกอร์ 110 ปี สหกรณ์ไทย'},
+  {date:'2025-05-26',file:'programme-poster',ratio:0.800,en:'Programme recruitment poster',th:'โปสเตอร์ประชาสัมพันธ์หลักสูตร'},
+  {date:'2025-06-16',file:'agriculture-guide',ratio:1.000,en:'Agricultural extension handbook',th:'คู่มือส่งเสริมการเกษตร'},
+  {date:'2025-06-23',file:'cooperative-expo',ratio:0.800,en:'Cooperative Expo partner poster',th:'โปสเตอร์เครือข่ายสหกรณ์'},
+  {date:'2025-07-20',file:'legacy-of-smiles',ratio:1.500,en:'Legacy of Smiles backdrop',th:'ฉากถ่ายภาพ Legacy of Smiles'},
+  {date:'2025-07-28',file:'dental-care',ratio:1.500,en:'Early childhood dental care guide',th:'หนังสือดูแลสุขภาพฟันเด็กปฐมวัย'},
+  {date:'2025-11-30',file:'digital-framework',ratio:1.000,en:'Digital policy publication',th:'หนังสือกรอบนโยบายดิจิทัล'},
+  {date:'2026-04-05',file:'expo-activities',ratio:0.805,en:'Cooperative Expo activities poster',th:'โปสเตอร์กิจกรรม Cooperative Expo'},
+  {date:'2026-04-19',file:'run-coop-110',ratio:1.000,en:'RUN COOP 110 medal',th:'เหรียญวิ่ง RUN COOP 110'},
+  {date:'2026-05-17',file:'sacit-led',ratio:1.000,en:'SACIT LED stage backdrop',th:'ฉากเวที LED งาน SACIT'},
+  {date:'2026-06-14',file:'craft-signage',ratio:1.776,en:'The Legacy of Thai Craft signage',th:'ป้ายนิทรรศการ The Legacy of Thai Craft'},
+  {date:'2026-10-11',file:'illustrated-book',ratio:1.000,en:'Illustrated publication layout',th:'การจัดหน้าเล่มหนังสือภาพประกอบ'}
+];
+const studioDialog=$('#nanoHistory'), studioViewer=$('#studioViewer'), studioStrip=$('#studioStrip');
+const studioBase='assets/images/nano-studio24/';
+let studioPaused=RM, studioFrame=0, studioHover=false, studioYear='', studioLang='', studioIndex=0;
+function formatStudioDate(date){
+  return new Intl.DateTimeFormat(lang==='th'?'th-TH-u-ca-gregory':'en-GB',{
+    day:'numeric',month:'short',year:'numeric',timeZone:'UTC'
+  }).format(new Date(date+'T12:00:00Z'));
+}
+function markStudioYear(){
+  const roll=studioStrip.firstElementChild;
+  if(!roll||!roll.offsetWidth) return;
+  // Both rolls are identical, so moving by one complete roll preserves the frame.
+  if(studioStrip.scrollLeft>=roll.offsetWidth) studioStrip.scrollLeft-=roll.offsetWidth;
+  const index=studioLeadingIndex();
+  const year=studioWorks[index].date.slice(0,4);
+  if(year===studioYear) return;
+  studioYear=year;
+  for(const button of $('#studioYears').children){
+    if(button.textContent===year) button.setAttribute('aria-current','date');
+    else button.removeAttribute('aria-current');
+  }
+}
+function studioLeadingIndex(){
+  const shots=Array.from(studioStrip.firstElementChild.children);
+  const next=shots.findIndex(shot=>shot.offsetLeft>studioStrip.scrollLeft+2);
+  return next===-1?shots.length-1:Math.max(0,next-1);
+}
+function syncStudioMotion(){
+  cancelAnimationFrame(studioFrame);
+  const play=$('#studioPlay');
+  play.textContent=studioPaused?'▶':'Ⅱ';
+  play.setAttribute('aria-label',studioPaused?(lang==='th'?'เล่นแถบภาพ':'Play gallery'):(lang==='th'?'หยุดแถบภาพ':'Pause gallery'));
+  if(studioPaused||studioHover||document.hidden||!studioDialog.open||studioViewer.open||studioStrip.contains(document.activeElement)) return;
+  let last=0, remainder=0;
+  function tick(now){
+    if(last) remainder+=Math.min(now-last,60)*.029;
+    last=now;
+    const pixels=Math.floor(remainder);
+    if(pixels){studioStrip.scrollLeft+=pixels; remainder-=pixels;}
+    studioFrame=requestAnimationFrame(tick);
+  }
+  studioFrame=requestAnimationFrame(tick);
+}
+function pauseStudio(){
+  studioPaused=true;
+  syncStudioMotion();
+}
+function goToStudioWork(index){
+  pauseStudio();
+  const target=(index+studioWorks.length)%studioWorks.length;
+  studioStrip.scrollLeft=studioStrip.firstElementChild.children[target].offsetLeft;
+  markStudioYear();
+}
+function prepareStudioGallery(){
+  if(studioLang!==lang){
+    const roll=document.createElement('div'), years=$('#studioYears');
+    roll.className='studio-roll';
+    years.replaceChildren();
+    for(const [i,work] of studioWorks.entries()){
+      const shot=document.createElement('button');
+      shot.type='button';shot.className='studio-shot';shot.dataset.index=i;
+      shot.setAttribute('aria-haspopup','dialog');shot.setAttribute('aria-controls','studioViewer');
+      shot.style.setProperty('--ratio',work.ratio);
+      const image=document.createElement('img');
+      image.src=studioBase+work.file+'-thumb.webp';image.alt='';image.decoding='async';image.loading='lazy';
+      const time=document.createElement('time');time.dateTime=work.date;time.textContent=formatStudioDate(work.date);
+      const title=document.createElement('strong');title.textContent=work[lang];
+      shot.append(image,time,title);roll.append(shot);
+      const year=work.date.slice(0,4);
+      if(year!==studioWorks[i-1]?.date.slice(0,4)){
+        const button=document.createElement('button');button.type='button';button.textContent=year;
+        button.onclick=()=>goToStudioWork(i);years.append(button);
+      }
+    }
+    const repeat=roll.cloneNode(true);
+    repeat.setAttribute('aria-hidden','true');
+    for(const shot of repeat.children) shot.tabIndex=-1;
+    studioStrip.replaceChildren(roll,repeat);
+    studioLang=lang;studioYear='';
+  }
+  studioHover=false;
+  markStudioYear();
+  syncStudioMotion();
+}
+function showStudioImage(index){
+  studioIndex=(index+studioWorks.length)%studioWorks.length;
+  const work=studioWorks[studioIndex],full=$('#studioFull'),date=$('#studioViewDate');
+  full.src=studioBase+work.file+'.webp';full.alt=work[lang];
+  date.dateTime=work.date;date.textContent=formatStudioDate(work.date);
+  $('#studioViewTitle').textContent=work[lang];
+  $('#studioCount').textContent='NANO Studio24  ·  '+(studioIndex+1)+' / '+studioWorks.length;
+}
+studioStrip.addEventListener('click',event=>{
+  const shot=event.target.closest('.studio-shot');
+  if(!shot) return;
+  showStudioImage(Number(shot.dataset.index));
+  studioViewer.showModal();
+  syncStudioMotion();
+});
+studioStrip.addEventListener('scroll',markStudioYear,{passive:true});
+studioStrip.addEventListener('touchstart',pauseStudio,{passive:true});
+studioStrip.addEventListener('wheel',pauseStudio,{passive:true});
+studioStrip.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='mouse'){studioHover=true;syncStudioMotion();}
+});
+studioStrip.addEventListener('pointerleave',()=>{studioHover=false;syncStudioMotion();});
+studioStrip.addEventListener('focusin',syncStudioMotion);
+studioStrip.addEventListener('focusout',()=>requestAnimationFrame(syncStudioMotion));
+$('#studioPlay').onclick=()=>{studioPaused=!studioPaused;syncStudioMotion();};
+$('#studioBack').onclick=()=>goToStudioWork(studioLeadingIndex()-1);
+$('#studioNext').onclick=()=>goToStudioWork(studioLeadingIndex()+1);
+$('#studioViewBack').onclick=()=>showStudioImage(studioIndex-1);
+$('#studioViewNext').onclick=()=>showStudioImage(studioIndex+1);
+studioViewer.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight') return;
+  event.preventDefault();showStudioImage(studioIndex+(event.key==='ArrowLeft'?-1:1));
+});
+studioViewer.addEventListener('click',event=>{if(event.target===studioViewer) studioViewer.close();});
+studioViewer.addEventListener('close',syncStudioMotion);
+studioDialog.addEventListener('close',syncStudioMotion);
+document.addEventListener('visibilitychange',syncStudioMotion);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event=>{
+  if(event.matches) pauseStudio();
+});
+
 let officeOpener=null;
 function updateOfficeTenure(){
   const [startYear,startMonth]=$('#officeStart').dateTime.split('-').map(Number);
@@ -5769,6 +5986,7 @@ document.addEventListener('click',event=>{
   if(dialog.id==='officeHistory') updateOfficeTenure();
   dialog.showModal();
   dialog.scrollTop=0;
+  if(dialog===studioDialog) prepareStudioGallery();
 });
 $$('.office-dialog').forEach(dialog=>{
   dialog.addEventListener('click',event=>{

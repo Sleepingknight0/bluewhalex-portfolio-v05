@@ -356,6 +356,18 @@
     "source": "#nano-studio24",
     "intent": "NANO Studio24 studio internship dates, part-time creative and production work, job title or start year at the studio."
   },
+  "nanoStudioWork": {
+    "en": [
+      "NANO Studio24 work samples",
+      "Open the NANO Studio24 badge to browse 16 examples, including social campaigns, publications, exhibition signage and stage design. Only about 20% of Kittiphum’s work with the studio can be shared publicly. The gallery follows publication dates."
+    ],
+    "th": [
+      "ตัวอย่างผลงาน NANO Studio24",
+      "กดเบจ NANO Studio24 เพื่อดู 16 ตัวอย่าง เช่น กราฟิกโซเชียล หนังสือ ป้ายนิทรรศการ และฉากเวที เรียงตามวันที่ลงเพจ งานที่กิตติภูมิทำกับสตูดิโอเผยแพร่ได้ประมาณ 20% ครับ"
+    ],
+    "source": "#nano-studio-patch",
+    "intent": "Examples of NANO Studio24 design work, sample gallery, what can be shown publicly, or the percentage of studio work available to share."
+  },
   "missionPatches": {
     "en": [
       "Mission Patches",
